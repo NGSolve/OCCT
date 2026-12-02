@@ -13,6 +13,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <math.hxx>
 #include <math_Function.hxx>
 #include <math_KronrodSingleIntegration.hxx>
@@ -399,7 +400,7 @@ bool math_KronrodSingleIntegration::GKRule(math_Function& theFunction,
   double scale = 1.;
   if (asc != 0. && theError != 0.)
   {
-    scale = std::pow((200. * theError / asc), 1.5);
+    scale = OccMath::pow((200. * theError / asc), 1.5);
   }
   if (scale < 1.)
   {

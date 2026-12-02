@@ -18,6 +18,7 @@
 // Add methods for supporting history.
 //  Modified by skv - Mon Jan 12 11:50:02 2004 OCC4455
 
+#include <OccMath.hxx>
 #include <Adaptor3d_CurveOnSurface.hxx>
 #include <BRep_Builder.hxx>
 #include <BRep_PointRepresentation.hxx>
@@ -881,7 +882,7 @@ void BRepOffset_MakeOffset::MakeOffsetShape(const Message_ProgressRange& theRang
   EvalMax(myShape, myTol);
   // There are possible second variant: analytical continuation of arcsin.
   double TolAngleCoeff = std::min(myTol / (std::abs(myOffset * 0.5) + Precision::Confusion()), 1.0);
-  double TolAngle      = 4 * std::asin(TolAngleCoeff);
+  double TolAngle      = 4 * OccMath::asin(TolAngleCoeff);
   if ((myJoin == GeomAbs_Intersection) && myInter && myIsPlanar)
   {
     myAnalyse.SetOffsetValue(myOffset);
@@ -3244,7 +3245,7 @@ void BRepOffset_MakeOffset::MakeMissingWalls(const Message_ProgressRange& theRan
           {
             // To avoid computation of complex analytical continuation of Sin / ArcSin.
             double aSinValue = std::min(2 * anEdgeTol / aPntOF.Distance(aPntOL), 1.0);
-            double aMaxAngle = std::min(std::abs(std::asin(aSinValue)), M_PI_4); // Maximal angle.
+            double aMaxAngle = std::min(std::abs(OccMath::asin(aSinValue)), M_PI_4); // Maximal angle.
             double aCurrentAngle = gp_Vec(aPntF, aPntL).Angle(gp_Vec(aPntOF, aPntOL));
             if (aC->IsKind(STANDARD_TYPE(Geom_Line)) && std::abs(aCurrentAngle) > aMaxAngle)
             {

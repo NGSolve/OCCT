@@ -14,6 +14,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <Geom2d_Curve.hxx>
 #include <Geom_Surface.hxx>
 #include <GeomLProp_SLProps.hxx>
@@ -256,8 +257,8 @@ void LocalAnalysis_SurfaceContinuity::SurfG2(GeomLProp_SLProps& Surf1, GeomLProp
     DETA  = (myETA1 - myETA2) / 2;
     DZETA = (myZETA1 - myZETA2) / 2;
     myGap = std::abs(DETA)
-            + sqrt(DZETA * DZETA * std::cos(myAlpha) * std::cos(myAlpha)
-                   + myZETA * myZETA * std::sin(myAlpha) * std::sin(myAlpha));
+            + sqrt(DZETA * DZETA * OccMath::cos(myAlpha) * OccMath::cos(myAlpha)
+                   + myZETA * myZETA * OccMath::sin(myAlpha) * OccMath::sin(myAlpha));
   }
   else
   {

@@ -11,6 +11,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <GeomEval_TBezierSurface.hxx>
 
 #include <NCollection_LocalArray.hxx>
@@ -96,8 +97,8 @@ void evalTrigAxisDerivs(const double theT,
   {
     const double aFreq  = double(k) * theAlpha;
     const double anArg  = aFreq * theT;
-    const double aSin   = std::sin(anArg);
-    const double aCos   = std::cos(anArg);
+    const double aSin   = OccMath::sin(anArg);
+    const double aCos   = OccMath::cos(anArg);
     const double aFreq2 = aFreq * aFreq;
     const double aFreq3 = aFreq2 * aFreq;
 
@@ -134,8 +135,8 @@ void evalTrigAxisNthDeriv(const double theT,
     for (int k = 1; k <= theOrder; ++k, aIdx += 2)
     {
       const double anArg  = double(k) * theAlpha * theT;
-      theDerivs[aIdx]     = std::sin(anArg);
-      theDerivs[aIdx + 1] = std::cos(anArg);
+      theDerivs[aIdx]     = OccMath::sin(anArg);
+      theDerivs[aIdx + 1] = OccMath::cos(anArg);
     }
     return;
   }
@@ -146,8 +147,8 @@ void evalTrigAxisNthDeriv(const double theT,
   {
     const double aFreq     = double(k) * theAlpha;
     const double anArg     = aFreq * theT;
-    const double aSin      = std::sin(anArg);
-    const double aCos      = std::cos(anArg);
+    const double aSin      = OccMath::sin(anArg);
+    const double aCos      = OccMath::cos(anArg);
     const double aPow      = powInt(aFreq, theDerivOrder);
     double       aSinDeriv = 0.0;
     double       aCosDeriv = 0.0;
@@ -417,8 +418,8 @@ void GeomEval_TBezierSurface::evalTrigBasis(double                      theT,
   for (int k = 1; k <= theOrder; ++k)
   {
     const double anArg = k * theAlpha * theT;
-    theBasis.SetValue(theBasis.Lower() + 2 * k - 1, std::sin(anArg));
-    theBasis.SetValue(theBasis.Lower() + 2 * k, std::cos(anArg));
+    theBasis.SetValue(theBasis.Lower() + 2 * k - 1, OccMath::sin(anArg));
+    theBasis.SetValue(theBasis.Lower() + 2 * k, OccMath::cos(anArg));
   }
 }
 

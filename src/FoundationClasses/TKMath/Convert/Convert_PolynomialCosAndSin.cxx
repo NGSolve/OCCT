@@ -14,6 +14,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <Convert_PolynomialCosAndSin.hxx>
 
 #include <gp_Trsf2d.hxx>
@@ -40,7 +41,7 @@ static double Locate(const double                        Angfin,
     double   ptest = (umax + umin) / 2.;
     gp_Pnt2d valP;
     BSplCLib::D0(ptest, TPoles, BSplCLib::NoWeights(), valP);
-    double theta = std::atan2(valP.Y(), valP.X());
+    double theta = OccMath::atan2(valP.Y(), valP.X());
     if (theta < 0.)
     {
       theta += 2. * M_PI;
@@ -148,7 +149,7 @@ void BuildPolynomialCosAndSin(const double                UFirst,
                      BSplCLib::NoWeights());
 
   // readjustment is obviously redundant
-  double   SinD = std::sin(Delta), CosD = std::cos(Delta);
+  double   SinD = OccMath::sin(Delta), CosD = OccMath::cos(Delta);
   gp_Pnt2d Pdeb(1., 0.);
   gp_Pnt2d Pfin(CosD, SinD);
 

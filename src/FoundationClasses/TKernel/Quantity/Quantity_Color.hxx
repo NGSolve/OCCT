@@ -16,6 +16,7 @@
 #ifndef _Quantity_Color_HeaderFile
 #define _Quantity_Color_HeaderFile
 
+#include <OccMath.hxx>
 #include <Standard.hxx>
 #include <Standard_DefineAlloc.hxx>
 #include <Standard_Handle.hxx>
@@ -297,7 +298,7 @@ public:
   static double Convert_LinearRGB_To_sRGB(double theLinearValue) noexcept
   {
     return theLinearValue <= 0.0031308 ? theLinearValue * 12.92
-                                       : std::pow(theLinearValue, 1.0 / 2.4) * 1.055 - 0.055;
+                                       : OccMath::pow(theLinearValue, 1.0 / 2.4) * 1.055 - 0.055;
   }
 
   //! Convert linear RGB component into sRGB using OpenGL specs formula (single precision), also
@@ -313,7 +314,7 @@ public:
   static double Convert_sRGB_To_LinearRGB(double thesRGBValue) noexcept
   {
     return thesRGBValue <= 0.04045 ? thesRGBValue / 12.92
-                                   : std::pow((thesRGBValue + 0.055) / 1.055, 2.4);
+                                   : OccMath::pow((thesRGBValue + 0.055) / 1.055, 2.4);
   }
 
   //! Convert sRGB component into linear RGB using OpenGL specs formula (single precision), also

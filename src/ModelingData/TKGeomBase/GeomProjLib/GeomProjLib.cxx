@@ -16,6 +16,7 @@
 
 //  Modified by skv - Wed Aug 11 17:26:03 2004 OCC6272
 
+#include <OccMath.hxx>
 #include <GeomProjLib.hxx>
 
 #include <Approx_CurveOnSurface.hxx>
@@ -268,8 +269,8 @@ occ::handle<Geom_Curve> GeomProjLib::Project(const occ::handle<Geom_Curve>&   C,
     //    double TolU = Precision::PApproximation();
     //    double TolV = Precision::PApproximation();
     double                     Tol  = 0.0001;
-    double                     TolU = std::pow(Tol, 2. / 3);
-    double                     TolV = std::pow(Tol, 2. / 3);
+    double                     TolU = OccMath::pow(Tol, 2. / 3);
+    double                     TolV = OccMath::pow(Tol, 2. / 3);
     ProjLib_CompProjectedCurve Proj(HS, HC, TolU, TolV, -1.);
 
     double f, l;

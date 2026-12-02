@@ -14,6 +14,7 @@
 
 // JCV 16/10/91
 
+#include <OccMath.hxx>
 #include <Convert_CylinderToBSplineSurface.hxx>
 #include <gp.hxx>
 #include <gp_Cylinder.hxx>
@@ -46,21 +47,21 @@ static void ComputePoles(const double                R,
   double AlfaU    = deltaU / (nbUSpans * 2);
 
   double UStart = U1;
-  Poles(1, 1)   = gp_Pnt(R * std::cos(UStart), R * std::sin(UStart), V1);
-  Poles(1, 2)   = gp_Pnt(R * std::cos(UStart), R * std::sin(UStart), V2);
+  Poles(1, 1)   = gp_Pnt(R * OccMath::cos(UStart), R * OccMath::sin(UStart), V1);
+  Poles(1, 2)   = gp_Pnt(R * OccMath::cos(UStart), R * OccMath::sin(UStart), V2);
 
   for (i = 1; i <= nbUSpans; i++)
   {
-    Poles(2 * i, 1) = gp_Pnt(R * std::cos(UStart + AlfaU) / std::cos(AlfaU),
-                             R * std::sin(UStart + AlfaU) / std::cos(AlfaU),
+    Poles(2 * i, 1) = gp_Pnt(R * OccMath::cos(UStart + AlfaU) / OccMath::cos(AlfaU),
+                             R * OccMath::sin(UStart + AlfaU) / OccMath::cos(AlfaU),
                              V1);
-    Poles(2 * i, 2) = gp_Pnt(R * std::cos(UStart + AlfaU) / std::cos(AlfaU),
-                             R * std::sin(UStart + AlfaU) / std::cos(AlfaU),
+    Poles(2 * i, 2) = gp_Pnt(R * OccMath::cos(UStart + AlfaU) / OccMath::cos(AlfaU),
+                             R * OccMath::sin(UStart + AlfaU) / OccMath::cos(AlfaU),
                              V2);
     Poles(2 * i + 1, 1) =
-      gp_Pnt(R * std::cos(UStart + 2 * AlfaU), R * std::sin(UStart + 2 * AlfaU), V1);
+      gp_Pnt(R * OccMath::cos(UStart + 2 * AlfaU), R * OccMath::sin(UStart + 2 * AlfaU), V1);
     Poles(2 * i + 1, 2) =
-      gp_Pnt(R * std::cos(UStart + 2 * AlfaU), R * std::sin(UStart + 2 * AlfaU), V2);
+      gp_Pnt(R * OccMath::cos(UStart + 2 * AlfaU), R * OccMath::sin(UStart + 2 * AlfaU), V2);
     UStart += 2 * AlfaU;
   }
 }
@@ -126,7 +127,7 @@ Convert_CylinderToBSplineSurface::Convert_CylinderToBSplineSurface(const gp_Cyli
   {
     if (i % 2 == 0)
     {
-      W1 = std::cos(AlfaU);
+      W1 = OccMath::cos(AlfaU);
     }
     else
     {

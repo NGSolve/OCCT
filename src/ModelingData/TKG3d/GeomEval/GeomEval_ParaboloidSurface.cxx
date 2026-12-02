@@ -11,6 +11,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <GeomEval_ParaboloidSurface.hxx>
 
 #include <Geom_Geometry.hxx>
@@ -149,8 +150,8 @@ gp_Pnt GeomEval_ParaboloidSurface::EvalD0(const double U, const double V) const
   const gp_Dir& aYDir = pos.YDirection();
   const gp_Dir& aZDir = pos.Direction();
 
-  const double aCosU  = std::cos(U);
-  const double aSinU  = std::sin(U);
+  const double aCosU  = OccMath::cos(U);
+  const double aSinU  = OccMath::sin(U);
   const double aZComp = V * V / (4.0 * myFocal);
 
   return gp_Pnt(anO.X() + V * aCosU * aXDir.X() + V * aSinU * aYDir.X() + aZComp * aZDir.X(),
@@ -167,8 +168,8 @@ Geom_Surface::ResD1 GeomEval_ParaboloidSurface::EvalD1(const double U, const dou
   const gp_Dir& aYDir = pos.YDirection();
   const gp_Dir& aZDir = pos.Direction();
 
-  const double aCosU    = std::cos(U);
-  const double aSinU    = std::sin(U);
+  const double aCosU    = OccMath::cos(U);
+  const double aSinU    = OccMath::sin(U);
   const double aZComp   = V * V / (4.0 * myFocal);
   const double aVOver2F = V / (2.0 * myFocal);
 
@@ -202,8 +203,8 @@ Geom_Surface::ResD2 GeomEval_ParaboloidSurface::EvalD2(const double U, const dou
   const gp_Dir& aYDir = pos.YDirection();
   const gp_Dir& aZDir = pos.Direction();
 
-  const double aCosU    = std::cos(U);
-  const double aSinU    = std::sin(U);
+  const double aCosU    = OccMath::cos(U);
+  const double aSinU    = OccMath::sin(U);
   const double aZComp   = V * V / (4.0 * myFocal);
   const double aVOver2F = V / (2.0 * myFocal);
   const double aInv2F   = 1.0 / (2.0 * myFocal);
@@ -251,8 +252,8 @@ Geom_Surface::ResD3 GeomEval_ParaboloidSurface::EvalD3(const double U, const dou
   const gp_Dir& aYDir = pos.YDirection();
   const gp_Dir& aZDir = pos.Direction();
 
-  const double aCosU    = std::cos(U);
-  const double aSinU    = std::sin(U);
+  const double aCosU    = OccMath::cos(U);
+  const double aSinU    = OccMath::sin(U);
   const double aZComp   = V * V / (4.0 * myFocal);
   const double aVOver2F = V / (2.0 * myFocal);
   const double aInv2F   = 1.0 / (2.0 * myFocal);
@@ -351,8 +352,8 @@ gp_Vec GeomEval_ParaboloidSurface::EvalDN(const double U,
 
   // Trig derivatives: d^Nu[cos(u)]/du^Nu = cos(u + Nu*PI/2)
   const double aPhase = U + Nu * M_PI_2;
-  const double aCosNu = std::cos(aPhase);
-  const double aSinNu = std::sin(aPhase);
+  const double aCosNu = OccMath::cos(aPhase);
+  const double aSinNu = OccMath::sin(aPhase);
 
   const double aXCoeff = aCosNu * aVDerivXY;
   const double aYCoeff = aSinNu * aVDerivXY;

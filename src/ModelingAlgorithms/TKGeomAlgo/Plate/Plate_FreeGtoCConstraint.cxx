@@ -14,6 +14,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <gp_Ax1.hxx>
 #include <gp_Dir.hxx>
 #include <gp_Pnt.hxx>
@@ -79,7 +80,7 @@ Plate_FreeGtoCConstraint::Plate_FreeGtoCConstraint(const gp_XY&    point2d,
     {
       return;
     }
-    double angle = atan2(c, s);
+    double angle = OccMath::atan2(c, s);
     // if (angle < 0.) angle += M_PI;
 
     gp_XYZ d = N0 ^ N1;
@@ -164,7 +165,7 @@ Plate_FreeGtoCConstraint::Plate_FreeGtoCConstraint(const gp_XY&    point2d,
     {
       return;
     }
-    double angle = atan2(c, s);
+    double angle = OccMath::atan2(c, s);
 
     gp_XYZ d = N0 ^ N1;
     d.Normalize();
@@ -316,7 +317,7 @@ Plate_FreeGtoCConstraint::Plate_FreeGtoCConstraint(const gp_XY&    point2d,
     {
       return;
     }
-    double angle = atan2(c, s);
+    double angle = OccMath::atan2(c, s);
 
     gp_XYZ d = N0 ^ N1;
     d.Normalize();

@@ -16,6 +16,7 @@
 //--------------------------------------------------------------------
 //--------------------------------------------------------------------
 
+#include <OccMath.hxx>
 #include <gp_Pnt2d.hxx>
 #include <gp_XY.hxx>
 #include <gp_XYZ.hxx>
@@ -113,8 +114,8 @@ gp_XY IGESDraw_DrawingWithRotation::ViewToDrawing(const int NumView, const gp_XY
 
   double theta = theOrientationAngles->Value(NumView);
 
-  double XD = XOrigin + theScaleFactor * (XV * std::cos(theta) - YV * std::sin(theta));
-  double YD = YOrigin + theScaleFactor * (XV * std::sin(theta) + YV * std::cos(theta));
+  double XD = XOrigin + theScaleFactor * (XV * OccMath::cos(theta) - YV * OccMath::sin(theta));
+  double YD = YOrigin + theScaleFactor * (XV * OccMath::sin(theta) + YV * OccMath::cos(theta));
 
   return (gp_XY(XD, YD));
 }

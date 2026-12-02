@@ -15,6 +15,7 @@
 #ifndef _gp_Cone_HeaderFile
 #define _gp_Cone_HeaderFile
 
+#include <OccMath.hxx>
 #include <gp_Ax1.hxx>
 #include <gp_Ax3.hxx>
 #include <gp_Pnt.hxx>
@@ -105,7 +106,7 @@ public:
   gp_Pnt Apex() const
   {
     gp_XYZ aCoord = pos.Direction().XYZ();
-    aCoord.Multiply(-radius / std::tan(semiAngle));
+    aCoord.Multiply(-radius / OccMath::tan(semiAngle));
     aCoord.Add(pos.Location().XYZ());
     return gp_Pnt(aCoord);
   }

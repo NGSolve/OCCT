@@ -11,6 +11,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <Geom2dEval_SineWaveCurve.hxx>
 
 #include <gp_Trsf2d.hxx>
@@ -169,7 +170,7 @@ gp_Pnt2d Geom2dEval_SineWaveCurve::EvalD0(const double U) const
 
   const double aArg = myOmega * U + myPhase;
 
-  return gp_Pnt2d(anO + U * aXD + myAmplitude * std::sin(aArg) * aYD);
+  return gp_Pnt2d(anO + U * aXD + myAmplitude * OccMath::sin(aArg) * aYD);
 }
 
 //=================================================================================================
@@ -183,8 +184,8 @@ Geom2d_Curve::ResD1 Geom2dEval_SineWaveCurve::EvalD1(const double U) const
   const double aArg = myOmega * U + myPhase;
 
   Geom2d_Curve::ResD1 aResult;
-  aResult.Point = gp_Pnt2d(anO + U * aXD + myAmplitude * std::sin(aArg) * aYD);
-  aResult.D1    = gp_Vec2d(aXD + myAmplitude * myOmega * std::cos(aArg) * aYD);
+  aResult.Point = gp_Pnt2d(anO + U * aXD + myAmplitude * OccMath::sin(aArg) * aYD);
+  aResult.D1    = gp_Vec2d(aXD + myAmplitude * myOmega * OccMath::cos(aArg) * aYD);
 
   return aResult;
 }
@@ -201,9 +202,9 @@ Geom2d_Curve::ResD2 Geom2dEval_SineWaveCurve::EvalD2(const double U) const
   const double aOm2 = myOmega * myOmega;
 
   Geom2d_Curve::ResD2 aResult;
-  aResult.Point = gp_Pnt2d(anO + U * aXD + myAmplitude * std::sin(aArg) * aYD);
-  aResult.D1    = gp_Vec2d(aXD + myAmplitude * myOmega * std::cos(aArg) * aYD);
-  aResult.D2    = gp_Vec2d(myAmplitude * (-aOm2) * std::sin(aArg) * aYD);
+  aResult.Point = gp_Pnt2d(anO + U * aXD + myAmplitude * OccMath::sin(aArg) * aYD);
+  aResult.D1    = gp_Vec2d(aXD + myAmplitude * myOmega * OccMath::cos(aArg) * aYD);
+  aResult.D2    = gp_Vec2d(myAmplitude * (-aOm2) * OccMath::sin(aArg) * aYD);
 
   return aResult;
 }
@@ -221,10 +222,10 @@ Geom2d_Curve::ResD3 Geom2dEval_SineWaveCurve::EvalD3(const double U) const
   const double aOm3 = aOm2 * myOmega;
 
   Geom2d_Curve::ResD3 aResult;
-  aResult.Point = gp_Pnt2d(anO + U * aXD + myAmplitude * std::sin(aArg) * aYD);
-  aResult.D1    = gp_Vec2d(aXD + myAmplitude * myOmega * std::cos(aArg) * aYD);
-  aResult.D2    = gp_Vec2d(myAmplitude * (-aOm2) * std::sin(aArg) * aYD);
-  aResult.D3    = gp_Vec2d(myAmplitude * (-aOm3) * std::cos(aArg) * aYD);
+  aResult.Point = gp_Pnt2d(anO + U * aXD + myAmplitude * OccMath::sin(aArg) * aYD);
+  aResult.D1    = gp_Vec2d(aXD + myAmplitude * myOmega * OccMath::cos(aArg) * aYD);
+  aResult.D2    = gp_Vec2d(myAmplitude * (-aOm2) * OccMath::sin(aArg) * aYD);
+  aResult.D3    = gp_Vec2d(myAmplitude * (-aOm3) * OccMath::cos(aArg) * aYD);
 
   return aResult;
 }
@@ -242,8 +243,8 @@ gp_Vec2d Geom2dEval_SineWaveCurve::EvalDN(const double U, const int N) const
   const gp_XY  aYD(-aXD.Y(), aXD.X());
 
   const double aArg  = myOmega * U + myPhase;
-  const double aSin  = std::sin(aArg);
-  const double aCos  = std::cos(aArg);
+  const double aSin  = OccMath::sin(aArg);
+  const double aCos  = OccMath::cos(aArg);
   const double aOmN  = powInt(myOmega, N);
   const double aSinN = sinShiftByQuarterTurns(aSin, aCos, N);
 

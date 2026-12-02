@@ -16,6 +16,7 @@
 
 // Modified: eap Mar 25 2002 (occ102,occ227), touch case
 
+#include <OccMath.hxx>
 #include <Precision.hxx>
 #include <TopAbs.hxx>
 #include <TopAbs_Orientation.hxx>
@@ -69,8 +70,8 @@ static double FUN_Ang(const gp_Dir&,
 
 static void FUN_getSTA(const double Ang, const double tola, int& i, int& j)
 {
-  double cos     = std::cos(Ang);
-  double sin     = std::sin(Ang);
+  double cos     = OccMath::cos(Ang);
+  double sin     = OccMath::sin(Ang);
   bool   nullcos = std::abs(cos) < tola;
   bool   nullsin = std::abs(sin) < tola;
   if (nullcos)
@@ -129,7 +130,7 @@ static int FUN_refnearest(const double             Angref,
     return M_updateREF;
   }
 
-  double cosref = std::cos(Angref), cos = std::cos(Ang);
+  double cosref = OccMath::cos(Angref), cos = OccMath::cos(Ang);
   double dcos = std::abs(cosref) - std::abs(cos);
   if (std::abs(dcos) < tola)
   {
@@ -165,7 +166,7 @@ static int FUN_refnearest(const int                i,
                           bool&                    TouchFlag) // eap Mar 25 2002
 {
   bool   iisj      = (i == j);
-  double abscos    = std::abs(std::cos(Ang));
+  double abscos    = std::abs(OccMath::cos(Ang));
   bool   i0        = (std::abs(1. - abscos) < tola);
   bool   j0        = (abscos < tola);
   bool   nullcurv  = (Curv == 0.);
@@ -210,7 +211,7 @@ static int FUN_refnearest(const int                i,
     return M_updateREF;
   } // undef
 
-  double cosref = std::cos(Angref), cos = std::cos(Ang);
+  double cosref = OccMath::cos(Angref), cos = OccMath::cos(Ang);
   double dcos    = std::abs(cosref) - std::abs(cos);
   bool   samecos = std::abs(dcos) < tola;
   if (samecos)

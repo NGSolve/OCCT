@@ -14,6 +14,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <Adaptor3d_Surface.hxx>
 #include <BOPTools_AlgoTools.hxx>
 #include <BOPTools_AlgoTools3D.hxx>
@@ -296,7 +297,7 @@ void BRepOffset_Analyse::Perform(const TopoDS_Shape&          S,
   myDescendants.Clear();
 
   myAngle       = Angle;
-  double SinTol = std::abs(std::sin(Angle));
+  double SinTol = std::abs(OccMath::sin(Angle));
 
   // Build ancestors.
   BuildAncestors(S, myAncestors);
@@ -501,7 +502,7 @@ void BRepOffset_Analyse::TreatTangentFaces(const NCollection_List<TopoDS_Shape>&
 
   occ::handle<IntTools_Context> aCtx = new IntTools_Context();
   // Tangency criteria
-  double aSinTol = std::abs(std::sin(myAngle));
+  double aSinTol = std::abs(OccMath::sin(myAngle));
 
   // Make blocks of connected edges
   NCollection_List<NCollection_List<TopoDS_Shape>> aLCB;

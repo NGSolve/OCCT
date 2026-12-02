@@ -16,6 +16,7 @@
 
 //  Modified by skv - Fri Feb  6 11:44:48 2004 OCC5073
 
+#include <OccMath.hxx>
 #include <AdvApprox_ApproxAFunction.hxx>
 #include <AdvApprox_PrefAndRec.hxx>
 #include <Approx_SweepApproximation.hxx>
@@ -769,8 +770,8 @@ bool GeomFill_Sweep::BuildKPart()
         gp_Ax3 Axis(Centre0, Dir, N);
         S = new (Geom_ConicalSurface)(Axis, Angle, C.Radius());
         // Calcul du glissement parametrique
-        VFirst = First / std::cos(Angle);
-        VLast  = Last / std::cos(Angle);
+        VFirst = First / OccMath::cos(Angle);
+        VLast  = Last / OccMath::cos(Angle);
 
         // Bornes en U
         UFirst = AC.FirstParameter();

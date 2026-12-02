@@ -19,6 +19,7 @@
   #define No_Standard_OutOfRange
 #endif
 
+#include <OccMath.hxx>
 #include <BSplCLib.hxx>
 #include <FairCurve_Batten.hxx>
 #include <FairCurve_EnergyOfBatten.hxx>
@@ -183,7 +184,7 @@ bool FairCurve_Batten::Compute(FairCurve_AnalysisCode& ACode,
     if (NewConstraintOrder1 > 0)
     {
       Fraction =
-        std::abs(DAngle1) / (AngleMax * std::exp(-std::abs(OldAngle1) / AngleMax) + AngleMin);
+        std::abs(DAngle1) / (AngleMax * OccMath::exp(-std::abs(OldAngle1) / AngleMax) + AngleMin);
       if (Fraction > 1)
       {
         Ratio = 1 / Fraction;
@@ -192,7 +193,7 @@ bool FairCurve_Batten::Compute(FairCurve_AnalysisCode& ACode,
     if (NewConstraintOrder2 > 0)
     {
       Fraction =
-        std::abs(DAngle2) / (AngleMax * std::exp(-std::abs(OldAngle2) / AngleMax) + AngleMin);
+        std::abs(DAngle2) / (AngleMax * OccMath::exp(-std::abs(OldAngle2) / AngleMax) + AngleMin);
       if (Fraction > 1)
       {
         Ratio = (Ratio < 1 / Fraction ? Ratio : 1 / Fraction);
@@ -386,7 +387,7 @@ bool FairCurve_Batten::Compute(const gp_Vec2d&         DeltaP1,
   math_Vector              VInit(1, EBatten.NbVariables());
 
   // The valeur below is the smallest value of the criterion of flexion.
-  double VConvex = 0.01 * pow(NewHeight / SlidingLength, 3);
+  double VConvex = 0.01 * OccMath::pow(NewHeight / SlidingLength, 3);
   if (VConvex < 1.e-12)
   {
     VConvex = 1.e-12;
@@ -573,7 +574,7 @@ double FairCurve_Batten::SlidingOfReference(const double Dist,
       return Compute(Dist, a1, M_PI / 2);
     }
     double Ratio       = a1 / aSum;
-    double AngleMilieu = pow(1 - Ratio, 2) * a1 + pow(Ratio, 2) * a2;
+    double AngleMilieu = OccMath::pow(1 - Ratio, 2) * a1 + OccMath::pow(Ratio, 2) * a2;
     if (AngleMilieu > M_PI / 2)
     {
       AngleMilieu = M_PI / 2;
@@ -608,7 +609,7 @@ double FairCurve_Batten::Compute(const double Dist, const double Angle) const
   } // length of segment P1P2
   if (Angle < M_PI / 2)
   {
-    return Angle * Dist / sin(Angle);
+    return Angle * Dist / OccMath::sin(Angle);
   } // length of circle P1P2 respecting ANGLE
   if (Angle > M_PI)
   {

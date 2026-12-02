@@ -14,6 +14,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <Adaptor3d_Surface.hxx>
 #include <ChFiDS_Spine.hxx>
 #include <ChFiDS_SurfData.hxx>
@@ -110,7 +111,7 @@ bool ChFiKPart_MakeChamfer(TopOpeBRepDS_DataStructure&         DStr,
 
   double Dis1 = theDis1, Dis2 = theDis2;
   double Alpha        = VecTransl1.Angle(VecTransl2);
-  double CosHalfAlpha = std::cos(Alpha / 2);
+  double CosHalfAlpha = OccMath::cos(Alpha / 2);
   if (theMode == ChFiDS_ConstThroatChamfer)
   {
     Dis1 = Dis2 = theDis1 / CosHalfAlpha;
@@ -120,8 +121,8 @@ bool ChFiKPart_MakeChamfer(TopOpeBRepDS_DataStructure&         DStr,
     double aDis1    = std::min(theDis1, theDis2);
     double aDis2    = std::max(theDis1, theDis2);
     double dis1dis1 = aDis1 * aDis1, dis2dis2 = aDis2 * aDis2;
-    double SinAlpha   = std::sin(Alpha);
-    double CosAlpha   = std::cos(Alpha);
+    double SinAlpha   = OccMath::sin(Alpha);
+    double CosAlpha   = OccMath::cos(Alpha);
     double CotanAlpha = CosAlpha / SinAlpha;
     Dis1              = sqrt(dis2dis2 - dis1dis1) - aDis1 * CotanAlpha;
     double CosBeta    = sqrt(1 - dis1dis1 / dis2dis2) * CosAlpha + aDis1 / aDis2 * SinAlpha;

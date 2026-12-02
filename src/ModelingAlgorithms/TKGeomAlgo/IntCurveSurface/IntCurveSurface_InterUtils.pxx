@@ -606,12 +606,12 @@ void EstLimForInfOffs(const gp_Lin&      Line,
   {
     gp_Cone aCon  = aBasSurf->Cone();
     double  anAng = aCon.SemiAngle();
-    double  aR    = aCon.RefRadius() + anOffVal * std::cos(anAng);
+    double  aR    = aCon.RefRadius() + anOffVal * OccMath::cos(anAng);
     gp_Ax3  anA   = aCon.Position();
     if (aR >= 0.)
     {
       gp_Vec aZ(anA.Direction());
-      aZ *= -anOffVal * std::sin(anAng);
+      aZ *= -anOffVal * OccMath::sin(anAng);
       anA.Translate(aZ);
       aCon.SetPosition(anA);
       aCon.SetRadius(aR);

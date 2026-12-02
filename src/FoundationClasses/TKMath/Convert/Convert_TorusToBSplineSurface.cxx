@@ -14,6 +14,7 @@
 
 // JCV 16/10/91
 
+#include <OccMath.hxx>
 #include <Convert_TorusToBSplineSurface.hxx>
 #include <gp.hxx>
 #include <gp_Torus.hxx>
@@ -56,34 +57,34 @@ static void ComputePoles(const double                R,
   std::array<double, MaxNbVPoles> x;
   std::array<double, MaxNbVPoles> z;
 
-  x[0] = R + r * std::cos(V1);
-  z[0] = r * std::sin(V1);
+  x[0] = R + r * OccMath::cos(V1);
+  z[0] = r * OccMath::sin(V1);
 
   double VStart = V1;
   for (i = 1; i <= nbVSpans; i++)
   {
-    x[2 * i - 1] = R + r * std::cos(VStart + AlfaV) / std::cos(AlfaV);
-    z[2 * i - 1] = r * std::sin(VStart + AlfaV) / std::cos(AlfaV);
-    x[2 * i]     = R + r * std::cos(VStart + 2 * AlfaV);
-    z[2 * i]     = r * std::sin(VStart + 2 * AlfaV);
+    x[2 * i - 1] = R + r * OccMath::cos(VStart + AlfaV) / OccMath::cos(AlfaV);
+    z[2 * i - 1] = r * OccMath::sin(VStart + AlfaV) / OccMath::cos(AlfaV);
+    x[2 * i]     = R + r * OccMath::cos(VStart + 2 * AlfaV);
+    z[2 * i]     = r * OccMath::sin(VStart + 2 * AlfaV);
     VStart += 2 * AlfaV;
   }
 
   double UStart = U1;
   for (j = 0; j <= nbVP - 1; j++)
   {
-    Poles(1, j + 1) = gp_Pnt(x[j] * std::cos(UStart), x[j] * std::sin(UStart), z[j]);
+    Poles(1, j + 1) = gp_Pnt(x[j] * OccMath::cos(UStart), x[j] * OccMath::sin(UStart), z[j]);
   }
 
   for (i = 1; i <= nbUSpans; i++)
   {
     for (j = 0; j <= nbVP - 1; j++)
     {
-      Poles(2 * i, j + 1) = gp_Pnt(x[j] * std::cos(UStart + AlfaU) / std::cos(AlfaU),
-                                   x[j] * std::sin(UStart + AlfaU) / std::cos(AlfaU),
+      Poles(2 * i, j + 1) = gp_Pnt(x[j] * OccMath::cos(UStart + AlfaU) / OccMath::cos(AlfaU),
+                                   x[j] * OccMath::sin(UStart + AlfaU) / OccMath::cos(AlfaU),
                                    z[j]);
       Poles(2 * i + 1, j + 1) =
-        gp_Pnt(x[j] * std::cos(UStart + 2 * AlfaU), x[j] * std::sin(UStart + 2 * AlfaU), z[j]);
+        gp_Pnt(x[j] * OccMath::cos(UStart + 2 * AlfaU), x[j] * OccMath::sin(UStart + 2 * AlfaU), z[j]);
     }
     UStart += 2 * AlfaU;
   }
@@ -156,7 +157,7 @@ Convert_TorusToBSplineSurface::Convert_TorusToBSplineSurface(const gp_Torus& T,
   {
     if (i % 2 == 0)
     {
-      W1 = std::cos(AlfaU);
+      W1 = OccMath::cos(AlfaU);
     }
     else
     {
@@ -167,7 +168,7 @@ Convert_TorusToBSplineSurface::Convert_TorusToBSplineSurface(const gp_Torus& T,
     {
       if (j % 2 == 0)
       {
-        W2 = std::cos(AlfaV);
+        W2 = OccMath::cos(AlfaV);
       }
       else
       {
@@ -238,7 +239,7 @@ Convert_TorusToBSplineSurface::Convert_TorusToBSplineSurface(const gp_Torus& T,
     myVMults(myNbVKnots)++;
 
     CosU = 0.5; // = std::cos(pi /3)
-    CosV = std::cos(AlfaV);
+    CosV = OccMath::cos(AlfaV);
   }
   else
   {
@@ -267,7 +268,7 @@ Convert_TorusToBSplineSurface::Convert_TorusToBSplineSurface(const gp_Torus& T,
     myUMults(myNbUKnots)++;
 
     CosV = 0.5; // = std::cos(pi /3)
-    CosU = std::cos(AlfaU);
+    CosU = OccMath::cos(AlfaU);
   }
 
   // Replace the bspline in the reference of the torus.

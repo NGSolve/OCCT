@@ -14,6 +14,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <Expr.hxx>
 #include <Expr_ArgSinh.hxx>
 #include <Expr_GeneralExpression.hxx>
@@ -39,7 +40,7 @@ occ::handle<Expr_GeneralExpression> Expr_ArgSinh::ShallowSimplified() const
   if (op->IsKind(STANDARD_TYPE(Expr_NumericValue)))
   {
     occ::handle<Expr_NumericValue> valop = occ::down_cast<Expr_NumericValue>(op);
-    return new Expr_NumericValue(std::asinh(valop->GetValue()));
+    return new Expr_NumericValue(OccMath::asinh(valop->GetValue()));
   }
   if (op->IsKind(STANDARD_TYPE(Expr_Sinh)))
   {
@@ -96,7 +97,7 @@ double Expr_ArgSinh::Evaluate(const NCollection_Array1<occ::handle<Expr_NamedUnk
                               const NCollection_Array1<double>&                         vals) const
 {
   double val = Operand()->Evaluate(vars, vals);
-  return std::log(val + std::sqrt(::Square(val) + 1.0));
+  return OccMath::log(val + std::sqrt(::Square(val) + 1.0));
 }
 
 TCollection_AsciiString Expr_ArgSinh::String() const

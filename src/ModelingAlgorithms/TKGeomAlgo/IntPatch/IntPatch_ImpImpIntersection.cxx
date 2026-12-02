@@ -12,6 +12,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <Adaptor2d_Curve2d.hxx>
 #include <Adaptor3d_HVertex.hxx>
 #include <Adaptor3d_Surface.hxx>
@@ -5207,7 +5208,7 @@ static void ShortCosForm(const double theCosFactor,
     return;
   }
 
-  theAngle = acos(std::abs(theCosFactor / theCoeff));
+  theAngle = OccMath::acos(std::abs(theCosFactor / theCoeff));
 
   if (theSinFactor > 0.0)
   {
@@ -5337,7 +5338,7 @@ bool ComputationMethods::CylCylComputeParameters(const double         theU1par,
 
   const double aSign = theWLIndex ? -1.0 : 1.0;
 
-  double anArg = cos(theU1par - theCoeffs.mFI1);
+  double anArg = OccMath::cos(theU1par - theCoeffs.mFI1);
   anArg        = theCoeffs.mB * anArg + theCoeffs.mC;
 
   if (anArg >= aTol)
@@ -5393,7 +5394,7 @@ bool ComputationMethods::CylCylComputeParameters(const double         theU1par,
     *theDelta = aTol0 / sqrt(aDelta * (2.0 - aDelta));
   }
 
-  theU2 = acos(anArg);
+  theU2 = OccMath::acos(anArg);
   theU2 = theCoeffs.mFI2 + aSign * theU2;
 
   return true;
@@ -5409,11 +5410,11 @@ bool ComputationMethods::CylCylComputeParameters(const double         theU1,
                                                  double&              theV1,
                                                  double&              theV2)
 {
-  theV1 = theCoeffs.mK21 * sin(theU2) + theCoeffs.mK11 * sin(theU1) + theCoeffs.mL21 * cos(theU2)
-          + theCoeffs.mL11 * cos(theU1) + theCoeffs.mM1;
+  theV1 = theCoeffs.mK21 * OccMath::sin(theU2) + theCoeffs.mK11 * OccMath::sin(theU1) + theCoeffs.mL21 * OccMath::cos(theU2)
+          + theCoeffs.mL11 * OccMath::cos(theU1) + theCoeffs.mM1;
 
-  theV2 = theCoeffs.mK22 * sin(theU2) + theCoeffs.mK12 * sin(theU1) + theCoeffs.mL22 * cos(theU2)
-          + theCoeffs.mL12 * cos(theU1) + theCoeffs.mM2;
+  theV2 = theCoeffs.mK22 * OccMath::sin(theU2) + theCoeffs.mK12 * OccMath::sin(theU1) + theCoeffs.mL22 * OccMath::cos(theU2)
+          + theCoeffs.mL12 * OccMath::cos(theU1) + theCoeffs.mM2;
 
   return true;
 }
@@ -6207,7 +6208,7 @@ bool WorkWithBoundaries::BoundariesComputing(const ComputationMethods::stCoeffsV
         anArg = -1.0;
       }
 
-      const double aDAngle = acos(anArg);
+      const double aDAngle = OccMath::acos(anArg);
       theURange[0].Add(theCoeffs.mFI1);
       theURange[0].Add(aDAngle + theCoeffs.mFI1);
       theURange[1].Add(thePeriod - aDAngle + theCoeffs.mFI1);
@@ -6228,7 +6229,7 @@ bool WorkWithBoundaries::BoundariesComputing(const ComputationMethods::stCoeffsV
         anArg = -1.0;
       }
 
-      const double aDAngle = acos(anArg);
+      const double aDAngle = OccMath::acos(anArg);
       theURange[0].Add(aDAngle + theCoeffs.mFI1);
       theURange[0].Add(thePeriod - aDAngle + theCoeffs.mFI1);
     }
@@ -6260,7 +6261,7 @@ bool WorkWithBoundaries::BoundariesComputing(const ComputationMethods::stCoeffsV
         anArg2 = -1.0;
       }
 
-      const double aDAngle1 = acos(anArg1), aDAngle2 = acos(anArg2);
+      const double aDAngle1 = OccMath::acos(anArg1), aDAngle2 = OccMath::acos(anArg2);
       //(U=[aDAngle1;aDAngle2]+aFI1) ||
       //(U=[2*PI-aDAngle2;2*PI-aDAngle1]+aFI1)
       theURange[0].Add(aDAngle1 + theCoeffs.mFI1);
@@ -6304,7 +6305,7 @@ bool WorkWithBoundaries::BoundariesComputing(const ComputationMethods::stCoeffsV
         anArg = -1.0;
       }
 
-      const double aDAngle = acos(anArg);
+      const double aDAngle = OccMath::acos(anArg);
       theURange[0].Add(theCoeffs.mFI1);
       theURange[0].Add(aDAngle + theCoeffs.mFI1);
       theURange[1].Add(thePeriod - aDAngle + theCoeffs.mFI1);
@@ -6325,7 +6326,7 @@ bool WorkWithBoundaries::BoundariesComputing(const ComputationMethods::stCoeffsV
         anArg = -1.0;
       }
 
-      const double aDAngle = acos(anArg);
+      const double aDAngle = OccMath::acos(anArg);
       theURange[0].Add(aDAngle + theCoeffs.mFI1);
       theURange[0].Add(thePeriod - aDAngle + theCoeffs.mFI1);
     }
@@ -6356,7 +6357,7 @@ bool WorkWithBoundaries::BoundariesComputing(const ComputationMethods::stCoeffsV
         anArg2 = -1.0;
       }
 
-      const double aDAngle1 = acos(anArg1), aDAngle2 = acos(anArg2);
+      const double aDAngle1 = OccMath::acos(anArg1), aDAngle2 = OccMath::acos(anArg2);
       theURange[0].Add(aDAngle1 + theCoeffs.mFI1);
       theURange[0].Add(aDAngle2 + theCoeffs.mFI1);
       theURange[1].Add(thePeriod - aDAngle2 + theCoeffs.mFI1);
@@ -6405,7 +6406,7 @@ static void CriticalPointsComputing(const ComputationMethods::stCoeffsValue& the
   theU1crit[2] = theUSurf1f;
   theU1crit[3] = theUSurf1l;
 
-  const double aCOS = cos(theCoeffs.mFI2);
+  const double aCOS = OccMath::cos(theCoeffs.mFI2);
   const double aBSB = std::abs(theCoeffs.mB);
   if ((theCoeffs.mC - aBSB <= aCOS) && (aCOS <= theCoeffs.mC + aBSB))
   {
@@ -6419,27 +6420,27 @@ static void CriticalPointsComputing(const ComputationMethods::stCoeffsValue& the
       anArg = -1.0;
     }
 
-    theU1crit[4] = -acos(anArg) + theCoeffs.mFI1;
-    theU1crit[5] = acos(anArg) + theCoeffs.mFI1;
+    theU1crit[4] = -OccMath::acos(anArg) + theCoeffs.mFI1;
+    theU1crit[5] = OccMath::acos(anArg) + theCoeffs.mFI1;
   }
 
-  double aSf = cos(theUSurf2f - theCoeffs.mFI2);
-  double aSl = cos(theUSurf2l - theCoeffs.mFI2);
+  double aSf = OccMath::cos(theUSurf2f - theCoeffs.mFI2);
+  double aSl = OccMath::cos(theUSurf2l - theCoeffs.mFI2);
   MinMax(aSf, aSl);
 
   // In accorance with pure mathematic, theU1crit[6] and [8]
   // must be -Precision::Infinite() instead of used +Precision::Infinite()
   theU1crit[6] = std::abs((aSl - theCoeffs.mC) / theCoeffs.mB) < 1.0
-                   ? -acos((aSl - theCoeffs.mC) / theCoeffs.mB) + theCoeffs.mFI1
+                   ? -OccMath::acos((aSl - theCoeffs.mC) / theCoeffs.mB) + theCoeffs.mFI1
                    : Precision::Infinite();
   theU1crit[7] = std::abs((aSf - theCoeffs.mC) / theCoeffs.mB) < 1.0
-                   ? -acos((aSf - theCoeffs.mC) / theCoeffs.mB) + theCoeffs.mFI1
+                   ? -OccMath::acos((aSf - theCoeffs.mC) / theCoeffs.mB) + theCoeffs.mFI1
                    : Precision::Infinite();
   theU1crit[8] = std::abs((aSf - theCoeffs.mC) / theCoeffs.mB) < 1.0
-                   ? acos((aSf - theCoeffs.mC) / theCoeffs.mB) + theCoeffs.mFI1
+                   ? OccMath::acos((aSf - theCoeffs.mC) / theCoeffs.mB) + theCoeffs.mFI1
                    : Precision::Infinite();
   theU1crit[9] = std::abs((aSl - theCoeffs.mC) / theCoeffs.mB) < 1.0
-                   ? acos((aSl - theCoeffs.mC) / theCoeffs.mB) + theCoeffs.mFI1
+                   ? OccMath::acos((aSl - theCoeffs.mC) / theCoeffs.mB) + theCoeffs.mFI1
                    : Precision::Infinite();
 
   theU1crit[10] = theCoeffs.mFI1;
@@ -6658,7 +6659,7 @@ static IntPatch_ImpImpIntersection::IntStatus CyCyNoGeometric(
     if (anRmin * aDeflection > 1.e-3)
     {
       double anAngle = 1.0e0 - aDeflection;
-      anAngle        = 2.0e0 * std::acos(anAngle);
+      anAngle        = 2.0e0 * OccMath::acos(anAngle);
       aNbP           = (int)(2. * M_PI / anAngle) + 1;
     }
     anOptdu = 2. * M_PI_2 / (double)(aNbP - 1);
@@ -7397,8 +7398,8 @@ static IntPatch_ImpImpIntersection::IntStatus CyCyNoGeometric(
 
             double aStepTmp = aStepMax;
 
-            const double aSinU1 = sin(anU1), aCosU1 = cos(anU1), aSinU2 = sin(aU2[i]),
-                         aCosU2 = cos(aU2[i]);
+            const double aSinU1 = OccMath::sin(anU1), aCosU1 = OccMath::cos(anU1), aSinU2 = OccMath::sin(aU2[i]),
+                         aCosU2 = OccMath::cos(aU2[i]);
 
             aMatr.SetCol(1, anEquationCoeffs.mVecC1);
             aMatr.SetCol(2, anEquationCoeffs.mVecC2);

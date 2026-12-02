@@ -22,6 +22,7 @@
 //   by:	Joelle CHAUVET / Jean-Marc LACHAUME
 //		Initialization of myCritValue for OSF
 
+#include <OccMath.hxx>
 #include <AdvApp2Var_ApproxF2var.hxx>
 #include <AdvApp2Var_Context.hxx>
 #include <AdvApp2Var_Criterion.hxx>
@@ -138,7 +139,7 @@ void AdvApp2Var_Patch::Discretise(const AdvApp2Var_Context&           Conditions
     for (iv = 0; iv <= myOrdInV; iv++)
     {
       // factor of normalization
-      rho = pow(du, iu) * pow(dv, iv);
+      rho = OccMath::pow(du, iu) * OccMath::pow(dv, iv);
 
       // F(U0,V0) and its derivatives normalized on (-1,1)
       valnorm = rho * ((Constraints.Node(myU0, myV0))->Point(iu, iv)).X();
@@ -204,7 +205,7 @@ void AdvApp2Var_Patch::Discretise(const AdvApp2Var_Context&           Conditions
   int ideb1, ideb2, ideb3, ideb4, jj;
   for (iu = 1; iu <= IORDRU; iu++)
   {
-    rho   = pow(du, iu);
+    rho   = OccMath::pow(du, iu);
     ideb1 = HSU0->Lower() + iu * SIZE - 1;
     ideb2 = HDU0->Lower() + iu * SIZE - 1;
     ideb3 = HSU1->Lower() + iu * SIZE - 1;
@@ -248,7 +249,7 @@ void AdvApp2Var_Patch::Discretise(const AdvApp2Var_Context&           Conditions
   // normalisation
   for (iv = 1; iv <= IORDRV; iv++)
   {
-    rho   = pow(dv, iv);
+    rho   = OccMath::pow(dv, iv);
     ideb1 = HSV0->Lower() + iv * SIZE - 1;
     ideb2 = HDV0->Lower() + iv * SIZE - 1;
     ideb3 = HSV1->Lower() + iv * SIZE - 1;
@@ -427,7 +428,7 @@ void AdvApp2Var_Patch::AddConstraints(const AdvApp2Var_Context&   Conditions,
 
   for (iu = 1; iu <= IORDRU; iu++)
   {
-    rho   = pow(du, iu);
+    rho   = OccMath::pow(du, iu);
     ideb0 = HIsoU0->Lower() + iu * SIZE - 1;
     ideb1 = HIsoU1->Lower() + iu * SIZE - 1;
     for (jj = 1; jj <= SIZE; jj++)
@@ -458,7 +459,7 @@ void AdvApp2Var_Patch::AddConstraints(const AdvApp2Var_Context&   Conditions,
   //  normalization of Isos V
   for (iv = 1; iv <= IORDRV; iv++)
   {
-    rho   = pow(dv, iv);
+    rho   = OccMath::pow(dv, iv);
     ideb0 = HIsoV0->Lower() + iv * SIZE - 1;
     ideb1 = HIsoV1->Lower() + iv * SIZE - 1;
     for (jj = 1; jj <= SIZE; jj++)
@@ -525,7 +526,7 @@ void AdvApp2Var_Patch::AddConstraints(const AdvApp2Var_Context&   Conditions,
   {
     for (iv = 0; iv <= myOrdInV; iv++)
     {
-      rho = pow(du, iu) * pow(dv, iv);
+      rho = OccMath::pow(du, iu) * OccMath::pow(dv, iv);
 
       // -F(U0,V0) and its derivatives normalized on (-1,1)
       ideb    = HCOINS->Lower() + NDIMEN * iu + NDIMEN * (IORDRU + 2) * iv - 1;

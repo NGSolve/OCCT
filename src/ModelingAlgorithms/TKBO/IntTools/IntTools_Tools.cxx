@@ -13,6 +13,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <Bnd_Box.hxx>
 #include <BRep_Builder.hxx>
 #include <BRep_Tool.hxx>
@@ -795,8 +796,8 @@ double IntTools_Tools::ComputeIntRange(const double theTol1,
     double a1, a2, anAngle;
     //
     anAngle = (theAngle > M_PI_2) ? (M_PI - theAngle) : theAngle;
-    a1      = theTol1 * tan(M_PI_2 - anAngle);
-    a2      = theTol2 / sin(anAngle);
+    a1      = theTol1 * OccMath::tan(M_PI_2 - anAngle);
+    a2      = theTol2 / OccMath::sin(anAngle);
     aDt     = a1 + a2;
   }
   //

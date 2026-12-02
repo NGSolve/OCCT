@@ -731,7 +731,7 @@ inline bool GeomEval_RepUtils::TryEvalCurveDNMapped(const GeomEval_RepCurveDesc:
   }
 
   const gp_Vec aRepVec = theDesc.Representation->EvalDN(aURep, theN);
-  const double aScaleN = std::pow(theDesc.ParamMap.Scale, theN);
+  const double aScaleN = OccMath::pow(theDesc.ParamMap.Scale, theN);
   theResult            = aRepVec * aScaleN;
   return true;
 }
@@ -914,7 +914,7 @@ inline bool GeomEval_RepUtils::TryEvalSurfaceDNMapped(
 
   const gp_Vec aRepVec = theDesc.Representation->EvalDN(aURep, aVRep, aNuRep, aNvRep);
   const double aScale =
-    std::pow(theDesc.ParamMap.ScaleU, aNuRep) * std::pow(theDesc.ParamMap.ScaleV, aNvRep);
+    OccMath::pow(theDesc.ParamMap.ScaleU, aNuRep) * OccMath::pow(theDesc.ParamMap.ScaleV, aNvRep);
   theResult = aRepVec * aScale;
   return true;
 }

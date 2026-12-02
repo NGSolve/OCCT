@@ -14,6 +14,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <APIHeaderSection_MakeHeader.hxx>
 #include <gp_Pnt.hxx>
 #include <Interface_EntityIterator.hxx>
@@ -717,7 +718,7 @@ bool STEPConstruct_ValidationProps::GetPropReal(
       if (unit.LengthDone())
       {
         double lengthFactor = unit.LengthFactor();
-        scale *= pow(lengthFactor, exp);
+        scale *= OccMath::pow(lengthFactor, exp);
       }
     }
   }

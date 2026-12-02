@@ -20,6 +20,7 @@
   #define No_Exception
 #endif
 
+#include <OccMath.hxx>
 #include <ElSLib.hxx>
 #include <gp.hxx>
 #include <gp_Ax3.hxx>
@@ -78,10 +79,10 @@ gp_Pnt ElSLib::ConeValue(const double  U,
   const gp_XYZ& YDir = Pos.YDirection().XYZ();
   const gp_XYZ& ZDir = Pos.Direction().XYZ();
   const gp_XYZ& PLoc = Pos.Location().XYZ();
-  double        R    = Radius + V * sin(SAngle);
-  double        A3   = V * cos(SAngle);
-  double        A1   = R * cos(U);
-  double        A2   = R * sin(U);
+  double        R    = Radius + V * OccMath::sin(SAngle);
+  double        A3   = V * OccMath::cos(SAngle);
+  double        A1   = R * OccMath::cos(U);
+  double        A2   = R * OccMath::sin(U);
   return gp_Pnt(A1 * XDir.X() + A2 * YDir.X() + A3 * ZDir.X() + PLoc.X(),
                 A1 * XDir.Y() + A2 * YDir.Y() + A3 * ZDir.Y() + PLoc.Y(),
                 A1 * XDir.Z() + A2 * YDir.Z() + A3 * ZDir.Z() + PLoc.Z());
@@ -97,8 +98,8 @@ gp_Pnt ElSLib::CylinderValue(const double U, const double V, const gp_Ax3& Pos, 
   const gp_XYZ& YDir = Pos.YDirection().XYZ();
   const gp_XYZ& ZDir = Pos.Direction().XYZ();
   const gp_XYZ& PLoc = Pos.Location().XYZ();
-  double        A1   = Radius * cos(U);
-  double        A2   = Radius * sin(U);
+  double        A1   = Radius * OccMath::cos(U);
+  double        A2   = Radius * OccMath::sin(U);
   return gp_Pnt(A1 * XDir.X() + A2 * YDir.X() + V * ZDir.X() + PLoc.X(),
                 A1 * XDir.Y() + A2 * YDir.Y() + V * ZDir.Y() + PLoc.Y(),
                 A1 * XDir.Z() + A2 * YDir.Z() + V * ZDir.Z() + PLoc.Z());
@@ -114,10 +115,10 @@ gp_Pnt ElSLib::SphereValue(const double U, const double V, const gp_Ax3& Pos, co
   const gp_XYZ& YDir = Pos.YDirection().XYZ();
   const gp_XYZ& ZDir = Pos.Direction().XYZ();
   const gp_XYZ& PLoc = Pos.Location().XYZ();
-  double        R    = Radius * cos(V);
-  double        A3   = Radius * sin(V);
-  double        A1   = R * cos(U);
-  double        A2   = R * sin(U);
+  double        R    = Radius * OccMath::cos(V);
+  double        A3   = Radius * OccMath::sin(V);
+  double        A1   = R * OccMath::cos(U);
+  double        A2   = R * OccMath::sin(U);
   return gp_Pnt(A1 * XDir.X() + A2 * YDir.X() + A3 * ZDir.X() + PLoc.X(),
                 A1 * XDir.Y() + A2 * YDir.Y() + A3 * ZDir.Y() + PLoc.Y(),
                 A1 * XDir.Z() + A2 * YDir.Z() + A3 * ZDir.Z() + PLoc.Z());
@@ -138,10 +139,10 @@ gp_Pnt ElSLib::TorusValue(const double  U,
   const gp_XYZ& YDir = Pos.YDirection().XYZ();
   const gp_XYZ& ZDir = Pos.Direction().XYZ();
   const gp_XYZ& PLoc = Pos.Location().XYZ();
-  double        R    = MajorRadius + MinorRadius * cos(V);
-  double        A3   = MinorRadius * sin(V);
-  double        A1   = R * cos(U);
-  double        A2   = R * sin(U);
+  double        R    = MajorRadius + MinorRadius * OccMath::cos(V);
+  double        A3   = MinorRadius * OccMath::sin(V);
+  double        A1   = R * OccMath::cos(U);
+  double        A2   = R * OccMath::sin(U);
   //  Modified by skv - Tue Sep  9 15:10:34 2003 OCC620 Begin
   double eps = 10. * (MinorRadius + MajorRadius) * RealEpsilon();
 
@@ -190,12 +191,12 @@ gp_Vec ElSLib::ConeDN(const double  U,
   gp_XYZ Xdir = Pos.XDirection().XYZ();
   gp_XYZ Ydir = Pos.YDirection().XYZ();
   double Um   = U + Nu * M_PI_2; // M_PI * 0.5
-  Xdir.Multiply(cos(Um));
-  Ydir.Multiply(sin(Um));
+  Xdir.Multiply(OccMath::cos(Um));
+  Ydir.Multiply(OccMath::sin(Um));
   Xdir.Add(Ydir);
   if (Nv == 0)
   {
-    Xdir.Multiply(Radius + V * sin(SAngle));
+    Xdir.Multiply(Radius + V * OccMath::sin(SAngle));
     if (Nu == 0)
     {
       Xdir.Add(Pos.Location().XYZ());
@@ -204,10 +205,10 @@ gp_Vec ElSLib::ConeDN(const double  U,
   }
   else if (Nv == 1)
   {
-    Xdir.Multiply(sin(SAngle));
+    Xdir.Multiply(OccMath::sin(SAngle));
     if (Nu == 0)
     {
-      Xdir.Add(Pos.Direction().XYZ() * cos(SAngle));
+      Xdir.Add(Pos.Direction().XYZ() * OccMath::cos(SAngle));
     }
     return gp_Vec(Xdir);
   }
@@ -227,8 +228,8 @@ gp_Vec ElSLib::CylinderDN(const double U,
   }
   if (Nv == 0)
   {
-    double RCosU = Radius * cos(U);
-    double RSinU = Radius * sin(U);
+    double RCosU = Radius * OccMath::cos(U);
+    double RSinU = Radius * OccMath::sin(U);
     gp_XYZ Xdir  = Pos.XDirection().XYZ();
     gp_XYZ Ydir  = Pos.YDirection().XYZ();
     if ((Nu + 6) % 4 == 0)
@@ -275,16 +276,16 @@ gp_Vec ElSLib::SphereDN(const double  U,
   {
     return gp_Vec();
   }
-  double        CosU  = cos(U);
-  double        SinU  = sin(U);
-  double        RCosV = Radius * cos(V);
+  double        CosU  = OccMath::cos(U);
+  double        SinU  = OccMath::sin(U);
+  double        RCosV = Radius * OccMath::cos(V);
   const gp_XYZ& XDir  = Pos.XDirection().XYZ();
   const gp_XYZ& YDir  = Pos.YDirection().XYZ();
   const gp_XYZ& ZDir  = Pos.Direction().XYZ();
   double        A1, A2, A3, X, Y, Z;
   if (Nu == 0)
   {
-    double RSinV = Radius * sin(V);
+    double RSinV = Radius * OccMath::sin(V);
     if (IsOdd(Nv))
     {
       A1 = -RSinV * CosU;
@@ -331,7 +332,7 @@ gp_Vec ElSLib::SphereDN(const double  U,
   }
   else
   {
-    double RSinV = Radius * sin(V);
+    double RSinV = Radius * OccMath::sin(V);
     if (IsOdd(Nu))
     {
       A1 = -SinU;
@@ -376,8 +377,8 @@ gp_Vec ElSLib::TorusDN(const double  U,
   {
     return gp_Vec();
   }
-  double        CosU = cos(U);
-  double        SinU = sin(U);
+  double        CosU = OccMath::cos(U);
+  double        SinU = OccMath::sin(U);
   const gp_XYZ& XDir = Pos.XDirection().XYZ();
   const gp_XYZ& YDir = Pos.YDirection().XYZ();
   const gp_XYZ& ZDir = Pos.Direction().XYZ();
@@ -387,7 +388,7 @@ gp_Vec ElSLib::TorusDN(const double  U,
   //  Modified by skv - Tue Sep  9 15:10:34 2003 OCC620 End
   if (Nv == 0)
   {
-    double R = MajorRadius + MinorRadius * cos(V);
+    double R = MajorRadius + MinorRadius * OccMath::cos(V);
     if (IsOdd(Nu))
     {
       A1 = -R * SinU;
@@ -421,8 +422,8 @@ gp_Vec ElSLib::TorusDN(const double  U,
   }
   else if (Nu == 0)
   {
-    double RCosV = MinorRadius * cos(V);
-    double RSinV = MinorRadius * sin(V);
+    double RCosV = MinorRadius * OccMath::cos(V);
+    double RSinV = MinorRadius * OccMath::sin(V);
     if (IsOdd(Nv))
     {
       A1 = -RSinV * CosU;
@@ -465,7 +466,7 @@ gp_Vec ElSLib::TorusDN(const double  U,
   {
     if (IsOdd(Nu) && IsOdd(Nv))
     {
-      double RSinV = MinorRadius * sin(V);
+      double RSinV = MinorRadius * OccMath::sin(V);
       A1           = RSinV * SinU;
       A2           = -RSinV * CosU;
       //  Modified by skv - Tue Sep  9 15:10:34 2003 OCC620 Begin
@@ -485,7 +486,7 @@ gp_Vec ElSLib::TorusDN(const double  U,
     }
     else if (IsEven(Nu) && IsEven(Nv))
     {
-      double RCosV = MinorRadius * cos(V);
+      double RCosV = MinorRadius * OccMath::cos(V);
       A1           = RCosV * CosU;
       A2           = RCosV * SinU;
       //  Modified by skv - Tue Sep  9 15:10:34 2003 OCC620 Begin
@@ -505,7 +506,7 @@ gp_Vec ElSLib::TorusDN(const double  U,
     }
     else if (IsEven(Nv) && IsOdd(Nu))
     {
-      double RCosV = MinorRadius * cos(V);
+      double RCosV = MinorRadius * OccMath::cos(V);
       A1           = RCosV * SinU;
       A2           = -RCosV * CosU;
       //  Modified by skv - Tue Sep  9 15:10:34 2003 OCC620 Begin
@@ -531,7 +532,7 @@ gp_Vec ElSLib::TorusDN(const double  U,
     }
     else if (IsOdd(Nv) && IsEven(Nu))
     {
-      double RSinV = MinorRadius * sin(V);
+      double RSinV = MinorRadius * OccMath::sin(V);
       A1           = RSinV * CosU;
       A2           = RSinV * SinU;
       //  Modified by skv - Tue Sep  9 15:10:34 2003 OCC620 Begin
@@ -580,10 +581,10 @@ void ElSLib::ConeD0(const double  U,
   const gp_XYZ& YDir = Pos.YDirection().XYZ();
   const gp_XYZ& ZDir = Pos.Direction().XYZ();
   const gp_XYZ& PLoc = Pos.Location().XYZ();
-  double        R    = Radius + V * sin(SAngle);
-  double        A3   = V * cos(SAngle);
-  double        A1   = R * cos(U);
-  double        A2   = R * sin(U);
+  double        R    = Radius + V * OccMath::sin(SAngle);
+  double        A3   = V * OccMath::cos(SAngle);
+  double        A1   = R * OccMath::cos(U);
+  double        A2   = R * OccMath::sin(U);
   P.SetX(A1 * XDir.X() + A2 * YDir.X() + A3 * ZDir.X() + PLoc.X());
   P.SetY(A1 * XDir.Y() + A2 * YDir.Y() + A3 * ZDir.Y() + PLoc.Y());
   P.SetZ(A1 * XDir.Z() + A2 * YDir.Z() + A3 * ZDir.Z() + PLoc.Z());
@@ -599,8 +600,8 @@ void ElSLib::CylinderD0(const double  U,
   const gp_XYZ& YDir = Pos.YDirection().XYZ();
   const gp_XYZ& ZDir = Pos.Direction().XYZ();
   const gp_XYZ& PLoc = Pos.Location().XYZ();
-  double        A1   = Radius * cos(U);
-  double        A2   = Radius * sin(U);
+  double        A1   = Radius * OccMath::cos(U);
+  double        A2   = Radius * OccMath::sin(U);
   P.SetX(A1 * XDir.X() + A2 * YDir.X() + V * ZDir.X() + PLoc.X());
   P.SetY(A1 * XDir.Y() + A2 * YDir.Y() + V * ZDir.Y() + PLoc.Y());
   P.SetZ(A1 * XDir.Z() + A2 * YDir.Z() + V * ZDir.Z() + PLoc.Z());
@@ -616,10 +617,10 @@ void ElSLib::SphereD0(const double  U,
   const gp_XYZ& YDir = Pos.YDirection().XYZ();
   const gp_XYZ& ZDir = Pos.Direction().XYZ();
   const gp_XYZ& PLoc = Pos.Location().XYZ();
-  double        R    = Radius * cos(V);
-  double        A3   = Radius * sin(V);
-  double        A1   = R * cos(U);
-  double        A2   = R * sin(U);
+  double        R    = Radius * OccMath::cos(V);
+  double        A3   = Radius * OccMath::sin(V);
+  double        A1   = R * OccMath::cos(U);
+  double        A2   = R * OccMath::sin(U);
   P.SetX(A1 * XDir.X() + A2 * YDir.X() + A3 * ZDir.X() + PLoc.X());
   P.SetY(A1 * XDir.Y() + A2 * YDir.Y() + A3 * ZDir.Y() + PLoc.Y());
   P.SetZ(A1 * XDir.Z() + A2 * YDir.Z() + A3 * ZDir.Z() + PLoc.Z());
@@ -636,10 +637,10 @@ void ElSLib::TorusD0(const double  U,
   const gp_XYZ& YDir = Pos.YDirection().XYZ();
   const gp_XYZ& ZDir = Pos.Direction().XYZ();
   const gp_XYZ& PLoc = Pos.Location().XYZ();
-  double        R    = MajorRadius + MinorRadius * cos(V);
-  double        A3   = MinorRadius * sin(V);
-  double        A1   = R * cos(U);
-  double        A2   = R * sin(U);
+  double        R    = MajorRadius + MinorRadius * OccMath::cos(V);
+  double        A3   = MinorRadius * OccMath::sin(V);
+  double        A1   = R * OccMath::cos(U);
+  double        A2   = R * OccMath::sin(U);
   //  Modified by skv - Tue Sep  9 15:10:34 2003 OCC620 Begin
   double eps = 10. * (MinorRadius + MajorRadius) * RealEpsilon();
 
@@ -708,10 +709,10 @@ void ElSLib::ConeD1(const double  U,
   const gp_XYZ& YDir = Pos.YDirection().XYZ();
   const gp_XYZ& ZDir = Pos.Direction().XYZ();
   const gp_XYZ& PLoc = Pos.Location().XYZ();
-  double        CosU = cos(U);
-  double        SinU = sin(U);
-  double        CosA = cos(SAngle);
-  double        SinA = sin(SAngle);
+  double        CosU = OccMath::cos(U);
+  double        SinU = OccMath::sin(U);
+  double        CosA = OccMath::cos(SAngle);
+  double        SinA = OccMath::sin(SAngle);
   double        R    = Radius + V * SinA;
   double        A3   = V * CosA;
   double        A1   = R * CosU;
@@ -741,8 +742,8 @@ void ElSLib::CylinderD1(const double  U,
   const gp_XYZ& YDir = Pos.YDirection().XYZ();
   const gp_XYZ& ZDir = Pos.Direction().XYZ();
   const gp_XYZ& PLoc = Pos.Location().XYZ();
-  double        A1   = Radius * cos(U);
-  double        A2   = Radius * sin(U);
+  double        A1   = Radius * OccMath::cos(U);
+  double        A2   = Radius * OccMath::sin(U);
   P.SetX(A1 * XDir.X() + A2 * YDir.X() + V * ZDir.X() + PLoc.X());
   P.SetY(A1 * XDir.Y() + A2 * YDir.Y() + V * ZDir.Y() + PLoc.Y());
   P.SetZ(A1 * XDir.Z() + A2 * YDir.Z() + V * ZDir.Z() + PLoc.Z());
@@ -775,10 +776,10 @@ void ElSLib::SphereD1(const double  U,
   const gp_XYZ& YDir = Pos.YDirection().XYZ();
   const gp_XYZ& ZDir = Pos.Direction().XYZ();
   const gp_XYZ& PLoc = Pos.Location().XYZ();
-  double        CosU = cos(U);
-  double        SinU = sin(U);
-  double        R1   = Radius * cos(V);
-  double        R2   = Radius * sin(V);
+  double        CosU = OccMath::cos(U);
+  double        SinU = OccMath::sin(U);
+  double        R1   = Radius * OccMath::cos(V);
+  double        R2   = Radius * OccMath::sin(V);
   double        A1   = R1 * CosU;
   double        A2   = R1 * SinU;
   double        A3   = R2 * CosU;
@@ -821,10 +822,10 @@ void ElSLib::TorusD1(const double  U,
   const gp_XYZ& YDir = Pos.YDirection().XYZ();
   const gp_XYZ& ZDir = Pos.Direction().XYZ();
   const gp_XYZ& PLoc = Pos.Location().XYZ();
-  double        CosU = cos(U);
-  double        SinU = sin(U);
-  double        R1   = MinorRadius * cos(V);
-  double        R2   = MinorRadius * sin(V);
+  double        CosU = OccMath::cos(U);
+  double        SinU = OccMath::sin(U);
+  double        R1   = MinorRadius * OccMath::cos(V);
+  double        R2   = MinorRadius * OccMath::sin(V);
   double        R    = MajorRadius + R1;
   double        A1   = R * CosU;
   double        A2   = R * SinU;
@@ -899,10 +900,10 @@ void ElSLib::ConeD2(const double  U,
   const gp_XYZ& YDir  = Pos.YDirection().XYZ();
   const gp_XYZ& ZDir  = Pos.Direction().XYZ();
   const gp_XYZ& PLoc  = Pos.Location().XYZ();
-  double        CosU  = cos(U);
-  double        SinU  = sin(U);
-  double        CosA  = cos(SAngle);
-  double        SinA  = sin(SAngle);
+  double        CosU  = OccMath::cos(U);
+  double        SinU  = OccMath::sin(U);
+  double        CosA  = OccMath::cos(SAngle);
+  double        SinA  = OccMath::sin(SAngle);
   double        R     = Radius + V * SinA;
   double        A3    = V * CosA;
   double        A1    = R * CosU;
@@ -947,8 +948,8 @@ void ElSLib::CylinderD2(const double  U,
   const gp_XYZ& YDir  = Pos.YDirection().XYZ();
   const gp_XYZ& ZDir  = Pos.Direction().XYZ();
   const gp_XYZ& PLoc  = Pos.Location().XYZ();
-  double        A1    = Radius * cos(U);
-  double        A2    = Radius * sin(U);
+  double        A1    = Radius * OccMath::cos(U);
+  double        A2    = Radius * OccMath::sin(U);
   double        Som1X = A1 * XDir.X() + A2 * YDir.X();
   double        Som1Y = A1 * XDir.Y() + A2 * YDir.Y();
   double        Som1Z = A1 * XDir.Z() + A2 * YDir.Z();
@@ -1002,10 +1003,10 @@ void ElSLib::SphereD2(const double  U,
   const gp_XYZ& YDir  = Pos.YDirection().XYZ();
   const gp_XYZ& ZDir  = Pos.Direction().XYZ();
   const gp_XYZ& PLoc  = Pos.Location().XYZ();
-  double        CosU  = cos(U);
-  double        SinU  = sin(U);
-  double        R1    = Radius * cos(V);
-  double        R2    = Radius * sin(V);
+  double        CosU  = OccMath::cos(U);
+  double        SinU  = OccMath::sin(U);
+  double        R1    = Radius * OccMath::cos(V);
+  double        R2    = Radius * OccMath::sin(V);
   double        A1    = R1 * CosU;
   double        A2    = R1 * SinU;
   double        A3    = R2 * CosU;
@@ -1074,10 +1075,10 @@ void ElSLib::TorusD2(const double  U,
   const gp_XYZ& YDir = Pos.YDirection().XYZ();
   const gp_XYZ& ZDir = Pos.Direction().XYZ();
   const gp_XYZ& PLoc = Pos.Location().XYZ();
-  double        CosU = cos(U);
-  double        SinU = sin(U);
-  double        R1   = MinorRadius * cos(V);
-  double        R2   = MinorRadius * sin(V);
+  double        CosU = OccMath::cos(U);
+  double        SinU = OccMath::sin(U);
+  double        R1   = MinorRadius * OccMath::cos(V);
+  double        R2   = MinorRadius * OccMath::sin(V);
   double        R    = MajorRadius + R1;
   double        A1   = R * CosU;
   double        A2   = R * SinU;
@@ -1192,10 +1193,10 @@ void ElSLib::ConeD3(const double  U,
   const gp_XYZ& YDir  = Pos.YDirection().XYZ();
   const gp_XYZ& ZDir  = Pos.Direction().XYZ();
   const gp_XYZ& PLoc  = Pos.Location().XYZ();
-  double        CosU  = cos(U);
-  double        SinU  = sin(U);
-  double        CosA  = cos(SAngle);
-  double        SinA  = sin(SAngle);
+  double        CosU  = OccMath::cos(U);
+  double        SinU  = OccMath::sin(U);
+  double        CosA  = OccMath::cos(SAngle);
+  double        SinA  = OccMath::sin(SAngle);
   double        R     = Radius + V * SinA;
   double        A3    = V * CosA;
   double        A1    = R * CosU;
@@ -1262,8 +1263,8 @@ void ElSLib::CylinderD3(const double  U,
   const gp_XYZ& YDir  = Pos.YDirection().XYZ();
   const gp_XYZ& ZDir  = Pos.Direction().XYZ();
   const gp_XYZ& PLoc  = Pos.Location().XYZ();
-  double        A1    = Radius * cos(U);
-  double        A2    = Radius * sin(U);
+  double        A1    = Radius * OccMath::cos(U);
+  double        A2    = Radius * OccMath::sin(U);
   double        Som1X = A1 * XDir.X() + A2 * YDir.X();
   double        Som1Y = A1 * XDir.Y() + A2 * YDir.Y();
   double        Som1Z = A1 * XDir.Z() + A2 * YDir.Z();
@@ -1345,10 +1346,10 @@ void ElSLib::SphereD3(const double  U,
   const gp_XYZ& YDir  = Pos.YDirection().XYZ();
   const gp_XYZ& ZDir  = Pos.Direction().XYZ();
   const gp_XYZ& PLoc  = Pos.Location().XYZ();
-  double        CosU  = cos(U);
-  double        SinU  = sin(U);
-  double        R1    = Radius * cos(V);
-  double        R2    = Radius * sin(V);
+  double        CosU  = OccMath::cos(U);
+  double        SinU  = OccMath::sin(U);
+  double        R1    = Radius * OccMath::cos(V);
+  double        R2    = Radius * OccMath::sin(V);
   double        A1    = R1 * CosU;
   double        A2    = R1 * SinU;
   double        A3    = R2 * CosU;
@@ -1451,10 +1452,10 @@ void ElSLib::TorusD3(const double  U,
   const gp_XYZ& YDir = Pos.YDirection().XYZ();
   const gp_XYZ& ZDir = Pos.Direction().XYZ();
   const gp_XYZ& PLoc = Pos.Location().XYZ();
-  double        CosU = cos(U);
-  double        SinU = sin(U);
-  double        R1   = MinorRadius * cos(V);
-  double        R2   = MinorRadius * sin(V);
+  double        CosU = OccMath::cos(U);
+  double        SinU = OccMath::sin(U);
+  double        R1   = MinorRadius * OccMath::cos(V);
+  double        R2   = MinorRadius * OccMath::sin(V);
   double        R    = MajorRadius + R1;
   double        A1   = R * CosU;
   double        A2   = R * SinU;
@@ -1564,7 +1565,7 @@ void ElSLib::CylinderParameters(const gp_Ax3& Pos,
   gp_Trsf T;
   T.SetTransformation(Pos);
   gp_Pnt Ploc = P.Transformed(T);
-  U           = atan2(Ploc.Y(), Ploc.X());
+  U           = OccMath::atan2(Ploc.Y(), Ploc.X());
   normalizeAngle(U);
   V = Ploc.Z();
 }
@@ -1587,14 +1588,14 @@ void ElSLib::ConeParameters(const gp_Ax3& Pos,
   {
     U = 0.0;
   }
-  else if (-Radius > Ploc.Z() * std::tan(SAngle))
+  else if (-Radius > Ploc.Z() * OccMath::tan(SAngle))
   {
     // the point is at the wrong side of the apex
-    U = atan2(-Ploc.Y(), -Ploc.X());
+    U = OccMath::atan2(-Ploc.Y(), -Ploc.X());
   }
   else
   {
-    U = atan2(Ploc.Y(), Ploc.X());
+    U = OccMath::atan2(Ploc.Y(), Ploc.X());
   }
   normalizeAngle(U);
 
@@ -1607,7 +1608,7 @@ void ElSLib::ConeParameters(const gp_Ax3& Pos,
   // Method that permits to find V of the projected point if the point
   // is not actually on the cone.
 
-  V = sin(SAngle) * (Ploc.X() * cos(U) + Ploc.Y() * sin(U) - Radius) + cos(SAngle) * Ploc.Z();
+  V = OccMath::sin(SAngle) * (Ploc.X() * OccMath::cos(U) + Ploc.Y() * OccMath::sin(U) - Radius) + OccMath::cos(SAngle) * Ploc.Z();
 }
 
 //=================================================================================================
@@ -1638,8 +1639,8 @@ void ElSLib::SphereParameters(const gp_Ax3& Pos,
   }
   else
   {
-    V = atan(z / l);
-    U = atan2(y, x);
+    V = OccMath::atan(z / l);
+    U = OccMath::atan2(y, x);
     normalizeAngle(U);
   }
 }
@@ -1660,11 +1661,11 @@ void ElSLib::TorusParameters(const gp_Ax3& Pos,
   Ploc.Coord(x, y, z);
 
   // all that to process case of  Major < Minor.
-  U = atan2(y, x);
+  U = OccMath::atan2(y, x);
   if (MajorRadius < MinorRadius)
   {
-    const double cosu  = cos(U);
-    const double sinu  = sin(U);
+    const double cosu  = OccMath::cos(U);
+    const double sinu  = OccMath::sin(U);
     const double z2    = z * z;
     const double MinR2 = MinorRadius * MinorRadius;
     const double RCosU = MajorRadius * cosu;
@@ -1683,8 +1684,8 @@ void ElSLib::TorusParameters(const gp_Ax3& Pos,
     }
   }
   normalizeAngle(U);
-  const double cosu = cos(U);
-  const double sinu = sin(U);
+  const double cosu = OccMath::cos(U);
+  const double sinu = OccMath::sin(U);
   const gp_Dir dx(cosu, sinu, 0.);
   const gp_XYZ dPV(x - MajorRadius * cosu, y - MajorRadius * sinu, z);
   const double aMag = dPV.Modulus();
@@ -1740,7 +1741,7 @@ gp_Circ ElSLib::SphereUIso(const gp_Ax3& Pos, const double Radius, const double 
   gp_Vec  dx = Pos.XDirection();
   gp_Vec  dy = Pos.YDirection();
   gp_Dir  dz = Pos.Direction();
-  gp_Dir  cx = cos(U) * dx + sin(U) * dy;
+  gp_Dir  cx = OccMath::cos(U) * dx + OccMath::sin(U) * dy;
   gp_Ax2  axes(Pos.Location(), cx.Crossed(dz), cx);
   gp_Circ Circ(axes, Radius);
   return Circ;
@@ -1756,7 +1757,7 @@ gp_Circ ElSLib::TorusUIso(const gp_Ax3& Pos,
   gp_Vec dx = Pos.XDirection();
   gp_Vec dy = Pos.YDirection();
   gp_Dir dz = Pos.Direction();
-  gp_Dir cx = cos(U) * dx + sin(U) * dy;
+  gp_Dir cx = OccMath::cos(U) * dx + OccMath::sin(U) * dy;
   gp_Ax2 axes(Pos.Location(), cx.Crossed(dz), cx);
   gp_Vec Ve = cx;
   Ve *= MajorRadius;
@@ -1797,9 +1798,9 @@ gp_Circ ElSLib::ConeVIso(const gp_Ax3& Pos,
 {
   gp_Ax3 axes(Pos);
   gp_Vec Ve(Pos.Direction());
-  Ve.Multiply(V * cos(SAngle));
+  Ve.Multiply(V * OccMath::cos(SAngle));
   axes.Translate(Ve);
-  double R = Radius + V * sin(SAngle);
+  double R = Radius + V * OccMath::sin(SAngle);
   if (R < 0)
   {
     axes.XReverse();
@@ -1816,9 +1817,9 @@ gp_Circ ElSLib::SphereVIso(const gp_Ax3& Pos, const double Radius, const double 
 {
   gp_Ax2 axes = Pos.Ax2();
   gp_Vec Ve(Pos.Direction());
-  Ve.Multiply(Radius * sin(V));
+  Ve.Multiply(Radius * OccMath::sin(V));
   axes.Translate(Ve);
-  double radius = Radius * cos(V);
+  double radius = Radius * OccMath::cos(V);
   // #23170: if V is even slightly (e.g. by double epsilon) greater than PI/2,
   // radius will become negative and constructor of gp_Circ will raise exception.
   // Lets try to create correct isoline even on analytical continuation for |V| > PI/2...
@@ -1840,9 +1841,9 @@ gp_Circ ElSLib::TorusVIso(const gp_Ax3& Pos,
 {
   gp_Ax3 axes = Pos.Ax2();
   gp_Vec Ve(Pos.Direction());
-  Ve.Multiply(MinorRadius * sin(V));
+  Ve.Multiply(MinorRadius * OccMath::sin(V));
   axes.Translate(Ve);
-  double R = MajorRadius + MinorRadius * cos(V);
+  double R = MajorRadius + MinorRadius * OccMath::cos(V);
   if (R < 0)
   {
     axes.XReverse();

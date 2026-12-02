@@ -14,6 +14,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <Expr.hxx>
 #include <Expr_ArgTanh.hxx>
 #include <Expr_GeneralExpression.hxx>
@@ -37,7 +38,7 @@ occ::handle<Expr_GeneralExpression> Expr_ArgTanh::ShallowSimplified() const
   if (op->IsKind(STANDARD_TYPE(Expr_NumericValue)))
   {
     occ::handle<Expr_NumericValue> valop = occ::down_cast<Expr_NumericValue>(op);
-    return new Expr_NumericValue(std::atanh(valop->GetValue()));
+    return new Expr_NumericValue(OccMath::atanh(valop->GetValue()));
   }
   if (op->IsKind(STANDARD_TYPE(Expr_Tanh)))
   {
@@ -93,7 +94,7 @@ double Expr_ArgTanh::Evaluate(const NCollection_Array1<occ::handle<Expr_NamedUnk
                               const NCollection_Array1<double>&                         vals) const
 {
   double val = Operand()->Evaluate(vars, vals);
-  return std::log((1.0 + val) / (1.0 - val)) / 2.0;
+  return OccMath::log((1.0 + val) / (1.0 - val)) / 2.0;
 }
 
 TCollection_AsciiString Expr_ArgTanh::String() const

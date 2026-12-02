@@ -19,6 +19,7 @@
 
 #define No_Standard_OutOfRange
 
+#include <OccMath.hxx>
 #include <gp_Trsf.hxx>
 
 #include <gp.hxx>
@@ -367,11 +368,11 @@ void gp_Trsf::SetValues(const double a11,
                                       "gp_Trsf::SetValues, null determinant");
   if (s > 0)
   {
-    s = std::pow(s, 1. / 3.);
+    s = OccMath::pow(s, 1. / 3.);
   }
   else
   {
-    s = -std::pow(-s, 1. / 3.);
+    s = -OccMath::pow(-s, 1. / 3.);
   }
   M.Divide(s);
 

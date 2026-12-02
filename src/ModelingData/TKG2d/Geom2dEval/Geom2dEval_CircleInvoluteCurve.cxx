@@ -11,6 +11,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <Geom2dEval_CircleInvoluteCurve.hxx>
 
 #include <gp_Trsf2d.hxx>
@@ -147,8 +148,8 @@ gp_Pnt2d Geom2dEval_CircleInvoluteCurve::EvalD0(const double U) const
   const gp_XY& aXD = myPosition.Direction().XY();
   const gp_XY  aYD(-aXD.Y(), aXD.X());
 
-  const double aCosU = std::cos(U);
-  const double aSinU = std::sin(U);
+  const double aCosU = OccMath::cos(U);
+  const double aSinU = OccMath::sin(U);
 
   // C(t) = O + R*(cos(t) + t*sin(t))*XDir + R*(sin(t) - t*cos(t))*YDir
   return gp_Pnt2d(anO + myRadius * (aCosU + U * aSinU) * aXD
@@ -163,8 +164,8 @@ Geom2d_Curve::ResD1 Geom2dEval_CircleInvoluteCurve::EvalD1(const double U) const
   const gp_XY& aXD = myPosition.Direction().XY();
   const gp_XY  aYD(-aXD.Y(), aXD.X());
 
-  const double aCosU = std::cos(U);
-  const double aSinU = std::sin(U);
+  const double aCosU = OccMath::cos(U);
+  const double aSinU = OccMath::sin(U);
 
   Geom2d_Curve::ResD1 aResult;
   aResult.Point =
@@ -184,8 +185,8 @@ Geom2d_Curve::ResD2 Geom2dEval_CircleInvoluteCurve::EvalD2(const double U) const
   const gp_XY& aXD = myPosition.Direction().XY();
   const gp_XY  aYD(-aXD.Y(), aXD.X());
 
-  const double aCosU = std::cos(U);
-  const double aSinU = std::sin(U);
+  const double aCosU = OccMath::cos(U);
+  const double aSinU = OccMath::sin(U);
 
   Geom2d_Curve::ResD2 aResult;
   aResult.Point =
@@ -208,8 +209,8 @@ Geom2d_Curve::ResD3 Geom2dEval_CircleInvoluteCurve::EvalD3(const double U) const
   const gp_XY& aXD = myPosition.Direction().XY();
   const gp_XY  aYD(-aXD.Y(), aXD.X());
 
-  const double aCosU = std::cos(U);
-  const double aSinU = std::sin(U);
+  const double aCosU = OccMath::cos(U);
+  const double aSinU = OccMath::sin(U);
 
   Geom2d_Curve::ResD3 aResult;
   aResult.Point =
@@ -259,8 +260,8 @@ gp_Vec2d Geom2dEval_CircleInvoluteCurve::EvalDN(const double U, const int N) con
   const gp_XY& aXD = myPosition.Direction().XY();
   const gp_XY  aYD(-aXD.Y(), aXD.X());
 
-  const double aSinU   = std::sin(U);
-  const double aCosU   = std::cos(U);
+  const double aSinU   = OccMath::sin(U);
+  const double aCosU   = OccMath::cos(U);
   double       aSinN   = 0.0;
   double       aCosN   = 0.0;
   double       aSinNm1 = 0.0;

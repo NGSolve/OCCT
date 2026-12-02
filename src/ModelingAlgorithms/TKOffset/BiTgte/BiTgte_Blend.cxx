@@ -14,6 +14,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <AppCont_Function.hxx>
 #include <Approx_FitAndDivide.hxx>
 #include <BiTgte_Blend.hxx>
@@ -1287,7 +1288,7 @@ void BiTgte_Blend::ComputeCenters()
   // ------------
   // Preanalyze.
   // ------------
-  double TolAngle = 2 * std::asin(myTol / std::abs(myRadius * 0.5));
+  double TolAngle = 2 * OccMath::asin(myTol / std::abs(myRadius * 0.5));
   myAnalyse.Perform(myShape, TolAngle);
 
   // ------------------------------------------
@@ -1775,7 +1776,7 @@ void BiTgte_Blend::ComputeSurfaces()
   occ::handle<Geom_Surface> GS1, GS2;
   occ::handle<Geom_Curve>   GC1, GC2;
 
-  double             TolAngle = 2 * std::asin(myTol / std::abs(myRadius * 0.5));
+  double             TolAngle = 2 * OccMath::asin(myTol / std::abs(myRadius * 0.5));
   BRepOffset_Analyse CenterAnalyse(myResult, TolAngle);
 
   // -----------------------------------------------------

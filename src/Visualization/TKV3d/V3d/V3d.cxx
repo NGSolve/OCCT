@@ -13,6 +13,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <V3d.hxx>
 
 #include <Aspect_Grid.hxx>
@@ -82,11 +83,11 @@ void V3d::ArrowOfRadius(const occ::handle<Graphic3d_Group>& garrow,
     new Graphic3d_ArrayOfPolylines(3 * NbPoints, NbPoints);
 
   int          i;
-  const double Tg = std::tan(Alpha);
+  const double Tg = OccMath::tan(Alpha);
   for (i = 1; i <= NbPoints; i++)
   {
-    const double cosinus = std::cos(2. * M_PI / NbPoints * (i - 1));
-    const double sinus   = std::sin(2. * M_PI / NbPoints * (i - 1));
+    const double cosinus = OccMath::cos(2. * M_PI / NbPoints * (i - 1));
+    const double sinus   = OccMath::sin(2. * M_PI / NbPoints * (i - 1));
 
     X = Xc + (cosinus * Xi + sinus * Xj) * Lng * Tg;
     Y = Yc + (cosinus * Yi + sinus * Yj) * Lng * Tg;
@@ -162,8 +163,8 @@ void V3d::CircleInPlane(const occ::handle<Graphic3d_Group>& gcircle,
     const double Dalpha = 2. * M_PI / NFACES;
     for (; i <= NFACES; i++, Alpha += Dalpha)
     {
-      const double cosinus = std::cos(Alpha);
-      const double sinus   = std::sin(Alpha);
+      const double cosinus = OccMath::cos(Alpha);
+      const double sinus   = OccMath::sin(Alpha);
 
       X = X0 + (cosinus * Xi + sinus * Xj) * Rayon;
       Y = Y0 + (cosinus * Yi + sinus * Yj) * Rayon;

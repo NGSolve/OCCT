@@ -14,6 +14,7 @@
 
 // JCV 08/01/90 Modifs suite a l'introduction des classes XY et Mat2d dans gp
 
+#include <OccMath.hxx>
 #include <gp_Dir2d.hxx>
 
 #include <gp_Ax2d.hxx>
@@ -37,28 +38,28 @@ double gp_Dir2d::Angle(const gp_Dir2d& Other) const
   {
     if (Sinus > 0.0)
     {
-      return acos(Cosinus);
+      return OccMath::acos(Cosinus);
     }
     else
     {
-      return -acos(Cosinus);
+      return -OccMath::acos(Cosinus);
     }
   }
   else
   {
     if (Cosinus > 0.0)
     {
-      return asin(Sinus);
+      return OccMath::asin(Sinus);
     }
     else
     {
       if (Sinus > 0.0)
       {
-        return M_PI - asin(Sinus);
+        return M_PI - OccMath::asin(Sinus);
       }
       else
       {
-        return -M_PI - asin(Sinus);
+        return -M_PI - OccMath::asin(Sinus);
       }
     }
   }

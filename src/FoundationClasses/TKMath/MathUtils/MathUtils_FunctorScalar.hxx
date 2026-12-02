@@ -14,6 +14,7 @@
 #ifndef _MathUtils_FunctorScalar_HeaderFile
 #define _MathUtils_FunctorScalar_HeaderFile
 
+#include <OccMath.hxx>
 #include <math_Vector.hxx>
 
 #include <cmath>
@@ -817,7 +818,7 @@ public:
   //! @return true (always succeeds)
   bool Value(double theX, double& theY) const
   {
-    theY = myAmplitude * std::sin(myFrequency * theX + myPhase) + myOffset;
+    theY = myAmplitude * OccMath::sin(myFrequency * theX + myPhase) + myOffset;
     return true;
   }
 
@@ -829,8 +830,8 @@ public:
   bool Values(double theX, double& theY, double& theDY) const
   {
     const double anArg = myFrequency * theX + myPhase;
-    theY               = myAmplitude * std::sin(anArg) + myOffset;
-    theDY              = myAmplitude * myFrequency * std::cos(anArg);
+    theY               = myAmplitude * OccMath::sin(anArg) + myOffset;
+    theDY              = myAmplitude * myFrequency * OccMath::cos(anArg);
     return true;
   }
 
@@ -867,7 +868,7 @@ public:
   //! @return true (always succeeds)
   bool Value(double theX, double& theY) const
   {
-    theY = myAmplitude * std::cos(myFrequency * theX + myPhase) + myOffset;
+    theY = myAmplitude * OccMath::cos(myFrequency * theX + myPhase) + myOffset;
     return true;
   }
 
@@ -879,8 +880,8 @@ public:
   bool Values(double theX, double& theY, double& theDY) const
   {
     const double anArg = myFrequency * theX + myPhase;
-    theY               = myAmplitude * std::cos(anArg) + myOffset;
-    theDY              = -myAmplitude * myFrequency * std::sin(anArg);
+    theY               = myAmplitude * OccMath::cos(anArg) + myOffset;
+    theDY              = -myAmplitude * myFrequency * OccMath::sin(anArg);
     return true;
   }
 
@@ -912,7 +913,7 @@ public:
   //! @return true (always succeeds)
   bool Value(double theX, double& theY) const
   {
-    theY = myScale * std::exp(myRate * theX) + myOffset;
+    theY = myScale * OccMath::exp(myRate * theX) + myOffset;
     return true;
   }
 
@@ -923,7 +924,7 @@ public:
   //! @return true (always succeeds)
   bool Values(double theX, double& theY, double& theDY) const
   {
-    const double anExp = std::exp(myRate * theX);
+    const double anExp = OccMath::exp(myRate * theX);
     theY               = myScale * anExp + myOffset;
     theDY              = myScale * myRate * anExp;
     return true;
@@ -960,7 +961,7 @@ public:
     {
       return false;
     }
-    theY = myScale * std::pow(theX, myExponent) + myOffset;
+    theY = myScale * OccMath::pow(theX, myExponent) + myOffset;
     return true;
   }
 
@@ -975,7 +976,7 @@ public:
     {
       return false;
     }
-    const double aPow = std::pow(theX, myExponent);
+    const double aPow = OccMath::pow(theX, myExponent);
     theY              = myScale * aPow + myOffset;
     if (std::abs(theX) < 1e-15)
     {
@@ -1020,7 +1021,7 @@ public:
       return false;
     }
     const double aZ = (theX - myMean) / mySigma;
-    theY            = myAmplitude * std::exp(-0.5 * aZ * aZ);
+    theY            = myAmplitude * OccMath::exp(-0.5 * aZ * aZ);
     return true;
   }
 
@@ -1036,7 +1037,7 @@ public:
       return false;
     }
     const double aZ   = (theX - myMean) / mySigma;
-    const double aExp = std::exp(-0.5 * aZ * aZ);
+    const double aExp = OccMath::exp(-0.5 * aZ * aZ);
     theY              = myAmplitude * aExp;
     theDY             = -myAmplitude * aZ * aExp / mySigma;
     return true;

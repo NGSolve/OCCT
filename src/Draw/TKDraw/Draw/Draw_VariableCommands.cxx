@@ -14,6 +14,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <Draw.hxx>
 #include <Draw_Appli.hxx>
 #include <Draw_Axis2D.hxx>
@@ -945,15 +946,15 @@ static int trigo(Draw_Interpretor& di, int, const char** a)
 
   if (!strcasecmp(a[0], "cos"))
   {
-    di << std::cos(x);
+    di << OccMath::cos(x);
   }
   else if (!strcasecmp(a[0], "sin"))
   {
-    di << std::sin(x);
+    di << OccMath::sin(x);
   }
   else if (!strcasecmp(a[0], "tan"))
   {
-    di << std::tan(x);
+    di << OccMath::tan(x);
   }
   else if (!strcasecmp(a[0], "sqrt"))
   {
@@ -961,15 +962,15 @@ static int trigo(Draw_Interpretor& di, int, const char** a)
   }
   else if (!strcasecmp(a[0], "acos"))
   {
-    di << std::acos(x);
+    di << OccMath::acos(x);
   }
   else if (!strcasecmp(a[0], "asin"))
   {
-    di << std::asin(x);
+    di << OccMath::asin(x);
   }
   else if (!strcasecmp(a[0], "atan2"))
   {
-    di << std::atan2(x, Draw::Atof(a[2]));
+    di << OccMath::atan2(x, Draw::Atof(a[2]));
   }
 
   return 0;
@@ -1388,12 +1389,12 @@ void Draw::VariableCommands(Draw_Interpretor& theCommandsArg)
 
   g = "DRAW Numeric functions";
 
-  theCommandsArg.Add("cos", "cos(x)", __FILE__, trigo, g);
-  theCommandsArg.Add("sin", "sin(x)", __FILE__, trigo, g);
-  theCommandsArg.Add("tan", "tan(x)", __FILE__, trigo, g);
-  theCommandsArg.Add("acos", "acos(x)", __FILE__, trigo, g);
-  theCommandsArg.Add("asin", "asin(x)", __FILE__, trigo, g);
-  theCommandsArg.Add("atan2", "atan2(x,y)", __FILE__, trigo, g);
+  theCommandsArg.Add("cos", "OccMath::cos(x)", __FILE__, trigo, g);
+  theCommandsArg.Add("sin", "OccMath::sin(x)", __FILE__, trigo, g);
+  theCommandsArg.Add("tan", "OccMath::tan(x)", __FILE__, trigo, g);
+  theCommandsArg.Add("acos", "OccMath::acos(x)", __FILE__, trigo, g);
+  theCommandsArg.Add("asin", "OccMath::asin(x)", __FILE__, trigo, g);
+  theCommandsArg.Add("atan2", "OccMath::atan2(x,y)", __FILE__, trigo, g);
   theCommandsArg.Add("sqrt", "sqrt(x)", __FILE__, trigo, g);
 
   g = "DRAW Variables management";

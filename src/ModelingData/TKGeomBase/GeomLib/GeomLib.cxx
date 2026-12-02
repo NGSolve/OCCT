@@ -35,6 +35,7 @@
 //              jct 26/11/98 safeguard in ExtendSurf when NTgte = 0 (CTS21288)
 //              jct 19/01/99 periodicity handling in ExtendSurf
 
+#include <OccMath.hxx>
 #include <GeomLib.hxx>
 
 #include <Adaptor3d_Curve.hxx>
@@ -219,7 +220,7 @@ static void ComputeLambda(const math_Matrix& Constraint,
       {
         pol4(pp) += 2 * GW * pol2(ii) * pol2(jj);
       }
-      pol4(2 * ii - 1) += GW * std::pow(pol2(ii), 2);
+      pol4(2 * ii - 1) += GW * OccMath::pow(pol2(ii), 2);
     }
   }
 
@@ -1372,11 +1373,11 @@ void GeomLib::ExtendCurveToPoint(occ::handle<Geom_BoundedCurve>& Curve,
   Cont(2) = d1.XYZ() * Lambda;
   if (Continuity >= 2)
   {
-    Cont(3) = d2.XYZ() * std::pow(Lambda, 2);
+    Cont(3) = d2.XYZ() * OccMath::pow(Lambda, 2);
   }
   if (Continuity >= 3)
   {
-    Cont(4) = d3.XYZ() * std::pow(Lambda, 3);
+    Cont(4) = d3.XYZ() * OccMath::pow(Lambda, 3);
   }
   Cont(size) = Point.XYZ();
 

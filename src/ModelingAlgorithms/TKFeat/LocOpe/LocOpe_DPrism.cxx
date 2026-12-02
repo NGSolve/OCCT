@@ -14,6 +14,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <BRep_Builder.hxx>
 #include <BRep_Tool.hxx>
 #include <BRepClass3d_SolidClassifier.hxx>
@@ -68,13 +69,13 @@ LocOpe_DPrism::LocOpe_DPrism(const TopoDS_Face& Spine,
   int i;
 
   myHeight = Height1 + Height2;
-  double y = Height1 * sin(Angle);
-  double z = Height1 * cos(Angle);
+  double y = Height1 * OccMath::sin(Angle);
+  double z = Height1 * OccMath::cos(Angle);
 
   TopoDS_Vertex Vert2 = BRepLib_MakeVertex(gp_Pnt(0, y, z));
 
-  double y1 = -Height2 * sin(Angle);
-  double z1 = -Height2 * cos(Angle);
+  double y1 = -Height2 * OccMath::sin(Angle);
+  double z1 = -Height2 * OccMath::cos(Angle);
 
   TopoDS_Vertex Vert1 = BRepLib_MakeVertex(gp_Pnt(0, y1, z1));
 
@@ -367,8 +368,8 @@ LocOpe_DPrism::LocOpe_DPrism(const TopoDS_Face& Spine, const double Height, cons
 {
   int i;
   myHeight = Height;
-  double y = Height * sin(Angle);
-  double z = Height * cos(Angle);
+  double y = Height * OccMath::sin(Angle);
+  double z = Height * OccMath::cos(Angle);
 
   TopoDS_Vertex Vert1 = BRepLib_MakeVertex(gp_Pnt(0, 0, 0));
   TopoDS_Vertex Vert2 = BRepLib_MakeVertex(gp_Pnt(0, y, z));

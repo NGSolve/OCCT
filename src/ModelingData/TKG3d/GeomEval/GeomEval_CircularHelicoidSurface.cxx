@@ -11,6 +11,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <GeomEval_CircularHelicoidSurface.hxx>
 
 #include <gp_Ax3.hxx>
@@ -142,8 +143,8 @@ occ::handle<Geom_Curve> GeomEval_CircularHelicoidSurface::VIso(const double /*V*
 
 gp_Pnt GeomEval_CircularHelicoidSurface::EvalD0(const double U, const double V) const
 {
-  const double aCosU = std::cos(U);
-  const double aSinU = std::sin(U);
+  const double aCosU = OccMath::cos(U);
+  const double aSinU = OccMath::sin(U);
 
   const gp_XYZ& anO = pos.Location().XYZ();
   const gp_XYZ& aXD = pos.XDirection().XYZ();
@@ -159,8 +160,8 @@ gp_Pnt GeomEval_CircularHelicoidSurface::EvalD0(const double U, const double V) 
 
 Geom_Surface::ResD1 GeomEval_CircularHelicoidSurface::EvalD1(const double U, const double V) const
 {
-  const double aCosU = std::cos(U);
-  const double aSinU = std::sin(U);
+  const double aCosU = OccMath::cos(U);
+  const double aSinU = OccMath::sin(U);
 
   const gp_XYZ& anO = pos.Location().XYZ();
   const gp_XYZ& aXD = pos.XDirection().XYZ();
@@ -186,8 +187,8 @@ Geom_Surface::ResD1 GeomEval_CircularHelicoidSurface::EvalD1(const double U, con
 
 Geom_Surface::ResD2 GeomEval_CircularHelicoidSurface::EvalD2(const double U, const double V) const
 {
-  const double aCosU = std::cos(U);
-  const double aSinU = std::sin(U);
+  const double aCosU = OccMath::cos(U);
+  const double aSinU = OccMath::sin(U);
 
   const gp_XYZ& anO = pos.Location().XYZ();
   const gp_XYZ& aXD = pos.XDirection().XYZ();
@@ -220,8 +221,8 @@ Geom_Surface::ResD2 GeomEval_CircularHelicoidSurface::EvalD2(const double U, con
 
 Geom_Surface::ResD3 GeomEval_CircularHelicoidSurface::EvalD3(const double U, const double V) const
 {
-  const double aCosU = std::cos(U);
-  const double aSinU = std::sin(U);
+  const double aCosU = OccMath::cos(U);
+  const double aSinU = OccMath::sin(U);
 
   const gp_XYZ& anO = pos.Location().XYZ();
   const gp_XYZ& aXD = pos.XDirection().XYZ();
@@ -292,8 +293,8 @@ gp_Vec GeomEval_CircularHelicoidSurface::EvalDN(const double U,
   if (Nv == 0)
   {
     // d^Nu/du^Nu of [v*cos(u)*XD + v*sin(u)*YD + P*u/(2*Pi)*ZD]
-    const double aCoeffX = V * std::cos(U + aPhaseU);
-    const double aCoeffY = V * std::sin(U + aPhaseU);
+    const double aCoeffX = V * OccMath::cos(U + aPhaseU);
+    const double aCoeffY = V * OccMath::sin(U + aPhaseU);
 
     gp_XYZ aResult = aCoeffX * aXD + aCoeffY * aYD;
 
@@ -308,8 +309,8 @@ gp_Vec GeomEval_CircularHelicoidSurface::EvalDN(const double U,
 
   // Nv == 1: d/dv of d^Nu/du^Nu [v*cos(u)*XD + v*sin(u)*YD]
   // = d^Nu/du^Nu[cos(u)]*XD + d^Nu/du^Nu[sin(u)]*YD
-  const double aCoeffX = std::cos(U + aPhaseU);
-  const double aCoeffY = std::sin(U + aPhaseU);
+  const double aCoeffX = OccMath::cos(U + aPhaseU);
+  const double aCoeffY = OccMath::sin(U + aPhaseU);
 
   return gp_Vec(aCoeffX * aXD + aCoeffY * aYD);
 }

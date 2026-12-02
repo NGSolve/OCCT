@@ -14,6 +14,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <GeomFill.hxx>
 
 #include <Geom_Circle.hxx>
@@ -150,7 +151,7 @@ occ::handle<Geom_Surface> GeomFill::Surface(const occ::handle<Geom_Curve>& Curve
         else
         {
           double Rad = C2.Radius() - C1.Radius();
-          double Ang = std::atan(Rad / V);
+          double Ang = OccMath::atan(Rad / V);
           if (Ang < 0.)
           {
             A1.ZReverse();
@@ -158,7 +159,7 @@ occ::handle<Geom_Surface> GeomFill::Surface(const occ::handle<Geom_Curve>& Curve
             Ang = -Ang;
           }
           occ::handle<Geom_ConicalSurface> C = new Geom_ConicalSurface(A1, Ang, C1.Radius());
-          V /= std::cos(Ang);
+          V /= OccMath::cos(Ang);
           Surf = new Geom_RectangularTrimmedSurface(C, std::min(0., V), std::max(0., V), false);
         }
         IsDone = true;
@@ -379,7 +380,7 @@ void GeomFill::GetCircle(const Convert_ParameterisationType TConv,
     Cosa = 1;
     Sina = 0;
   }
-  Angle = std::acos(Cosa);
+  Angle = OccMath::acos(Cosa);
   // Recadrage sur ]-pi/2, 3pi/2]
   if (Sina < 0.)
   {
@@ -421,13 +422,13 @@ void GeomFill::GetCircle(const Convert_ParameterisationType TConv,
       np2 = nplan.Crossed(ns1);
 
       Alpha  = Angle / ((double)(NbSpan));
-      Cosas2 = std::cos(Alpha / 2);
+      Cosas2 = OccMath::cos(Alpha / 2);
 
       for (i = 1, jj = low + 2; i <= NbSpan - 1; i++, jj += 2)
       {
         lambda = ((double)(i)) * Alpha;
-        Cosa   = std::cos(lambda);
-        Sina   = std::sin(lambda);
+        Cosa   = OccMath::cos(lambda);
+        Sina   = OccMath::sin(lambda);
         temp.SetLinearForm(Cosa - 1, ns1, Sina, np2);
         Poles(jj).SetXYZ(pts1.XYZ() + Rayon * temp.XYZ());
         Weights(jj) = 1;
@@ -484,7 +485,7 @@ bool GeomFill::GetCircle(const Convert_ParameterisationType TConv,
     Cosa = 1;
     Sina = 0;
   }
-  Angle = std::acos(Cosa);
+  Angle = OccMath::acos(Cosa);
   // Recadrage sur ]-pi/2, 3pi/2]
   if (Sina < 0.)
   {
@@ -554,14 +555,14 @@ bool GeomFill::GetCircle(const Convert_ParameterisationType TConv,
         dnp2 = dnplan.Crossed(ns1).Added(nplan.Crossed(dn1w));
 
         Alpha  = Angle / ((double)(NbSpan));
-        Cosas2 = std::cos(Alpha / 2);
-        Sinas2 = std::sin(Alpha / 2);
+        Cosas2 = OccMath::cos(Alpha / 2);
+        Sinas2 = OccMath::sin(Alpha / 2);
 
         for (i = 1, jj = low + 2; i <= NbSpan - 1; i++, jj += 2)
         {
           lambda = ((double)(i)) * Alpha;
-          Cosa   = std::cos(lambda);
-          Sina   = std::sin(lambda);
+          Cosa   = OccMath::cos(lambda);
+          Sina   = OccMath::sin(lambda);
           temp.SetLinearForm(Cosa - 1, ns1, Sina, np2);
           Poles(jj).SetXYZ(pts1.XYZ() + Rayon * temp.XYZ());
 
@@ -653,7 +654,7 @@ bool GeomFill::GetCircle(const Convert_ParameterisationType TConv,
     Cosa = 1;
     Sina = 0;
   }
-  Angle = std::acos(Cosa);
+  Angle = OccMath::acos(Cosa);
   // Recadrage sur ]-pi/2, 3pi/2]
   if (Sina < 0.)
   {
@@ -759,14 +760,14 @@ bool GeomFill::GetCircle(const Convert_ParameterisationType TConv,
       d2np2 += 2 * dnplan.Crossed(dn1w);
 
       Alpha  = Angle / ((double)(NbSpan));
-      Cosas2 = std::cos(Alpha / 2);
-      Sinas2 = std::sin(Alpha / 2);
+      Cosas2 = OccMath::cos(Alpha / 2);
+      Sinas2 = OccMath::sin(Alpha / 2);
 
       for (i = 1, jj = low + 2; i <= NbSpan - 1; i++, jj += 2)
       {
         lambda = ((double)(i)) * Alpha;
-        Cosa   = std::cos(lambda);
-        Sina   = std::sin(lambda);
+        Cosa   = OccMath::cos(lambda);
+        Sina   = OccMath::sin(lambda);
         temp.SetLinearForm(Cosa - 1, ns1, Sina, np2);
         Poles(jj).SetXYZ(pts1.XYZ() + Rayon * temp.XYZ());
 
@@ -810,7 +811,7 @@ bool GeomFill::GetCircle(const Convert_ParameterisationType TConv,
 
       // Les poids
       Dlambda  = -Sinas2 * DAngle / (2 * NbSpan);
-      D2lambda = -Sinas2 * D2Angle / (2 * NbSpan) - Cosas2 * std::pow(DAngle / (2 * NbSpan), 2);
+      D2lambda = -Sinas2 * D2Angle / (2 * NbSpan) - Cosas2 * OccMath::pow(DAngle / (2 * NbSpan), 2);
 
       for (i = low; i < upp; i += 2)
       {

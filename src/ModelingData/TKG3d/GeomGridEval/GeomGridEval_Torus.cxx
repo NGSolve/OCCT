@@ -11,6 +11,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <GeomGridEval_Torus.hxx>
 
 #include <gp_Torus.hxx>
@@ -47,8 +48,8 @@ GeomGridEval_Torus::Data GeomGridEval_Torus::extractData() const
 
 GeomGridEval_Torus::UContext GeomGridEval_Torus::computeUContext(const Data& theData, double theU)
 {
-  const double cosU = std::cos(theU);
-  const double sinU = std::sin(theU);
+  const double cosU = OccMath::cos(theU);
+  const double sinU = OccMath::sin(theU);
 
   return {cosU,
           sinU,
@@ -64,8 +65,8 @@ GeomGridEval_Torus::UContext GeomGridEval_Torus::computeUContext(const Data& the
 
 gp_Pnt GeomGridEval_Torus::computeD0(const Data& theData, const UContext& theUCtx, double theV)
 {
-  const double cosV = std::cos(theV);
-  const double sinV = std::sin(theV);
+  const double cosV = OccMath::cos(theV);
+  const double sinV = OccMath::sin(theV);
 
   // K = MajorRadius + MinorRadius * cos(v)
   const double K = theData.MajorRadius + theData.MinorRadius * cosV;
@@ -82,8 +83,8 @@ GeomGridEval::SurfD1 GeomGridEval_Torus::computeD1(const Data&     theData,
                                                    const UContext& theUCtx,
                                                    double          theV)
 {
-  const double cosV = std::cos(theV);
-  const double sinV = std::sin(theV);
+  const double cosV = OccMath::cos(theV);
+  const double sinV = OccMath::sin(theV);
 
   const double K = theData.MajorRadius + theData.MinorRadius * cosV;
 
@@ -113,8 +114,8 @@ GeomGridEval::SurfD2 GeomGridEval_Torus::computeD2(const Data&     theData,
                                                    const UContext& theUCtx,
                                                    double          theV)
 {
-  const double cosV = std::cos(theV);
-  const double sinV = std::sin(theV);
+  const double cosV = OccMath::cos(theV);
+  const double sinV = OccMath::sin(theV);
 
   const double K = theData.MajorRadius + theData.MinorRadius * cosV;
 
@@ -165,8 +166,8 @@ GeomGridEval::SurfD3 GeomGridEval_Torus::computeD3(const Data&     theData,
                                                    const UContext& theUCtx,
                                                    double          theV)
 {
-  const double cosV = std::cos(theV);
-  const double sinV = std::sin(theV);
+  const double cosV = OccMath::cos(theV);
+  const double sinV = OccMath::sin(theV);
 
   // R1 = r * cosV, R2 = r * sinV
   const double R1 = theData.MinorRadius * cosV;
@@ -273,8 +274,8 @@ gp_Vec GeomGridEval_Torus::computeDN(const Data&     theData,
   // - d^nu(DirU)/du^nu
   // - d^nv(r*sin(v))/dv^nv = r * d^nv(sin(v))/dv^nv (only contributes when nu == 0)
 
-  const double cosV = std::cos(theV);
-  const double sinV = std::sin(theV);
+  const double cosV = OccMath::cos(theV);
+  const double sinV = OccMath::sin(theV);
 
   // Phase for U derivatives (period 4)
   const int aPhaseU = theNU % 4;

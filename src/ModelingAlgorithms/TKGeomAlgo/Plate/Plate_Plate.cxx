@@ -14,6 +14,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <gp_XY.hxx>
 #include <math_Gauss.hxx>
 #include <math_Matrix.hxx>
@@ -1415,7 +1416,7 @@ double Plate_Plate::SolEm(const gp_XY& point2d, const int iu, const int iv) cons
     {
       return 0;
     }
-    aThis->L = log(R);
+    aThis->L = OccMath::log(R);
   }
   double DUV = 0;
 

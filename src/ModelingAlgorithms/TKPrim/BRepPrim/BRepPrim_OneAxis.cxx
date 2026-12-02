@@ -14,6 +14,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <BRepPrim_OneAxis.hxx>
 
 #include <BRepPrim_Builder.hxx>
@@ -473,7 +474,7 @@ const TopoDS_Face& BRepPrim_OneAxis::TopFace()
                           gp_Lin2d(gp_Pnt2d(0, 0), gp_Dir2d(gp_Dir2d::D::X)));
       myBuilder.SetPCurve(myEdges[ETOPEND],
                           myFaces[FTOP],
-                          gp_Lin2d(gp_Pnt2d(0, 0), gp_Dir2d(std::cos(myAngle), std::sin(myAngle))));
+                          gp_Lin2d(gp_Pnt2d(0, 0), gp_Dir2d(OccMath::cos(myAngle), OccMath::sin(myAngle))));
     }
 
     myBuilder.CompleteFace(myFaces[FTOP]);
@@ -514,7 +515,7 @@ const TopoDS_Face& BRepPrim_OneAxis::BottomFace()
                           gp_Lin2d(gp_Pnt2d(0, 0), gp_Dir2d(gp_Dir2d::D::X)));
       myBuilder.SetPCurve(myEdges[EBOTEND],
                           myFaces[FBOTTOM],
-                          gp_Lin2d(gp_Pnt2d(0, 0), gp_Dir2d(std::cos(myAngle), std::sin(myAngle))));
+                          gp_Lin2d(gp_Pnt2d(0, 0), gp_Dir2d(OccMath::cos(myAngle), OccMath::sin(myAngle))));
     }
 
     myBuilder.CompleteFace(myFaces[FBOTTOM]);

@@ -14,6 +14,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <ElCLib.hxx>
 #include <Extrema_ExtElC2d.hxx>
 #include <Extrema_ExtPElC2d.hxx>
@@ -140,7 +141,7 @@ Method:
   }
   else
   {
-    teta[0] = std::atan(-Dx / Dy);
+    teta[0] = OccMath::atan(-Dx / Dy);
   }
   teta[1] = teta[0] + M_PI;
   if (teta[0] < 0.0)
@@ -195,7 +196,7 @@ Extrema_ExtElC2d::Extrema_ExtElC2d(const gp_Lin2d& C1, const gp_Elips2d& C2)
   }
   else
   {
-    teta[0] = std::atan(-Dx * r2 / (Dy * r1));
+    teta[0] = OccMath::atan(-Dx * r2 / (Dy * r1));
   }
 
   teta[1] = teta[0] + M_PI;
@@ -255,7 +256,7 @@ Extrema_ExtElC2d::Extrema_ExtElC2d(const gp_Lin2d& C1, const gp_Hypr2d& C2)
   v2 = (R + r * Dx / Dy) / (R - r * Dx / Dy);
   if (v2 > 0.0)
   {
-    U2 = std::log(std::sqrt(v2));
+    U2 = OccMath::log(std::sqrt(v2));
   }
   P2 = ElCLib::Value(U2, C2);
 

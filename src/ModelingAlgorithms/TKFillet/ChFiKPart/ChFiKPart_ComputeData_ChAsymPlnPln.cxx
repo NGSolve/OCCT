@@ -14,6 +14,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <Adaptor3d_Surface.hxx>
 #include <ChFiDS_Spine.hxx>
 #include <ChFiDS_SurfData.hxx>
@@ -116,11 +117,11 @@ bool ChFiKPart_MakeChAsym(TopOpeBRepDS_DataStructure&         DStr,
   if (DisOnP1)
   {
     dis1 = Dis;
-    dis2 = Dis / (cosP + sinP / std::tan(Angle));
+    dis2 = Dis / (cosP + sinP / OccMath::tan(Angle));
   }
   else
   {
-    dis1 = Dis / (cosP + sinP / std::tan(Angle));
+    dis1 = Dis / (cosP + sinP / OccMath::tan(Angle));
     dis2 = Dis;
   }
   // Compute a point on the plane Pl1 and on the chamfer

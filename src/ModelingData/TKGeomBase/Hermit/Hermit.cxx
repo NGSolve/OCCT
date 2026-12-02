@@ -14,6 +14,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <BSplCLib.hxx>
 #include <Geom2d_BSplineCurve.hxx>
 #include <Geom_BSplineCurve.hxx>
@@ -333,7 +334,7 @@ static void PolyTest(const NCollection_Array1<double>&     Herm,
             Pole3 = Polesinit(3).Y();
             if (Pole0 < Pole3)
             {
-              a = std::log10(Pole3 / Pole0);
+              a = OccMath::log10(Pole3 / Pole0);
               if (boucle == 2)
               {
                 for (i = 0; i <= 3; i++)
@@ -341,7 +342,7 @@ static void PolyTest(const NCollection_Array1<double>&     Herm,
                   Polesinit(i).SetCoord(
                     0.0,
                     Polesinit(i).Y()
-                      - (Pole3 * (std::pow(10.0, (-0.5 * std::log10(TolPoles) - a / 2.0)))));
+                      - (Pole3 * (OccMath::pow(10.0, (-0.5 * OccMath::log10(TolPoles) - a / 2.0)))));
                 }
               }
               else if (boucle == 1)
@@ -351,14 +352,14 @@ static void PolyTest(const NCollection_Array1<double>&     Herm,
                   Polesinit(i).SetCoord(
                     0.0,
                     Polesinit(i).Y()
-                      - (Pole0 * (std::pow(10.0, (a / 2.0 + 0.5 * std::log10(TolPoles))))));
+                      - (Pole0 * (OccMath::pow(10.0, (a / 2.0 + 0.5 * OccMath::log10(TolPoles))))));
                 }
                 dercas = 1;
               }
             }
             if (Pole0 > Pole3)
             {
-              a = std::log10(Pole0 / Pole3);
+              a = OccMath::log10(Pole0 / Pole3);
               if (boucle == 2)
               {
                 for (i = 0; i <= 3; i++)
@@ -366,7 +367,7 @@ static void PolyTest(const NCollection_Array1<double>&     Herm,
                   Polesinit(i).SetCoord(
                     0.0,
                     Polesinit(i).Y()
-                      - (Pole0 * (std::pow(10.0, (-0.5 * std::log10(TolPoles) - a / 2.0)))));
+                      - (Pole0 * (OccMath::pow(10.0, (-0.5 * OccMath::log10(TolPoles) - a / 2.0)))));
                 }
               }
               else if (boucle == 1)
@@ -376,7 +377,7 @@ static void PolyTest(const NCollection_Array1<double>&     Herm,
                   Polesinit(i).SetCoord(
                     0.0,
                     Polesinit(i).Y()
-                      - (Pole3 * (std::pow(10.0, (a / 2.0 + 0.5 * std::log10(TolPoles))))));
+                      - (Pole3 * (OccMath::pow(10.0, (a / 2.0 + 0.5 * OccMath::log10(TolPoles))))));
                 }
                 dercas = 1;
               }
@@ -662,7 +663,7 @@ static void PolyTest(const NCollection_Array1<double>&       Herm,
             Pole3 = Polesinit(3).Y();
             if (Pole0 < Pole3)
             {
-              a = std::log10(Pole3 / Pole0);
+              a = OccMath::log10(Pole3 / Pole0);
               if (boucle == 2)
               {
                 for (i = 0; i <= 3; i++)
@@ -670,7 +671,7 @@ static void PolyTest(const NCollection_Array1<double>&       Herm,
                   Polesinit(i).SetCoord(
                     0.0,
                     Polesinit(i).Y()
-                      - (Pole3 * (std::pow(10.0, (-0.5 * std::log10(TolPoles) - a / 2.0)))));
+                      - (Pole3 * (OccMath::pow(10.0, (-0.5 * OccMath::log10(TolPoles) - a / 2.0)))));
                 }
               }
               else if (boucle == 1)
@@ -680,14 +681,14 @@ static void PolyTest(const NCollection_Array1<double>&       Herm,
                   Polesinit(i).SetCoord(
                     0.0,
                     Polesinit(i).Y()
-                      - (Pole0 * (std::pow(10.0, (a / 2.0 + 0.5 * std::log10(TolPoles))))));
+                      - (Pole0 * (OccMath::pow(10.0, (a / 2.0 + 0.5 * OccMath::log10(TolPoles))))));
                 }
                 dercas = 1;
               }
             }
             if (Pole0 > Pole3)
             {
-              a = std::log10(Pole0 / Pole3);
+              a = OccMath::log10(Pole0 / Pole3);
               if (boucle == 2)
               {
                 for (i = 0; i <= 3; i++)
@@ -695,7 +696,7 @@ static void PolyTest(const NCollection_Array1<double>&       Herm,
                   Polesinit(i).SetCoord(
                     0.0,
                     Polesinit(i).Y()
-                      - (Pole0 * (std::pow(10.0, (-0.5 * std::log10(TolPoles) - a / 2.0)))));
+                      - (Pole0 * (OccMath::pow(10.0, (-0.5 * OccMath::log10(TolPoles) - a / 2.0)))));
                 }
               }
               else if (boucle == 1)
@@ -705,7 +706,7 @@ static void PolyTest(const NCollection_Array1<double>&       Herm,
                   Polesinit(i).SetCoord(
                     0.0,
                     Polesinit(i).Y()
-                      - (Pole3 * (std::pow(10.0, (a / 2.0 + 0.5 * std::log10(TolPoles))))));
+                      - (Pole3 * (OccMath::pow(10.0, (a / 2.0 + 0.5 * OccMath::log10(TolPoles))))));
                 }
                 dercas = 1;
               }

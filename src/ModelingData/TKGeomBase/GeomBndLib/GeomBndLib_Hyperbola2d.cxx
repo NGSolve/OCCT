@@ -11,6 +11,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <GeomBndLib_Hyperbola2d.hxx>
 
 #include <ElCLib.hxx>
@@ -58,7 +59,7 @@ void computeHyperbola2dBox(const gp_Hypr2d& theHypr,
     }
 
     double aCf = aBAM / aABP;
-    double aT3 = 0.5 * std::log(aCf);
+    double aT3 = 0.5 * OccMath::log(aCf);
 
     if (aT3 < theT1 || aT3 > theT2)
     {

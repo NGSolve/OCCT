@@ -11,6 +11,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <Geom2dGridEval_Ellipse.hxx>
 
 #include <gp_Elips2d.hxx>
@@ -47,8 +48,8 @@ NCollection_Array1<gp_Pnt2d> Geom2dGridEval_Ellipse::EvaluateGrid(
   for (int i = theParams.Lower(); i <= theParams.Upper(); ++i)
   {
     const double u    = theParams.Value(i);
-    const double cosU = std::cos(u);
-    const double sinU = std::sin(u);
+    const double cosU = OccMath::cos(u);
+    const double sinU = OccMath::sin(u);
 
     // P = Center + MajorR * cos(u) * XDir + MinorR * sin(u) * YDir
     aResult.SetValue(i - theParams.Lower() + 1,
@@ -88,8 +89,8 @@ NCollection_Array1<Geom2dGridEval::CurveD1> Geom2dGridEval_Ellipse::EvaluateGrid
   for (int i = theParams.Lower(); i <= theParams.Upper(); ++i)
   {
     const double u    = theParams.Value(i);
-    const double cosU = std::cos(u);
-    const double sinU = std::sin(u);
+    const double cosU = OccMath::cos(u);
+    const double sinU = OccMath::sin(u);
 
     // P = Center + MajorR * cos(u) * XDir + MinorR * sin(u) * YDir
     // D1 = -MajorR * sin(u) * XDir + MinorR * cos(u) * YDir
@@ -132,8 +133,8 @@ NCollection_Array1<Geom2dGridEval::CurveD2> Geom2dGridEval_Ellipse::EvaluateGrid
   for (int i = theParams.Lower(); i <= theParams.Upper(); ++i)
   {
     const double u    = theParams.Value(i);
-    const double cosU = std::cos(u);
-    const double sinU = std::sin(u);
+    const double cosU = OccMath::cos(u);
+    const double sinU = OccMath::sin(u);
 
     // P = Center + MajorR * cos(u) * XDir + MinorR * sin(u) * YDir
     // D1 = -MajorR * sin(u) * XDir + MinorR * cos(u) * YDir
@@ -178,8 +179,8 @@ NCollection_Array1<Geom2dGridEval::CurveD3> Geom2dGridEval_Ellipse::EvaluateGrid
   for (int i = theParams.Lower(); i <= theParams.Upper(); ++i)
   {
     const double u    = theParams.Value(i);
-    const double cosU = std::cos(u);
-    const double sinU = std::sin(u);
+    const double cosU = OccMath::cos(u);
+    const double sinU = OccMath::sin(u);
 
     // P = Center + MajorR * cos(u) * XDir + MinorR * sin(u) * YDir
     // D1 = -MajorR * sin(u) * XDir + MinorR * cos(u) * YDir
@@ -231,8 +232,8 @@ NCollection_Array1<gp_Vec2d> Geom2dGridEval_Ellipse::EvaluateGridDN(
   for (int i = theParams.Lower(); i <= theParams.Upper(); ++i)
   {
     const double u    = theParams.Value(i);
-    const double cosU = std::cos(u);
-    const double sinU = std::sin(u);
+    const double cosU = OccMath::cos(u);
+    const double sinU = OccMath::sin(u);
 
     double aCoeffMajR, aCoeffMinR;
     switch (aPhase)

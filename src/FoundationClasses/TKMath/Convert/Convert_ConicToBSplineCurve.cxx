@@ -14,6 +14,7 @@
 
 // JCV 16/10/91
 
+#include <OccMath.hxx>
 #include <BSplCLib.hxx>
 #include <Convert_ConicToBSplineCurve.hxx>
 #include <Convert_CosAndSinEvalFunction.hxx>
@@ -448,20 +449,20 @@ void Convert_ConicToBSplineCurve::BuildCosAndSin(
   {
 
     param           = UFirst;
-    CosNumerator(1) = std::cos(UFirst);
-    SinNumerator(1) = std::sin(UFirst);
+    CosNumerator(1) = OccMath::cos(UFirst);
+    SinNumerator(1) = OccMath::sin(UFirst);
     Denominator(1)  = 1.0e0;
     Knots(1)        = param;
     Mults(1)        = Degree + 1;
-    direct          = std::cos(alpha);
+    direct          = OccMath::cos(alpha);
     inverse         = 1.0e0 / direct;
     for (ii = 1; ii <= num_spans; ii++)
     {
-      CosNumerator(2 * ii)     = inverse * std::cos(param + alpha);
-      SinNumerator(2 * ii)     = inverse * std::sin(param + alpha);
+      CosNumerator(2 * ii)     = inverse * OccMath::cos(param + alpha);
+      SinNumerator(2 * ii)     = inverse * OccMath::sin(param + alpha);
       Denominator(2 * ii)      = direct;
-      CosNumerator(2 * ii + 1) = std::cos(param + 2 * alpha);
-      SinNumerator(2 * ii + 1) = std::sin(param + 2 * alpha);
+      CosNumerator(2 * ii + 1) = OccMath::cos(param + 2 * alpha);
+      SinNumerator(2 * ii + 1) = OccMath::sin(param + 2 * alpha);
       Denominator(2 * ii + 1)  = 1.0e0;
       Knots(ii + 1)            = param + 2 * alpha;
       Mults(ii + 1)            = 2;
@@ -475,8 +476,8 @@ void Convert_ConicToBSplineCurve::BuildCosAndSin(
     alpha *= 0.5e0;
     beta = ULast + UFirst;
     beta *= 0.5e0;
-    cos_beta       = std::cos(beta);
-    sin_beta       = std::sin(beta);
+    cos_beta       = OccMath::cos(beta);
+    sin_beta       = OccMath::sin(beta);
     num_flat_knots = num_poles + order;
 
     num_temp_poles = 4;
@@ -536,7 +537,7 @@ void Convert_ConicToBSplineCurve::BuildCosAndSin(
           }
           else
           {
-            tan_alpha_2 = std::tan(alpha_2);
+            tan_alpha_2 = OccMath::tan(alpha_2);
             value1      = 3.0e0 * (tan_alpha_2 - alpha_2);
             value1      = alpha_2 / value1;
             p_param += value1;
@@ -566,7 +567,7 @@ void Convert_ConicToBSplineCurve::BuildCosAndSin(
         temp_degree = 2;
         alpha_2     = alpha * 0.5e0;
         alpha_4     = alpha * 0.25e0;
-        tan_alpha_2 = std::tan(alpha_2);
+        tan_alpha_2 = OccMath::tan(alpha_2);
         jj          = 1;
         for (ii = 1; ii <= 2; ii++)
         {

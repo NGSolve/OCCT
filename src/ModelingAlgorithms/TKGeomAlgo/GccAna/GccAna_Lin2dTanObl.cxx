@@ -17,6 +17,7 @@
 //                and MAKING ANGLE A with a STRAIGHT LINE.                   +
 //=========================================================================
 
+#include <OccMath.hxx>
 #include <ElCLib.hxx>
 #include <GccAna_Lin2dTanObl.hxx>
 #include <GccEnt_BadQualifier.hxx>
@@ -57,9 +58,9 @@ GccAna_Lin2dTanObl::GccAna_Lin2dTanObl(const gp_Pnt2d& ThePoint,
   linsol(1) =
     gp_Lin2d(ThePoint,
              // ==============================
-             gp_Dir2d(Cosa * std::cos(TheAngle) - Sina * std::sin(TheAngle),
+             gp_Dir2d(Cosa * OccMath::cos(TheAngle) - Sina * OccMath::sin(TheAngle),
                       //                      ===============================================
-                      Sina * std::cos(TheAngle) + std::sin(TheAngle) * Cosa));
+                      Sina * OccMath::cos(TheAngle) + OccMath::sin(TheAngle) * Cosa));
   //                               =======================================
   qualifier1(1) = GccEnt_noqualifier;
   pnttg1sol(1)  = ThePoint;
@@ -131,8 +132,8 @@ GccAna_Lin2dTanObl::GccAna_Lin2dTanObl(const GccEnt_QualifiedCirc& Qualified1,
     if (Qualified1.IsEnclosing())
     {
       //   =============================
-      gp_XY xy(std::cos(TheAngle) * Cosa - std::sin(TheAngle) * Sina,
-               std::cos(TheAngle) * Sina + std::sin(TheAngle) * Cosa);
+      gp_XY xy(OccMath::cos(TheAngle) * Cosa - OccMath::sin(TheAngle) * Sina,
+               OccMath::cos(TheAngle) * Sina + OccMath::sin(TheAngle) * Cosa);
       pnttg1sol(1) = gp_Pnt2d(C1.Location().XY() + R1 * gp_XY(xy.Y(), -xy.X()));
       linsol(1)    = gp_Lin2d(pnttg1sol(1), gp_Dir2d(xy));
       //     ===============================================
@@ -154,8 +155,8 @@ GccAna_Lin2dTanObl::GccAna_Lin2dTanObl(const GccEnt_QualifiedCirc& Qualified1,
     else if (Qualified1.IsOutside())
     {
       //   ================================
-      gp_XY xy(std::cos(TheAngle) * Cosa - std::sin(TheAngle) * Sina,
-               std::cos(TheAngle) * Sina + std::sin(TheAngle) * Cosa);
+      gp_XY xy(OccMath::cos(TheAngle) * Cosa - OccMath::sin(TheAngle) * Sina,
+               OccMath::cos(TheAngle) * Sina + OccMath::sin(TheAngle) * Cosa);
       pnttg1sol(1) = gp_Pnt2d(C1.Location().XY() + R1 * gp_XY(-xy.Y(), xy.X()));
       linsol(1)    = gp_Lin2d(pnttg1sol(1), gp_Dir2d(xy));
       //     ===============================================
@@ -177,8 +178,8 @@ GccAna_Lin2dTanObl::GccAna_Lin2dTanObl(const GccEnt_QualifiedCirc& Qualified1,
     else if (Qualified1.IsUnqualified())
     {
       //   ====================================
-      gp_XY xy(std::cos(TheAngle) * Cosa - std::sin(TheAngle) * Sina,
-               std::cos(TheAngle) * Sina + std::sin(TheAngle) * Cosa);
+      gp_XY xy(OccMath::cos(TheAngle) * Cosa - OccMath::sin(TheAngle) * Sina,
+               OccMath::cos(TheAngle) * Sina + OccMath::sin(TheAngle) * Cosa);
       pnttg1sol(1) = gp_Pnt2d(C1.Location().XY() + R1 * gp_XY(xy.Y(), -xy.X()));
       linsol(1)    = gp_Lin2d(pnttg1sol(1), gp_Dir2d(xy));
       //     ===============================================

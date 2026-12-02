@@ -14,6 +14,7 @@
 #ifndef _Poly_MergeNodesTool_HeaderFile
 #define _Poly_MergeNodesTool_HeaderFile
 
+#include <OccMath.hxx>
 #include <NCollection_Map.hxx>
 #include <Poly_Triangulation.hxx>
 #include <Standard_HashUtils.hxx>
@@ -229,7 +230,7 @@ private:
     void SetMergeAngle(double theAngleRad)
     {
       myAngle    = (float)theAngleRad;
-      myAngleCos = (float)std::cos(theAngleRad);
+      myAngleCos = (float)OccMath::cos(theAngleRad);
     }
 
     //! Return TRUE if merge angle is non-zero.

@@ -11,6 +11,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <Adaptor3d_TopolTool.hxx>
 
 #include <Adaptor2d_Line2d.hxx>
@@ -1672,14 +1673,14 @@ void Adaptor3d_TopolTool::GetConeApexParam(const gp_Cone& theC, double& theU, do
   {
     theU = 0.0;
   }
-  else if (-Radius > Ploc.Z() * std::tan(SAngle))
+  else if (-Radius > Ploc.Z() * OccMath::tan(SAngle))
   {
     // the point is at the `wrong` side of the apex
-    theU = atan2(-Ploc.Y(), -Ploc.X());
+    theU = OccMath::atan2(-Ploc.Y(), -Ploc.X());
   }
   else
   {
-    theU = atan2(Ploc.Y(), Ploc.X());
+    theU = OccMath::atan2(Ploc.Y(), Ploc.X());
   }
 
   if (theU < -1.e-16)
@@ -1692,5 +1693,5 @@ void Adaptor3d_TopolTool::GetConeApexParam(const gp_Cone& theC, double& theU, do
   }
 
   theV =
-    sin(SAngle) * (Ploc.X() * cos(theU) + Ploc.Y() * sin(theU) - Radius) + cos(SAngle) * Ploc.Z();
+    OccMath::sin(SAngle) * (Ploc.X() * OccMath::cos(theU) + Ploc.Y() * OccMath::sin(theU) - Radius) + OccMath::cos(SAngle) * Ploc.Z();
 }

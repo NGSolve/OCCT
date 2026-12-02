@@ -14,6 +14,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <BRepTest.hxx>
 #include <Draw_Interpretor.hxx>
 #include <Draw_Appli.hxx>
@@ -259,8 +260,8 @@ void DrawCurve(const occ::handle<Geom2d_Curve>& aCurve, const int Indice)
         double Minr  = gpHyperbola.MinorRadius();
         double Valu1 = Limit / Majr;
         double Valu2 = Limit / Minr;
-        double Val1  = std::log(Valu1 + std::sqrt(Valu1 * Valu1 - 1));
-        double Val2  = std::log(Valu2 + std::sqrt(Valu2 * Valu2 + 1));
+        double Val1  = OccMath::log(Valu1 + std::sqrt(Valu1 * Valu1 - 1));
+        double Val2  = OccMath::log(Valu2 + std::sqrt(Valu2 * Valu2 + 1));
         delta        = (Val1 <= Val2 ? Val1 : Val2);
       }
       if (aCurve->FirstParameter() == -Precision::Infinite())

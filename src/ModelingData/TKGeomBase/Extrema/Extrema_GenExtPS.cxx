@@ -16,7 +16,10 @@
 
 //  Modified by skv - Thu Sep 30 15:21:07 2004 OCC593
 
+#include <OccMath.hxx>
 #include <Extrema_GenExtPS.hxx>
+
+#include <algorithm>
 
 #include <Adaptor3d_Curve.hxx>
 #include <Adaptor3d_Surface.hxx>
@@ -837,7 +840,7 @@ static void CorrectNbSamples(const Adaptor3d_Surface& theS,
   double aRatio = aMaxStepV / aMaxStepU;
   if (aRatio > 10.)
   {
-    int aMult = RealToInt(std::log(aRatio));
+    int aMult = RealToInt(OccMath::log(aRatio));
     if (aMult > 1)
     {
       theNbV *= aMult;
@@ -845,7 +848,7 @@ static void CorrectNbSamples(const Adaptor3d_Surface& theS,
   }
   else if (aRatio < 0.1)
   {
-    int aMult = RealToInt(-std::log(aRatio));
+    int aMult = RealToInt(-OccMath::log(aRatio));
     if (aMult > 1)
     {
       theNbV *= aMult;
@@ -930,7 +933,7 @@ void Extrema_GenExtPS::BuildTree()
   aFiller.Fill();
 }
 
-void Extrema_GenExtPS::FindSolution(const gp_Pnt& /*P*/, const Extrema_POnSurfParams& theParams)
+void Extrema_GenExtPS::FindSolution(const gp_Pnt& P, const Extrema_POnSurfParams& theParams)
 {
   math_Vector Tol(1, 2);
   Tol(1) = mytolu;
@@ -947,8 +950,124 @@ void Extrema_GenExtPS::FindSolution(const gp_Pnt& /*P*/, const Extrema_POnSurfPa
 
   math_FunctionSetRoot S(myF, Tol);
   S.Perform(myF, UV, UVinf, UVsup);
+  if (S.IsDone())
+  {
+    math_Vector aRoot(1, 2);
+    S.Root(aRoot);
+    polishRoot(P, aRoot(1), aRoot(2));
+  }
+
+  // The first derivatives jump at knots where the surface is only C0 (e.g. G1 joints of
+  // B-spline surfaces). Started close to such a knot, the solver can stop on the knot or
+  // fail without reaching a root on the other side. Then restart from the mirrored point
+  // on the other side of the knot.
+  math_Vector aRoot(1, 2);
+  if (S.IsDone())
+  {
+    S.Root(aRoot);
+  }
+  for (int i = 1; i <= 2; i++)
+  {
+    const int aNbInt = (i == 1) ? myS->NbUIntervals(GeomAbs_C1) : myS->NbVIntervals(GeomAbs_C1);
+    if (aNbInt < 2)
+    {
+      continue;
+    }
+    NCollection_Array1<double> aKnots(1, aNbInt + 1);
+    if (i == 1)
+    {
+      myS->UIntervals(aKnots, GeomAbs_C1);
+    }
+    else
+    {
+      myS->VIntervals(aKnots, GeomAbs_C1);
+    }
+    const double aTol = std::max(Tol(i), Precision::PConfusion());
+    for (int k = 2; k <= aNbInt; k++)
+    {
+      const double aKnot = aKnots(k);
+      const double aDist = std::abs(UV(i) - aKnot);
+      const bool   isNear =
+        aDist > aTol && aDist < 0.5 * std::min(aKnot - aKnots(k - 1), aKnots(k + 1) - aKnot);
+      const bool isStuck = !S.IsDone() || std::abs(aRoot(i) - aKnot) <= aTol;
+      if (!isNear || !isStuck)
+      {
+        continue;
+      }
+      math_Vector aUV2(UV);
+      aUV2(i) = std::clamp(2. * aKnot - UV(i), UVinf(i), UVsup(i));
+      math_FunctionSetRoot aS2(myF, Tol);
+      aS2.Perform(myF, aUV2, UVinf, UVsup);
+    }
+  }
 
   myDone = true;
+}
+
+//=================================================================================================
+
+void Extrema_GenExtPS::polishRoot(const gp_Pnt& theP, double theU, double theV)
+{
+  // math_FunctionSetRoot minimizes the squared norm of the gradient of the distance in
+  // parameter space. Where the parametric speeds in U and V differ much, this norm does not
+  // follow the distance and the solver can stop at a point that is no extremum. Continue
+  // from there with Gauss-Newton steps on the distance, they do not depend on the
+  // parametrization.
+  gp_Pnt aPs;
+  gp_Vec aSu, aSv;
+  myS->D1(theU, theV, aPs, aSu, aSv);
+  const double aNu = aSu.Magnitude(), aNv = aSv.Magnitude();
+  if (aNu < Precision::Confusion() || aNv < Precision::Confusion())
+  {
+    return;
+  }
+  gp_Vec aD(theP, aPs);
+  if (std::max(std::abs(aD.Dot(aSu)) / aNu, std::abs(aD.Dot(aSv)) / aNv) <= Precision::Confusion())
+  {
+    return;
+  }
+  for (int anIter = 0; anIter < 100; ++anIter)
+  {
+    const double a = aSu.SquareMagnitude(), b = aSu.Dot(aSv), c = aSv.SquareMagnitude();
+    const double aDet = a * c - b * b;
+    if (aDet <= 1.e-12 * a * c)
+    {
+      break; // tangents (nearly) parallel
+    }
+    const double aGu = -aD.Dot(aSu), aGv = -aD.Dot(aSv);
+    double       aDu = (c * aGu - b * aGv) / aDet, aDv = (a * aGv - b * aGu) / aDet;
+    bool         isBetter = false;
+    double       aU = theU, aV = theV;
+    gp_Pnt       aPn;
+    gp_Vec       aSun, aSvn;
+    for (int aHalf = 0; aHalf < 20 && !isBetter; ++aHalf, aDu *= 0.5, aDv *= 0.5)
+    {
+      aU = std::min(std::max(theU + aDu, myumin), myusup);
+      aV = std::min(std::max(theV + aDv, myvmin), myvsup);
+      myS->D1(aU, aV, aPn, aSun, aSvn);
+      isBetter = theP.SquareDistance(aPn) < theP.SquareDistance(aPs);
+    }
+    if (!isBetter)
+    {
+      break;
+    }
+    const bool isConverged = std::abs(aU - theU) <= mytolu && std::abs(aV - theV) <= mytolv;
+    theU                   = aU;
+    theV                   = aV;
+    aPs                    = aPn;
+    aSu                    = aSun;
+    aSv                    = aSvn;
+    aD                     = gp_Vec(theP, aPs);
+    if (isConverged)
+    {
+      break;
+    }
+  }
+  math_Vector aUV(1, 2), aF(1, 2);
+  aUV(1) = theU;
+  aUV(2) = theV;
+  myF.Value(aUV, aF);
+  myF.GetStateNumber();
 }
 
 void Extrema_GenExtPS::SetFlag(const Extrema_ExtFlag F)

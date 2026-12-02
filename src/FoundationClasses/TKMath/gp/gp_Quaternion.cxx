@@ -17,6 +17,7 @@
 // http://www.gamedev.ru/code/articles/?id=4215&page=3
 // and maths found in Wikipedia and elsewhere
 
+#include <OccMath.hxx>
 #include <gp_Quaternion.hxx>
 
 #include <gp_Vec.hxx>
@@ -82,8 +83,8 @@ void gp_Quaternion::SetVectorAndAngle(const gp_Vec& theAxis, const double theAng
 {
   gp_Vec anAxis      = theAxis.Normalized();
   double anAngleHalf = 0.5 * theAngle;
-  double sin_a       = std::sin(anAngleHalf);
-  Set(anAxis.X() * sin_a, anAxis.Y() * sin_a, anAxis.Z() * sin_a, std::cos(anAngleHalf));
+  double sin_a       = OccMath::sin(anAngleHalf);
+  Set(anAxis.X() * sin_a, anAxis.Y() * sin_a, anAxis.Z() * sin_a, OccMath::cos(anAngleHalf));
 }
 
 //=================================================================================================
@@ -97,11 +98,11 @@ void gp_Quaternion::GetVectorAndAngle(gp_Vec& theAxis, double& theAngle) const
     theAxis.SetCoord(x * ivl, y * ivl, z * ivl);
     if (w < 0.0)
     {
-      theAngle = 2.0 * std::atan2(-vl, -w); // [-PI,  0]
+      theAngle = 2.0 * OccMath::atan2(-vl, -w); // [-PI,  0]
     }
     else
     {
-      theAngle = 2.0 * std::atan2(vl, w); // [  0, PI]
+      theAngle = 2.0 * OccMath::atan2(vl, w); // [  0, PI]
     }
   }
   else
@@ -320,12 +321,12 @@ void gp_Quaternion::SetEulerAngles(const gp_EulerSequence theOrder,
   double ti = 0.5 * a;
   double tj = 0.5 * b;
   double th = 0.5 * c;
-  double ci = std::cos(ti);
-  double cj = std::cos(tj);
-  double ch = std::cos(th);
-  double si = std::sin(ti);
-  double sj = std::sin(tj);
-  double sh = std::sin(th);
+  double ci = OccMath::cos(ti);
+  double cj = OccMath::cos(tj);
+  double ch = OccMath::cos(th);
+  double si = OccMath::sin(ti);
+  double sj = OccMath::sin(tj);
+  double sh = OccMath::sin(th);
   double cc = ci * ch;
   double cs = ci * sh;
   double sc = si * ch;
@@ -372,30 +373,30 @@ void gp_Quaternion::GetEulerAngles(const gp_EulerSequence theOrder,
     double sy = sqrt(M(o.i, o.j) * M(o.i, o.j) + M(o.i, o.k) * M(o.i, o.k));
     if (sy > 16 * DBL_EPSILON)
     {
-      theAlpha = std::atan2(M(o.i, o.j), M(o.i, o.k));
-      theGamma = std::atan2(M(o.j, o.i), -M(o.k, o.i));
+      theAlpha = OccMath::atan2(M(o.i, o.j), M(o.i, o.k));
+      theGamma = OccMath::atan2(M(o.j, o.i), -M(o.k, o.i));
     }
     else
     {
-      theAlpha = std::atan2(-M(o.j, o.k), M(o.j, o.j));
+      theAlpha = OccMath::atan2(-M(o.j, o.k), M(o.j, o.j));
       theGamma = 0.;
     }
-    theBeta = std::atan2(sy, M(o.i, o.i));
+    theBeta = OccMath::atan2(sy, M(o.i, o.i));
   }
   else
   {
     double cy = sqrt(M(o.i, o.i) * M(o.i, o.i) + M(o.j, o.i) * M(o.j, o.i));
     if (cy > 16 * DBL_EPSILON)
     {
-      theAlpha = std::atan2(M(o.k, o.j), M(o.k, o.k));
-      theGamma = std::atan2(M(o.j, o.i), M(o.i, o.i));
+      theAlpha = OccMath::atan2(M(o.k, o.j), M(o.k, o.k));
+      theGamma = OccMath::atan2(M(o.j, o.i), M(o.i, o.i));
     }
     else
     {
-      theAlpha = std::atan2(-M(o.j, o.k), M(o.j, o.j));
+      theAlpha = OccMath::atan2(-M(o.j, o.k), M(o.j, o.j));
       theGamma = 0.;
     }
-    theBeta = std::atan2(-M(o.k, o.i), cy);
+    theBeta = OccMath::atan2(-M(o.k, o.i), cy);
   }
   if (o.isOdd)
   {
@@ -448,11 +449,11 @@ double gp_Quaternion::GetRotationAngle() const
 {
   if (w < 0.0)
   {
-    return 2.0 * std::atan2(-std::sqrt(x * x + y * y + z * z), -w);
+    return 2.0 * OccMath::atan2(-std::sqrt(x * x + y * y + z * z), -w);
   }
   else
   {
-    return 2.0 * std::atan2(std::sqrt(x * x + y * y + z * z), w);
+    return 2.0 * OccMath::atan2(std::sqrt(x * x + y * y + z * z), w);
   }
 }
 

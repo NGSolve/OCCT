@@ -16,6 +16,7 @@
 
 // a modifier le cas de 2 points confondus ( Insert a la place d'append ? )
 
+#include <OccMath.hxx>
 #include <ElCLib.hxx>
 #include <gp.hxx>
 #include <gp_Circ2d.hxx>
@@ -207,7 +208,7 @@ void CircleCircleGeometricIntersection(const gp_Circ2d&  C1,
       double dx = (R1pTolR1pTol + dO1O2dO1O2 - R2R2) / (dO1O2 + dO1O2);
       double dy = (R1pTolR1pTol - dx * dx);
       dy        = (dy >= 0.0) ? std::sqrt(dy) : 0.0;
-      dAlpha1   = std::atan2(dy, dx);
+      dAlpha1   = OccMath::atan2(dy, dx);
 
       C1_binf1 = -dAlpha1;
       C1_bsup1 = dAlpha1;
@@ -224,7 +225,7 @@ void CircleCircleGeometricIntersection(const gp_Circ2d&  C1,
       double dy = (R1pTolR1pTol - dx * dx);
       dy        = (dy >= 0.0) ? std::sqrt(dy) : 0.0;
 
-      dAlpha1  = std::atan2(dy, dx);
+      dAlpha1  = OccMath::atan2(dy, dx);
       C1_binf1 = -dAlpha1;
       C1_bsup2 = dAlpha1; //--  |...?     ?...|   Sur C1
 
@@ -232,7 +233,7 @@ void CircleCircleGeometricIntersection(const gp_Circ2d&  C1,
       dx      = (R1mTolR1mTol + dO1O2dO1O2 - R2R2) / (dO1O2 + dO1O2);
       dy      = (R1mTolR1mTol - dx * dx);
       dy      = (dy >= 0.0) ? std::sqrt(dy) : 0.0;
-      dAlpha1 = std::atan2(dy, dx);
+      dAlpha1 = OccMath::atan2(dy, dx);
 
       C1_binf2 = dAlpha1;
       C1_bsup1 = -dAlpha1; //--  |...x     x...|   Sur C1
@@ -502,7 +503,7 @@ void LineCircleGeometricIntersection(const gp_Lin2d&   Line,
       double dx = dO1O2;
       double dy = 0.0; //(RpTol*RpTol-dx*dx); //Patch !!!
       dy        = (dy >= 0.0) ? std::sqrt(dy) : 0.0;
-      dAlpha1   = std::atan2(dy, dx);
+      dAlpha1   = OccMath::atan2(dy, dx);
 
       binf1 = -dAlpha1;
       bsup1 = dAlpha1;
@@ -518,14 +519,14 @@ void LineCircleGeometricIntersection(const gp_Lin2d&   Line,
       double dy = R * R - dx * dx; //(RpTol*RpTol-dx*dx); //Patch !!!
       dy        = (dy >= 0.0) ? std::sqrt(dy) : 0.0;
 
-      dAlpha1 = std::atan2(dy, dx);
+      dAlpha1 = OccMath::atan2(dy, dx);
       binf1   = -dAlpha1;
       bsup2   = dAlpha1; //--  |...?     ?...|   Sur C1
 
       //------------------ Intersection Line Circle-  -------------------------
       dy      = R * R - dx * dx; //(RmTol*RmTol-dx*dx); //Patch !!!
       dy      = (dy >= 0.0) ? std::sqrt(dy) : 0.0;
-      dAlpha1 = std::atan2(dy, dx);
+      dAlpha1 = OccMath::atan2(dy, dx);
 
       binf2 = dAlpha1;
       bsup1 = -dAlpha1; //--  |...x     x...|   Sur C1
@@ -768,7 +769,7 @@ void LineLineGeometricIntersection(const gp_Lin2d& L1,
     {
       D = 1.0; //-- Deja vu !
     }
-    SinDemiAngle = std::sin(0.5 * std::asin(D));
+    SinDemiAngle = OccMath::sin(0.5 * OccMath::asin(D));
     nbsol        = 1;
   }
 }

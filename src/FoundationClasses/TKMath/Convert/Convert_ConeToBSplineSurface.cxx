@@ -14,6 +14,7 @@
 
 // JCV 16/10/91
 
+#include <OccMath.hxx>
 #include <Convert_ConeToBSplineSurface.hxx>
 #include <gp.hxx>
 #include <gp_Cone.hxx>
@@ -51,27 +52,27 @@ static void ComputePoles(const double                R,
   std::array<double, TheNbVPoles> x;
   std::array<double, TheNbVPoles> z;
 
-  x[0] = R + V1 * std::sin(A);
-  z[0] = V1 * std::cos(A);
-  x[1] = R + V2 * std::sin(A);
-  z[1] = V2 * std::cos(A);
+  x[0] = R + V1 * OccMath::sin(A);
+  z[0] = V1 * OccMath::cos(A);
+  x[1] = R + V2 * OccMath::sin(A);
+  z[1] = V2 * OccMath::cos(A);
 
   double UStart = U1;
-  Poles(1, 1)   = gp_Pnt(x[0] * std::cos(UStart), x[0] * std::sin(UStart), z[0]);
-  Poles(1, 2)   = gp_Pnt(x[1] * std::cos(UStart), x[1] * std::sin(UStart), z[1]);
+  Poles(1, 1)   = gp_Pnt(x[0] * OccMath::cos(UStart), x[0] * OccMath::sin(UStart), z[0]);
+  Poles(1, 2)   = gp_Pnt(x[1] * OccMath::cos(UStart), x[1] * OccMath::sin(UStart), z[1]);
 
   for (i = 1; i <= nbUSpans; i++)
   {
-    Poles(2 * i, 1) = gp_Pnt(x[0] * std::cos(UStart + AlfaU) / std::cos(AlfaU),
-                             x[0] * std::sin(UStart + AlfaU) / std::cos(AlfaU),
+    Poles(2 * i, 1) = gp_Pnt(x[0] * OccMath::cos(UStart + AlfaU) / OccMath::cos(AlfaU),
+                             x[0] * OccMath::sin(UStart + AlfaU) / OccMath::cos(AlfaU),
                              z[0]);
-    Poles(2 * i, 2) = gp_Pnt(x[1] * std::cos(UStart + AlfaU) / std::cos(AlfaU),
-                             x[1] * std::sin(UStart + AlfaU) / std::cos(AlfaU),
+    Poles(2 * i, 2) = gp_Pnt(x[1] * OccMath::cos(UStart + AlfaU) / OccMath::cos(AlfaU),
+                             x[1] * OccMath::sin(UStart + AlfaU) / OccMath::cos(AlfaU),
                              z[1]);
     Poles(2 * i + 1, 1) =
-      gp_Pnt(x[0] * std::cos(UStart + 2 * AlfaU), x[0] * std::sin(UStart + 2 * AlfaU), z[0]);
+      gp_Pnt(x[0] * OccMath::cos(UStart + 2 * AlfaU), x[0] * OccMath::sin(UStart + 2 * AlfaU), z[0]);
     Poles(2 * i + 1, 2) =
-      gp_Pnt(x[1] * std::cos(UStart + 2 * AlfaU), x[1] * std::sin(UStart + 2 * AlfaU), z[1]);
+      gp_Pnt(x[1] * OccMath::cos(UStart + 2 * AlfaU), x[1] * OccMath::sin(UStart + 2 * AlfaU), z[1]);
     UStart += 2 * AlfaU;
   }
 }
@@ -138,7 +139,7 @@ Convert_ConeToBSplineSurface::Convert_ConeToBSplineSurface(const gp_Cone& C,
   {
     if (i % 2 == 0)
     {
-      W1 = std::cos(AlfaU);
+      W1 = OccMath::cos(AlfaU);
     }
     else
     {

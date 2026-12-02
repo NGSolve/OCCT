@@ -14,6 +14,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <Draft.hxx>
 
 #include <BRep_Tool.hxx>
@@ -63,7 +64,7 @@ double Draft::Angle(const TopoDS_Face& F, const gp_Dir& D)
     {
       normale.Reverse();
     }
-    Angle = std::asin(normale.Dot(D));
+    Angle = OccMath::asin(normale.Dot(D));
   }
   else if (TypeS == STANDARD_TYPE(Geom_CylindricalSurface))
   {
@@ -94,7 +95,7 @@ double Draft::Angle(const TopoDS_Face& F, const gp_Dir& D)
     {
       d1u.Reverse();
     }
-    Angle = std::asin(d1u.Dot(D));
+    Angle = OccMath::asin(d1u.Dot(D));
   }
   return Angle;
 }

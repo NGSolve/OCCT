@@ -11,6 +11,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <Select3D_SensitivePoly.hxx>
 
 #include <ElCLib.hxx>
@@ -72,7 +73,7 @@ static void initCircle(Select3D_PointData& thePolygon,
     thePolygon.SetPnt(aPntIdx++, aP1);
 
     aV1.Normalize();
-    const gp_Pnt aP2 = aP1.XYZ() + aV1.XYZ() * std::tan(aStep * 0.5) * aRadius;
+    const gp_Pnt aP2 = aP1.XYZ() + aV1.XYZ() * OccMath::tan(aStep * 0.5) * aRadius;
     thePolygon.SetPnt(aPntIdx++, aP2);
   }
   aP1 = ElCLib::CircleValue(theU2, theCircle.Position(), theCircle.Radius());

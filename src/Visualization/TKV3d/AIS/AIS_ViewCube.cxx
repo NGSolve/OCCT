@@ -13,6 +13,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <AIS_ViewCube.hxx>
 
 #include <AIS_AnimationCamera.hxx>
@@ -349,8 +350,8 @@ void AIS_ViewCube::createRoundRectangleTriangles(
         NCollection_Lerp<double>::Interpolate(M_PI * 0.5,
                                               0.0,
                                               double(aNodeIter) / double(THE_NB_ROUND_SPLITS));
-      theTris->AddVertex(gp_Pnt(aHSize.X() + aRadius * std::cos(anAngle),
-                                aHSize.Y() + aRadius * std::sin(anAngle),
+      theTris->AddVertex(gp_Pnt(aHSize.X() + aRadius * OccMath::cos(anAngle),
+                                aHSize.Y() + aRadius * OccMath::sin(anAngle),
                                 0.0)
                            .Transformed(theTrsf));
     }
@@ -360,8 +361,8 @@ void AIS_ViewCube::createRoundRectangleTriangles(
         NCollection_Lerp<double>::Interpolate(0.0,
                                               -M_PI * 0.5,
                                               double(aNodeIter) / double(THE_NB_ROUND_SPLITS));
-      theTris->AddVertex(gp_Pnt(aHSize.X() + aRadius * std::cos(anAngle),
-                                -aHSize.Y() + aRadius * std::sin(anAngle),
+      theTris->AddVertex(gp_Pnt(aHSize.X() + aRadius * OccMath::cos(anAngle),
+                                -aHSize.Y() + aRadius * OccMath::sin(anAngle),
                                 0.0)
                            .Transformed(theTrsf));
     }
@@ -371,8 +372,8 @@ void AIS_ViewCube::createRoundRectangleTriangles(
         NCollection_Lerp<double>::Interpolate(-M_PI * 0.5,
                                               -M_PI,
                                               double(aNodeIter) / double(THE_NB_ROUND_SPLITS));
-      theTris->AddVertex(gp_Pnt(-aHSize.X() + aRadius * std::cos(anAngle),
-                                -aHSize.Y() + aRadius * std::sin(anAngle),
+      theTris->AddVertex(gp_Pnt(-aHSize.X() + aRadius * OccMath::cos(anAngle),
+                                -aHSize.Y() + aRadius * OccMath::sin(anAngle),
                                 0.0)
                            .Transformed(theTrsf));
     }
@@ -382,8 +383,8 @@ void AIS_ViewCube::createRoundRectangleTriangles(
         NCollection_Lerp<double>::Interpolate(-M_PI,
                                               -M_PI * 1.5,
                                               double(aNodeIter) / double(THE_NB_ROUND_SPLITS));
-      theTris->AddVertex(gp_Pnt(-aHSize.X() + aRadius * std::cos(anAngle),
-                                aHSize.Y() + aRadius * std::sin(anAngle),
+      theTris->AddVertex(gp_Pnt(-aHSize.X() + aRadius * OccMath::cos(anAngle),
+                                aHSize.Y() + aRadius * OccMath::sin(anAngle),
                                 0.0)
                            .Transformed(theTrsf));
     }
@@ -470,7 +471,7 @@ void AIS_ViewCube::createBoxEdgeTriangles(const occ::handle<Graphic3d_ArrayOfTri
   const gp_Dir aDir = V3d::GetProjAxis(theDirection);
   const gp_Pnt aPos =
     aDir.XYZ()
-    * (mySize * 0.5 * gp_XY(1.0, 1.0).Modulus() + myBoxFacetExtension * std::cos(M_PI_4));
+    * (mySize * 0.5 * gp_XY(1.0, 1.0).Modulus() + myBoxFacetExtension * OccMath::cos(M_PI_4));
   const gp_Ax2 aPosition(aPos, aDir.Reversed());
 
   gp_Ax3  aSystem(aPosition);
@@ -512,7 +513,7 @@ void AIS_ViewCube::createBoxCornerTriangles(const occ::handle<Graphic3d_ArrayOfT
     gp_Ax3       aSystem(aPosition);
     gp_Trsf      aTrsf;
     aTrsf.SetTransformation(aSystem, gp_Ax3());
-    const double aRadius = std::max(myBoxFacetExtension * 0.5 / std::cos(M_PI_4), myCornerMinSize);
+    const double aRadius = std::max(myBoxFacetExtension * 0.5 / OccMath::cos(M_PI_4), myCornerMinSize);
 
     theTris->AddVertex(gp_Pnt(0.0, 0.0, 0.0).Transformed(aTrsf));
     for (int aNodeIter = 0; aNodeIter < THE_NB_DISK_SLICES; ++aNodeIter)
@@ -522,7 +523,7 @@ void AIS_ViewCube::createBoxCornerTriangles(const occ::handle<Graphic3d_ArrayOfT
                                               0.0,
                                               double(aNodeIter) / double(THE_NB_DISK_SLICES));
       theTris->AddVertex(
-        gp_Pnt(aRadius * std::cos(anAngle), aRadius * std::sin(anAngle), 0.0).Transformed(aTrsf));
+        gp_Pnt(aRadius * OccMath::cos(anAngle), aRadius * OccMath::sin(anAngle), 0.0).Transformed(aTrsf));
     }
     theTris->AddTriangleFanEdges(aVertFirst + 1, theTris->VertexNumber(), true);
   }

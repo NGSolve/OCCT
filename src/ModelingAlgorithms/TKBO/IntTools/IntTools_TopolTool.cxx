@@ -11,6 +11,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <Adaptor3d_Surface.hxx>
 #include <ElSLib.hxx>
 #include <Geom_BezierSurface.hxx>
@@ -149,7 +150,7 @@ void IntTools_TopolTool::ComputeSamplePoints()
 
       if (aRadius > aDeflection)
       {
-        aMaxAngle = std::acos(1. - aDeflection / aRadius) * 2.;
+        aMaxAngle = OccMath::acos(1. - aDeflection / aRadius) * 2.;
       }
       if (aMaxAngle > Precision::Angular())
       {
@@ -195,7 +196,7 @@ void IntTools_TopolTool::ComputeSamplePoints()
 
       if (aRadius > aDeflection)
       {
-        aMaxAngle = std::acos(1. - aDeflection / aRadius) * 2.;
+        aMaxAngle = OccMath::acos(1. - aDeflection / aRadius) * 2.;
       }
 
       if (aMaxAngle > Precision::Angular())
@@ -259,7 +260,7 @@ void IntTools_TopolTool::ComputeSamplePoints()
 
       if (aRadius1 > aDeflection)
       {
-        aMaxAngle = std::acos(1. - aDeflection / aRadius1) * 2.;
+        aMaxAngle = OccMath::acos(1. - aDeflection / aRadius1) * 2.;
       }
 
       if (aMaxAngle > Precision::Angular())
@@ -270,7 +271,7 @@ void IntTools_TopolTool::ComputeSamplePoints()
 
       if (aRadius2 > aDeflection)
       {
-        aMaxAngle = std::acos(1. - aDeflection / aRadius2) * 2.;
+        aMaxAngle = OccMath::acos(1. - aDeflection / aRadius2) * 2.;
       }
 
       if (aMaxAngle > Precision::Angular())

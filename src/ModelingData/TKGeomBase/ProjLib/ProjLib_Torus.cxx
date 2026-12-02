@@ -14,6 +14,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <gp.hxx>
 #include <gp_Circ.hxx>
 #include <gp_Dir2d.hxx>
@@ -64,7 +65,7 @@ static gp_Pnt2d EvalPnt2d(const gp_Vec& Ve, const gp_Torus& To)
 
   if (std::abs(X) > Precision::PConfusion() || std::abs(Y) > Precision::PConfusion())
   {
-    U = std::atan2(Y, X);
+    U = OccMath::atan2(Y, X);
   }
   else
   {
@@ -114,7 +115,7 @@ void ProjLib_Torus::Project(const gp_Circ& C)
     }
     else
     {
-      V = std::asin(Z);
+      V = OccMath::asin(Z);
     }
 
     if (C.Radius() < myTorus.MajorRadius())

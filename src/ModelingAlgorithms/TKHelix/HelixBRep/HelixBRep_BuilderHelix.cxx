@@ -11,6 +11,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <BRep_Builder.hxx>
 #include <BRep_Tool.hxx>
 #include <BRepBuilderAPI_MakeEdge.hxx>
@@ -220,7 +221,7 @@ void HelixBRep_BuilderHelix::Perform()
       aPitch = aHeight / myPitches->Value(i);
     }
 
-    aTaperAngle = std::atan(.5 * (myDiams->Value(i + 1) - myDiams->Value(i)) / aHeight);
+    aTaperAngle = OccMath::atan(.5 * (myDiams->Value(i + 1) - myDiams->Value(i)) / aHeight);
 
     TopoDS_Wire aPart;
     aBB.MakeWire(aPart);

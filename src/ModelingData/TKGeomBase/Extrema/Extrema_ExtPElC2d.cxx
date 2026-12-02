@@ -14,6 +14,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <ElCLib.hxx>
 #include <Extrema_ExtPElC2d.hxx>
 #include <Extrema_POnCurv2d.hxx>
@@ -123,14 +124,14 @@ void Extrema_ExtPElC2d::Perform(const gp_Pnt2d&  P,
     {
       U1 = Uinf;
       P1 = OC.XY()
-           + radius * (cos(U1) * C.XAxis().Direction().XY() + sin(U1) * C.YAxis().Direction().XY());
+           + radius * (OccMath::cos(U1) * C.XAxis().Direction().XY() + OccMath::sin(U1) * C.YAxis().Direction().XY());
     }
 
     if (((U2 - 2 * M_PI - Uinf) < Tol) && ((U2 - 2 * M_PI - Uinf) > -Tol))
     {
       U2 = Uinf;
       P2 = OC.XY()
-           + radius * (cos(U2) * C.XAxis().Direction().XY() + sin(U2) * C.YAxis().Direction().XY());
+           + radius * (OccMath::cos(U2) * C.XAxis().Direction().XY() + OccMath::sin(U2) * C.YAxis().Direction().XY());
     }
 
     if (((Uinf - U1) < Tol) && ((U1 - Usup) < Tol))
@@ -257,7 +258,7 @@ void Extrema_ExtPElC2d::Perform(const gp_Pnt2d&  P,
     Vs = Sol.Value(NoSol);
     if (Vs > 0.)
     {
-      Us = std::log(Vs);
+      Us = OccMath::log(Vs);
       if ((Us >= Uinf) && (Us <= Usup))
       {
         Cu      = ElCLib::Value(Us, H);

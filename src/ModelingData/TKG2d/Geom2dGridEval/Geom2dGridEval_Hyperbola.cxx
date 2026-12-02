@@ -11,6 +11,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <Geom2dGridEval_Hyperbola.hxx>
 
 #include <gp_Hypr2d.hxx>
@@ -47,8 +48,8 @@ NCollection_Array1<gp_Pnt2d> Geom2dGridEval_Hyperbola::EvaluateGrid(
   for (int i = theParams.Lower(); i <= theParams.Upper(); ++i)
   {
     const double u     = theParams.Value(i);
-    const double coshU = std::cosh(u);
-    const double sinhU = std::sinh(u);
+    const double coshU = OccMath::cosh(u);
+    const double sinhU = OccMath::sinh(u);
 
     aResult.SetValue(i - theParams.Lower() + 1,
                      gp_Pnt2d(aCX + aMajR * coshU * aXX + aMinR * sinhU * aYX,
@@ -87,8 +88,8 @@ NCollection_Array1<Geom2dGridEval::CurveD1> Geom2dGridEval_Hyperbola::EvaluateGr
   for (int i = theParams.Lower(); i <= theParams.Upper(); ++i)
   {
     const double u     = theParams.Value(i);
-    const double coshU = std::cosh(u);
-    const double sinhU = std::sinh(u);
+    const double coshU = OccMath::cosh(u);
+    const double sinhU = OccMath::sinh(u);
 
     // P = Center + MajorR * cosh(u) * XDir + MinorR * sinh(u) * YDir
     // D1 = MajorR * sinh(u) * XDir + MinorR * cosh(u) * YDir
@@ -132,8 +133,8 @@ NCollection_Array1<Geom2dGridEval::CurveD2> Geom2dGridEval_Hyperbola::EvaluateGr
   for (int i = theParams.Lower(); i <= theParams.Upper(); ++i)
   {
     const double u     = theParams.Value(i);
-    const double coshU = std::cosh(u);
-    const double sinhU = std::sinh(u);
+    const double coshU = OccMath::cosh(u);
+    const double sinhU = OccMath::sinh(u);
 
     // D2 = MajorR * cosh(u) * XDir + MinorR * sinh(u) * YDir = (P - Center)
 
@@ -178,8 +179,8 @@ NCollection_Array1<Geom2dGridEval::CurveD3> Geom2dGridEval_Hyperbola::EvaluateGr
   for (int i = theParams.Lower(); i <= theParams.Upper(); ++i)
   {
     const double u     = theParams.Value(i);
-    const double coshU = std::cosh(u);
-    const double sinhU = std::sinh(u);
+    const double coshU = OccMath::cosh(u);
+    const double sinhU = OccMath::sinh(u);
 
     // D3 = MajorR * sinh(u) * XDir + MinorR * cosh(u) * YDir = D1
 
@@ -230,8 +231,8 @@ NCollection_Array1<gp_Vec2d> Geom2dGridEval_Hyperbola::EvaluateGridDN(
   for (int i = theParams.Lower(); i <= theParams.Upper(); ++i)
   {
     const double u     = theParams.Value(i);
-    const double coshU = std::cosh(u);
-    const double sinhU = std::sinh(u);
+    const double coshU = OccMath::cosh(u);
+    const double sinhU = OccMath::sinh(u);
 
     if (isOdd)
     {

@@ -11,6 +11,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <GeomBndLib_Ellipse.hxx>
 
 #include <ElCLib.hxx>
@@ -80,7 +81,7 @@ Bnd_Box GeomBndLib_Ellipse::Box(const gp_Elips& theElips, double theU1, double t
     double aTExtrMin;
     if (std::abs(aXk) > gp::Resolution())
     {
-      aTExtrMin = std::atan((aMinR * aYk) / (aMajR * aXk));
+      aTExtrMin = OccMath::atan((aMinR * aYk) / (aMajR * aXk));
       aTExtrMin = ElCLib::InPeriod(aTExtrMin, 0., 2. * M_PI);
     }
     else
@@ -90,9 +91,9 @@ Bnd_Box GeomBndLib_Ellipse::Box(const gp_Elips& theElips, double theU1, double t
     double aTExtrMax = aTExtrMin <= M_PI ? aTExtrMin + M_PI : aTExtrMin - M_PI;
 
     double aValMin =
-      aMajR * std::cos(aTExtrMin) * aXk + aMinR * std::sin(aTExtrMin) * aYk + aO.Coord(k);
+      aMajR * OccMath::cos(aTExtrMin) * aXk + aMinR * OccMath::sin(aTExtrMin) * aYk + aO.Coord(k);
     double aValMax =
-      aMajR * std::cos(aTExtrMax) * aXk + aMinR * std::sin(aTExtrMax) * aYk + aO.Coord(k);
+      aMajR * OccMath::cos(aTExtrMax) * aXk + aMinR * OccMath::sin(aTExtrMax) * aYk + aO.Coord(k);
     if (aValMin > aValMax)
     {
       std::swap(aTExtrMin, aTExtrMax);

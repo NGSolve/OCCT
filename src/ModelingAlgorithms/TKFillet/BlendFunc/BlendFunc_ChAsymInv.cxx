@@ -14,6 +14,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <Adaptor2d_Curve2d.hxx>
 #include <BlendFunc.hxx>
 #include <BlendFunc_ChAsymInv.hxx>
@@ -44,7 +45,7 @@ void BlendFunc_ChAsymInv::Set(const double Dist1, const double Angle, const int 
 {
   dist1 = std::abs(Dist1);
   angle = Angle;
-  tgang = std::tan(Angle);
+  tgang = OccMath::tan(Angle);
   choix = Choix;
 }
 

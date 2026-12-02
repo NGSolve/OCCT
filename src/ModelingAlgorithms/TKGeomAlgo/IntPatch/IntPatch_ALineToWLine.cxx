@@ -14,6 +14,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <IntPatch_ALineToWLine.hxx>
 
 #include <Adaptor3d_Surface.hxx>
@@ -331,7 +332,7 @@ double IntPatch_ALineToWLine::GetSectionRadius(const gp_Pnt& thePnt3d) const
       const gp_XYZ  aRVec = thePnt3d.XYZ() - aCone.Apex().XYZ();
       const gp_XYZ& aDir  = aCone.Axis().Direction().XYZ();
 
-      aRetVal = std::min(aRetVal, std::abs(aRVec.Dot(aDir) * std::tan(aCone.SemiAngle())));
+      aRetVal = std::min(aRetVal, std::abs(aRVec.Dot(aDir) * OccMath::tan(aCone.SemiAngle())));
     }
     else if (aQuad.TypeQuadric() == GeomAbs_Sphere)
     {

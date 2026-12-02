@@ -14,6 +14,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <Adaptor3d_Surface.hxx>
 #include <ChFiDS_Spine.hxx>
 #include <ChFiDS_SurfData.hxx>
@@ -129,14 +130,14 @@ bool ChFiKPart_MakeChAsym(TopOpeBRepDS_DataStructure&         DStr,
     dis1     = Dis;
     cosNPCyl = Dpl.Dot(Dcyl);
     sinNPCyl = sqrt(1. - cosNPCyl * cosNPCyl);
-    dis2     = Dis / (sinNPCyl / tan(Angle) - cosNPCyl);
+    dis2     = Dis / (sinNPCyl / OccMath::tan(Angle) - cosNPCyl);
   }
   else
   {
     dis2     = Dis;
     cosNPCyl = Dpl.Dot(Dcyl);
     sinNPCyl = sqrt(1. - cosNPCyl * cosNPCyl);
-    dis1     = Dis / (sinNPCyl / tan(Angle) - cosNPCyl);
+    dis1     = Dis / (sinNPCyl / OccMath::tan(Angle) - cosNPCyl);
   }
 
   Or.SetCoord(Or.X() + dis2 * Dpl.X(), Or.Y() + dis2 * Dpl.Y(), Or.Z() + dis2 * Dpl.Z());
@@ -445,7 +446,7 @@ bool ChFiKPart_MakeChAsym(TopOpeBRepDS_DataStructure&         DStr,
   if (IsDisOnP)
   {
     dis1         = Dis;
-    double sinAl = std::sin(Angle), cosAl = std::cos(Angle);
+    double sinAl = OccMath::sin(Angle), cosAl = OccMath::cos(Angle);
     double h       = dis1 * sinAl;
     double cosAhOC = cosA1 * sinAl + sinA1 * cosAl;
     double sinAhOC = sinA1 * sinAl - cosA1 * cosAl;
@@ -479,7 +480,7 @@ bool ChFiKPart_MakeChAsym(TopOpeBRepDS_DataStructure&         DStr,
   }
 
   // construction of POnCyl
-  double alpha   = (2 * std::asin(dis2 * 0.5 / ray));
+  double alpha   = (2 * OccMath::asin(dis2 * 0.5 / ray));
   gp_Vec VecTemp = VecTranslCyl.Reversed();
 
   if ((XDir.Crossed(gp_Dir(VecTranslCyl))).Dot(NorF) < 0.)
@@ -510,7 +511,7 @@ bool ChFiKPart_MakeChAsym(TopOpeBRepDS_DataStructure&         DStr,
     double tgCorTan  = 1. / (cosCorTan * cosCorTan);
     tgCorTan         = std::sqrt(tgCorTan - 1.);
 
-    double tgAng = tan(Angle);
+    double tgAng = OccMath::tan(Angle);
     tgAng        = (tgAng + tgCorTan) / (1. - tgAng * tgCorTan);
 
     double cosA11 = dis2 / (2. * ray);

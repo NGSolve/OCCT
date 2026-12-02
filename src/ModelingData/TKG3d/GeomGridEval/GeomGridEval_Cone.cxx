@@ -11,6 +11,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <GeomGridEval_Cone.hxx>
 
 #include <gp_Cone.hxx>
@@ -40,16 +41,16 @@ GeomGridEval_Cone::Data GeomGridEval_Cone::extractData() const
           aZDir.Y(),
           aZDir.Z(),
           aCone.RefRadius(),
-          std::sin(aCone.SemiAngle()),
-          std::cos(aCone.SemiAngle())};
+          OccMath::sin(aCone.SemiAngle()),
+          OccMath::cos(aCone.SemiAngle())};
 }
 
 //=================================================================================================
 
 GeomGridEval_Cone::UContext GeomGridEval_Cone::computeUContext(const Data& theData, double theU)
 {
-  const double cosU = std::cos(theU);
-  const double sinU = std::sin(theU);
+  const double cosU = OccMath::cos(theU);
+  const double sinU = OccMath::sin(theU);
 
   // DirU = cosU*XDir + sinU*YDir (radial direction at angle U)
   // dDirU = -sinU*XDir + cosU*YDir (derivative of DirU w.r.t. U)

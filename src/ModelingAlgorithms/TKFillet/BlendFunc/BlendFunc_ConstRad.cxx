@@ -18,6 +18,7 @@
 //                         Optimisation, use of GetCircle
 // Modified 20/02/1998 PMN Singular surfaces management
 
+#include <OccMath.hxx>
 #include <Adaptor3d_Curve.hxx>
 #include <Blend_Point.hxx>
 #include <BlendFunc.hxx>
@@ -925,7 +926,7 @@ bool BlendFunc_ConstRad::IsSolution(const math_Vector& Sol, const double Tol)
       Cosa = 1.;
       Sina = 0.;
     }
-    Angle = std::acos(Cosa);
+    Angle = OccMath::acos(Cosa);
 
     // Reframing on  ]-pi/2, 3pi/2]
     if (Sina < 0.)

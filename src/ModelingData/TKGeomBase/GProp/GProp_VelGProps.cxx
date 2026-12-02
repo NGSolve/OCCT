@@ -12,6 +12,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <gp_Cone.hxx>
 #include <gp_Cylinder.hxx>
 #include <gp_Pnt.hxx>
@@ -87,10 +88,10 @@ void GProp_VelGProps::Perform(const gp_Cylinder& S,
   S.Position().YDirection().Coord(Xa2, Ya2, Za2);
   S.Position().Direction().Coord(Xa3, Ya3, Za3);
   dim         = Rayon * Rayon * (Z2 - Z1) / 2.;
-  double SA2  = std::sin(Alpha2);
-  double SA1  = std::sin(Alpha1);
-  double CA2  = std::cos(Alpha2);
-  double CA1  = std::cos(Alpha1);
+  double SA2  = OccMath::sin(Alpha2);
+  double SA1  = OccMath::sin(Alpha1);
+  double CA2  = OccMath::cos(Alpha2);
+  double CA1  = OccMath::cos(Alpha1);
   double Dsin = SA2 - SA1;
   double Dcos = CA1 - CA2;
   double Coef = Rayon / (Alpha2 - Alpha1);
@@ -158,13 +159,13 @@ void GProp_VelGProps::Perform(const gp_Cone& S,
   S.Position().YDirection().Coord(Xa2, Ya2, Za2);
   S.Position().Direction().Coord(Xa3, Ya3, Za3);
   double t     = S.SemiAngle();
-  double Cnt   = std::cos(t);
-  double Snt   = std::sin(t);
+  double Cnt   = OccMath::cos(t);
+  double Snt   = OccMath::sin(t);
   double R     = S.RefRadius();
-  double Sn2   = std::sin(Alpha2);
-  double Sn1   = std::sin(Alpha1);
-  double Cn2   = std::cos(Alpha2);
-  double Cn1   = std::cos(Alpha1);
+  double Sn2   = OccMath::sin(Alpha2);
+  double Sn1   = OccMath::sin(Alpha1);
+  double Cn2   = OccMath::cos(Alpha2);
+  double Cn1   = OccMath::cos(Alpha1);
   double ZZ    = (Z2 - Z1) * (Z2 - Z1) * Cnt * Snt;
   double Auxi1 = 2 * R + (Z2 + Z1) * Snt;
 
@@ -241,14 +242,14 @@ void GProp_VelGProps::Perform(const gp_Sphere& S,
   S.Position().YDirection().Coord(Xa2, Ya2, Za2);
   S.Position().Direction().Coord(Xa3, Ya3, Za3);
   double R    = S.Radius();
-  double Cnt1 = std::cos(Teta1);
-  double Snt1 = std::sin(Teta1);
-  double Cnt2 = std::cos(Teta2);
-  double Snt2 = std::sin(Teta2);
-  double Cnf1 = std::cos(Alpha1);
-  double Snf1 = std::sin(Alpha1);
-  double Cnf2 = std::cos(Alpha2);
-  double Snf2 = std::sin(Alpha2);
+  double Cnt1 = OccMath::cos(Teta1);
+  double Snt1 = OccMath::sin(Teta1);
+  double Cnt2 = OccMath::cos(Teta2);
+  double Snt2 = OccMath::sin(Teta2);
+  double Cnf1 = OccMath::cos(Alpha1);
+  double Snf1 = OccMath::sin(Alpha1);
+  double Cnf2 = OccMath::cos(Alpha2);
+  double Snf2 = OccMath::sin(Alpha2);
 
   dim = (Teta2 - Teta1) * R * R * R * (Snf2 - Snf1) / 3.;
 
@@ -321,14 +322,14 @@ void GProp_VelGProps::Perform(const gp_Torus& S,
   S.Position().Direction().Coord(Xa3, Ya3, Za3);
   double RMax = S.MajorRadius();
   double Rmin = S.MinorRadius();
-  double Cnt1 = std::cos(Teta1);
-  double Snt1 = std::sin(Teta1);
-  double Cnt2 = std::cos(Alpha2);
-  double Snt2 = std::sin(Alpha2);
-  double Cnf1 = std::cos(Alpha1);
-  double Snf1 = std::sin(Alpha1);
-  double Cnf2 = std::cos(Alpha2);
-  double Snf2 = std::sin(Alpha2);
+  double Cnt1 = OccMath::cos(Teta1);
+  double Snt1 = OccMath::sin(Teta1);
+  double Cnt2 = OccMath::cos(Alpha2);
+  double Snt2 = OccMath::sin(Alpha2);
+  double Cnf1 = OccMath::cos(Alpha1);
+  double Snf1 = OccMath::sin(Alpha1);
+  double Cnf2 = OccMath::cos(Alpha2);
+  double Snf2 = OccMath::sin(Alpha2);
 
   dim       = RMax * Rmin * Rmin * (Teta2 - Teta1) * (Alpha2 - Alpha1) / 2.;
   double Ix = (Snt2 - Snt1) / (Teta2 - Teta1) * (Rmin * (Snf2 - Snf1) / (Alpha2 - Alpha1) + RMax);

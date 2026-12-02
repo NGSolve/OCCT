@@ -59,7 +59,7 @@ static const char Shaders_DeclarationsImpl_glsl[] =
   "  if (theColor.a < occAlphaCutoff) discard;\n"
   "#endif\n"
   "#if defined(OCC_WRITE_WEIGHT_OIT_COVERAGE)\n"
-  "  float aWeight     = theColor.a * clamp (1e+2 * pow (1.0 - gl_FragCoord.z * occOitDepthFactor, 3.0), 1e-2, 1e+2);\n"
+  "  float aWeight     = theColor.a * clamp (1e+2 * OccMath::pow(1.0 - gl_FragCoord.z * occOitDepthFactor, 3.0), 1e-2, 1e+2);\n"
   "  occFragCoverage.r = theColor.a * aWeight;\n"
   "  occFragColor      = vec4 (theColor.rgb * theColor.a * aWeight, theColor.a);\n"
   "#elif defined(OCC_DEPTH_PEEL_OIT)\n"

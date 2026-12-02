@@ -15,6 +15,7 @@
 //============================================ IntAna2d_AnaIntersection_5.cxx
 //============================================================================
 
+#include <OccMath.hxx>
 #include <gp_Circ2d.hxx>
 #include <IntAna2d_AnaIntersection.hxx>
 #include <IntAna2d_Conic.hxx>
@@ -72,8 +73,8 @@ void IntAna2d_AnaIntersection::Perform(const gp_Circ2d& Circle, const IntAna2d_C
     for (i = 1; i <= nbp; i++)
     {
       S  = Sol.Value(i);
-      tx = radius * std::cos(S);
-      ty = radius * std::sin(S);
+      tx = radius * OccMath::cos(S);
+      ty = radius * OccMath::sin(S);
       Coord_Ancien_Repere(tx, ty, Axe_rep);
       if (!CIsDirect)
       {

@@ -13,6 +13,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <SelectMgr_TriangularFrustumSet.hxx>
 
 #include <BRepMesh_DataStructureOfDelaun.hxx>
@@ -629,7 +630,7 @@ bool SelectMgr_TriangularFrustumSet::OverlapsCylinder(const double   theBottomRa
 
   const gp_Dir aDirNorm(aVecPlane1.Crossed(aVecPlane2));
   const double anAngle   = aCylNorm.Angle(aDirNorm);
-  const double aCosAngle = std::cos(anAngle);
+  const double aCosAngle = OccMath::cos(anAngle);
   const gp_Pln aPln(myFrustums.First()->myVertices[0], aDirNorm);
   double       aCoefA, aCoefB, aCoefC, aCoefD;
   aPln.Coefficients(aCoefA, aCoefB, aCoefC, aCoefD);

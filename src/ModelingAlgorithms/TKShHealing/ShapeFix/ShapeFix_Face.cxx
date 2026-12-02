@@ -28,6 +28,7 @@
 // abv 19.10.2001  FixAddNaturalBound improved and extracted as separate fix
 // skl,pdn 14.05.2002  OCC55 (correction precision for small faces)
 
+#include <OccMath.hxx>
 #include <Bnd_Box.hxx>
 #include <BndLib_Add2dCurve.hxx>
 #include <BRep_Builder.hxx>
@@ -1921,7 +1922,7 @@ bool ShapeFix_Face::FixMissingSeam()
     {
       double aRa  = aTorSurf->MajorRadius();
       double aRi  = aTorSurf->MinorRadius();
-      double aPhi = std::acos(-aRa / aRi);
+      double aPhi = OccMath::acos(-aRa / aRi);
       p.SetCoord(0.0, (ismodeu > 0 ? M_PI + aPhi : aPhi));
 
       double aXCoord = -ismodeu;
@@ -3190,7 +3191,7 @@ bool ShapeFix_Face::FixPeriodicDegenerated()
   }
 
   // Find the V parameter of the apex
-  double aConeBaseH = aConeBaseR / std::sin(aSemiAngle);
+  double aConeBaseH = aConeBaseR / OccMath::sin(aSemiAngle);
   double anApexV    = -aConeBaseH;
 
   // Get apex vertex

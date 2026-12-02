@@ -14,6 +14,7 @@
 #ifndef _MathLin_LeastSquares_HeaderFile
 #define _MathLin_LeastSquares_HeaderFile
 
+#include <OccMath.hxx>
 #include <MathUtils_Types.hxx>
 #include <MathUtils_Config.hxx>
 #include <MathLin_Gauss.hxx>
@@ -359,13 +360,13 @@ inline double OptimalRegularization(const math_Matrix& theA,
   double aBestScore  = std::numeric_limits<double>::max();
 
   // Logarithmic grid search
-  const double aLogMin  = std::log10(theLambdaMin);
-  const double aLogMax  = std::log10(theLambdaMax);
+  const double aLogMin  = OccMath::log10(theLambdaMin);
+  const double aLogMax  = OccMath::log10(theLambdaMax);
   const double aLogStep = (aLogMax - aLogMin) / (theNbPoints - 1);
 
   for (int k = 0; k < theNbPoints; ++k)
   {
-    double aLambda = std::pow(10.0, aLogMin + k * aLogStep);
+    double aLambda = OccMath::pow(10.0, aLogMin + k * aLogStep);
 
     auto aResult = RegularizedLeastSquares(theA, theB, aLambda);
     if (aResult.IsDone() && aResult.ResidualSq)

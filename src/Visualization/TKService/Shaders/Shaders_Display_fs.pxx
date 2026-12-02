@@ -153,7 +153,7 @@ static const char Shaders_Display_fs[] =
   "\n"
   "#ifdef PATH_TRACING\n"
   "\n"
-  "  aColor *= pow (2.0, uExposure);\n"
+  "  aColor *= OccMath::pow(2.0, uExposure);\n"
   "\n"
   "#ifdef TONE_MAPPING_FILMIC\n"
   "  aColor = ToneMappingFilmic (aColor, uWhitePoint);\n"

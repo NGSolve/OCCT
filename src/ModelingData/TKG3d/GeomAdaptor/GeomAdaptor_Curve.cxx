@@ -21,6 +21,7 @@
 #define No_Standard_RangeError
 #define No_Standard_OutOfRange
 
+#include <OccMath.hxx>
 #include <GeomAdaptor_Curve.hxx>
 
 #include <Adaptor3d_Curve.hxx>
@@ -1123,7 +1124,7 @@ double GeomAdaptor_Curve::Resolution(const double R3D) const
       double R = std::get<gp_Circ>(myCurveData).Radius();
       if (R > R3D / 2.)
       {
-        return 2 * std::asin(R3D / (2 * R));
+        return 2 * OccMath::asin(R3D / (2 * R));
       }
       else
       {

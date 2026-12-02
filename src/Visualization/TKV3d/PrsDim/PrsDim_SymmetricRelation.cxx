@@ -14,6 +14,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <PrsDim_SymmetricRelation.hxx>
 
 #include <PrsDim.hxx>
@@ -152,7 +153,7 @@ void PrsDim_SymmetricRelation::ComputeSelection(const occ::handle<SelectMgr_Sele
       gp_Pnt PjAttachPnt1 = ElCLib::Value(ElCLib::Parameter(laxis, myFAttach), laxis);
       gp_Pnt PjOffSetPnt  = ElCLib::Value(ElCLib::Parameter(laxis, myPosition), laxis);
       double h =
-        fabs(PjOffSetPnt.Distance(PjAttachPnt1) / cos(myAxisDirAttach.Angle(myFDirAttach)));
+        fabs(PjOffSetPnt.Distance(PjAttachPnt1) / OccMath::cos(myAxisDirAttach.Angle(myFDirAttach)));
       gp_Vec VL1(myFDirAttach);
       gp_Vec VLa(PjAttachPnt1, PjOffSetPnt);
       double scal = VL1.Dot(VLa);

@@ -14,6 +14,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <BRepPrim_Cone.hxx>
 #include <Geom2d_Line.hxx>
 #include <Geom_ConicalSurface.hxx>
@@ -50,7 +51,7 @@ BRepPrim_Cone::BRepPrim_Cone(const double  Angle,
   }
 
   // cut at top
-  VMax(Height / std::cos(myHalfAngle));
+  VMax(Height / OccMath::cos(myHalfAngle));
   VMin(0.);
   SetMeridian();
 }
@@ -147,7 +148,7 @@ void BRepPrim_Cone::SetMeridian()
   A.Translate(V);
   occ::handle<Geom_Line>   L = new Geom_Line(A);
   occ::handle<Geom2d_Line> L2d =
-    new Geom2d_Line(gp_Pnt2d(myRadius, 0), gp_Dir2d(std::sin(myHalfAngle), std::cos(myHalfAngle)));
+    new Geom2d_Line(gp_Pnt2d(myRadius, 0), gp_Dir2d(OccMath::sin(myHalfAngle), OccMath::cos(myHalfAngle)));
   Meridian(L, L2d);
 }
 
@@ -169,7 +170,7 @@ void BRepPrim_Cone::SetParameters(const double R1, const double R2, const double
   }
 
   myRadius    = R1;
-  myHalfAngle = std::atan((R2 - R1) / H);
+  myHalfAngle = OccMath::atan((R2 - R1) / H);
 
   // cut top and bottom
   VMin(0.);

@@ -14,6 +14,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <AdvApprox_ApproxAFunction.hxx>
 #include <CSLib.hxx>
 #include <CSLib_NormalStatus.hxx>
@@ -929,8 +930,8 @@ occ::handle<Geom_Surface> Geom_OffsetSurface::Surface() const
     gp_Ax3                           anAxis  = C->Position();
     const double                     aSign   = anAxis.Direct() ? 1.0 : -1.0;
     const double                     anAlpha = C->SemiAngle();
-    const double                     aCos    = std::cos(anAlpha);
-    const double                     aSin    = std::sin(anAlpha);
+    const double                     aCos    = OccMath::cos(anAlpha);
+    const double                     aSin    = OccMath::sin(anAlpha);
     const double                     aRadius = C->RefRadius() + aSign * offsetValue * aCos;
     if (aRadius >= 0.)
     {

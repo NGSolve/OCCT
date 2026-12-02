@@ -21,6 +21,7 @@
 #define No_Standard_RangeError
 #define No_Standard_OutOfRange
 
+#include <OccMath.hxx>
 #include <GeomAdaptor_Surface.hxx>
 
 #include "../Geom/Geom_ExtrusionUtils.pxx"
@@ -1889,7 +1890,7 @@ double GeomAdaptor_Surface::UResolution(const double R3d) const
 
   if (Res <= 1.)
   {
-    return 2. * std::asin(Res);
+    return 2. * OccMath::asin(Res);
   }
 
   return 2. * M_PI;
@@ -1951,7 +1952,7 @@ double GeomAdaptor_Surface::VResolution(const double R3d) const
 
   if (Res <= 1.)
   {
-    return 2. * std::asin(Res);
+    return 2. * OccMath::asin(Res);
   }
 
   return 2. * M_PI;

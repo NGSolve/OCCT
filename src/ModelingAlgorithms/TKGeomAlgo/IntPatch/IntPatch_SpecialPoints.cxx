@@ -13,6 +13,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <IntPatch_SpecialPoints.hxx>
 
 #include <Adaptor3d_Surface.hxx>
@@ -143,7 +144,7 @@ static inline void GetTangent(const double theConeSemiAngle,
   const double aCosUn = (1.0 - aW2) / (1.0 + aW2);
   const double aSinUn = 2.0 * theParameter / (1.0 + aW2);
 
-  const double aTanA = std::tan(theConeSemiAngle);
+  const double aTanA = OccMath::tan(theConeSemiAngle);
   theResult.SetCoord(aTanA * aCosUn, aTanA * aSinUn, 1.0);
 }
 
@@ -499,11 +500,11 @@ bool IntPatch_SpecialPoints::ProcessSphere(const IntSurf_PntOn2S& thePtIso,
 
     if (std::abs(aV1.X()) > std::abs(aV1.Y()))
     {
-      theUquad = std::copysign(asin(aV1.Y()), theVquad);
+      theUquad = std::copysign(OccMath::asin(aV1.Y()), theVquad);
     }
     else
     {
-      theUquad = std::copysign(acos(aV1.X()), theVquad);
+      theUquad = std::copysign(OccMath::acos(aV1.X()), theVquad);
     }
   }
 
@@ -652,8 +653,8 @@ bool IntPatch_SpecialPoints::ProcessCone(const IntSurf_PntOn2S& thePtIso,
       aVecCS.Divide(std::sqrt(aSqMod));
 
       // Angle in range [0, PI/2]
-      double anUq = (std::abs(aVecCS.X()) < std::abs(aVecCS.Y())) ? std::acos(std::abs(aVecCS.X()))
-                                                                  : std::asin(std::abs(aVecCS.Y()));
+      double anUq = (std::abs(aVecCS.X()) < std::abs(aVecCS.Y())) ? OccMath::acos(std::abs(aVecCS.X()))
+                                                                  : OccMath::asin(std::abs(aVecCS.Y()));
 
       // Convert angles to the range [0, 2*PI]
       if (aVecCS.Y() < 0.0)
@@ -751,7 +752,7 @@ int IntPatch_SpecialPoints::GetTangentToIntLineForCone(const double  theConeSemi
                                                        gp_XYZ        theResult[2])
 {
   const double aNullTol = Epsilon(1.0);
-  const double aTanA    = std::tan(theConeSemiAngle);
+  const double aTanA    = OccMath::tan(theConeSemiAngle);
   const double aA       = thePlnNormal.Z() / aTanA - thePlnNormal.X();
   const double aB       = thePlnNormal.Y();
   const double aC       = thePlnNormal.Z() / aTanA + thePlnNormal.X();
@@ -771,7 +772,7 @@ int IntPatch_SpecialPoints::GetTangentToIntLineForCone(const double  theConeSemi
   }
 
   // Discriminant of this equation is equal to
-  double aDiscr = thePlnNormal.Z() / std::sin(theConeSemiAngle);
+  double aDiscr = thePlnNormal.Z() / OccMath::sin(theConeSemiAngle);
   aDiscr        = 1.0 - aDiscr * aDiscr;
 
   if (std::abs(aDiscr) < aNullTol)
@@ -836,7 +837,7 @@ bool IntPatch_SpecialPoints::AddSingularPole(const occ::handle<Adaptor3d_Surface
     const gp_Cone aCo        = theQSurf->Cone();
     const double  aRadius    = aCo.RefRadius();
     const double  aSemiAngle = aCo.SemiAngle();
-    aVquad                   = -aRadius / sin(aSemiAngle);
+    aVquad                   = -aRadius / OccMath::sin(aSemiAngle);
   }
   else
   {

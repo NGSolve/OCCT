@@ -14,6 +14,7 @@
 #ifndef _MathRoot_Trig_HeaderFile
 #define _MathRoot_Trig_HeaderFile
 
+#include <OccMath.hxx>
 #include <MathUtils_Types.hxx>
 #include <MathUtils_Config.hxx>
 #include <MathUtils_Core.hxx>
@@ -134,7 +135,7 @@ inline TrigResult Trigonometric(double theA,
           return aResult;
         }
 
-        aZer[0] = std::asin(aVal);
+        aZer[0] = OccMath::asin(aVal);
         aZer[1] = THE_PI - aZer[0];
         aNZer   = 2;
 
@@ -165,7 +166,7 @@ inline TrigResult Trigonometric(double theA,
         return aResult;
       }
 
-      double aPrincipal = std::acos(aVal);
+      double aPrincipal = OccMath::acos(aVal);
       aZer[0]           = aPrincipal;  // acos gives [0, PI]
       aZer[1]           = -aPrincipal; // Negative angle
       aNZer             = 2;
@@ -257,7 +258,7 @@ inline TrigResult Trigonometric(double theA,
           }
           else
           {
-            aZer[2] = std::acos(aVal);
+            aZer[2] = OccMath::acos(aVal);
             aZer[3] = THE_2PI - aZer[2];
           }
           aNZer = 4;
@@ -301,7 +302,7 @@ inline TrigResult Trigonometric(double theA,
           }
           else
           {
-            aZer[2] = std::asin(aVal);
+            aZer[2] = OccMath::asin(aVal);
             aZer[3] = THE_PI - aZer[2];
           }
           aNZer = 4;
@@ -362,7 +363,7 @@ inline TrigResult Trigonometric(double theA,
   // Convert t values to angles and filter by bounds
   for (size_t i = 0; i < aNZer; ++i)
   {
-    double aTeta = 2.0 * std::atan(aZer[i]);
+    double aTeta = 2.0 * OccMath::atan(aZer[i]);
     if (aZer[i] <= -theEps)
     {
       aTeta = THE_2PI - std::abs(aTeta);
@@ -383,8 +384,8 @@ inline TrigResult Trigonometric(double theA,
 
         for (int anIter = 0; anIter < THE_MAX_ITER; ++anIter)
         {
-          double aCos  = std::cos(theX);
-          double aSin  = std::sin(theX);
+          double aCos  = OccMath::cos(theX);
+          double aSin  = OccMath::sin(theX);
           double aCos2 = aCos * aCos;
           double aSin2 = aSin * aSin;
           double aCS   = aCos * aSin;

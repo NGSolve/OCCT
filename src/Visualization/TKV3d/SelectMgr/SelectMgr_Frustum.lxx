@@ -740,11 +740,11 @@ bool SelectMgr_Frustum<N>::hasCylinderOverlap(const double   theBottomRad,
 
   const double anAngle = aCylNorm.Angle(aViewRayDir);
   aPoints[0] =
-    aBottomCenterProject.XYZ() - aCylNormProject.XYZ() * theBottomRad * std::abs(std::cos(anAngle));
+    aBottomCenterProject.XYZ() - aCylNormProject.XYZ() * theBottomRad * std::abs(OccMath::cos(anAngle));
   aPoints[1] = aBottomCenterProject.XYZ() + aDirEndFaces.XYZ() * theBottomRad;
   aPoints[2] = aTopCenterProject.XYZ() + aDirEndFaces.XYZ() * theTopRad;
   aPoints[3] =
-    aTopCenterProject.XYZ() + aCylNormProject.XYZ() * theTopRad * std::abs(std::cos(anAngle));
+    aTopCenterProject.XYZ() + aCylNormProject.XYZ() * theTopRad * std::abs(OccMath::cos(anAngle));
   aPoints[4] = aTopCenterProject.XYZ() - aDirEndFaces.XYZ() * theTopRad;
   aPoints[5] = aBottomCenterProject.XYZ() - aDirEndFaces.XYZ() * theBottomRad;
   const NCollection_Array1<gp_Pnt> aPointsArr(aPoints[0], 0, 5);

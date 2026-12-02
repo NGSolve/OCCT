@@ -13,6 +13,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <BRepMesh_ConeRangeSplitter.hxx>
 
 #include <GCPnts_TangentialDeflection.hxx>
@@ -30,8 +31,8 @@ std::pair<double, double> BRepMesh_ConeRangeSplitter::GetSplitSteps(
   gp_Cone aCone   = GetDFace()->GetSurface()->Cone();
   double  aRefR   = aCone.RefRadius();
   double  aSAng   = aCone.SemiAngle();
-  double  aRadius = std::max(std::abs(aRefR + aRangeV.first * std::sin(aSAng)),
-                            std::abs(aRefR + aRangeV.second * std::sin(aSAng)));
+  double  aRadius = std::max(std::abs(aRefR + aRangeV.first * OccMath::sin(aSAng)),
+                            std::abs(aRefR + aRangeV.second * OccMath::sin(aSAng)));
 
   double Dv, Du = GCPnts_TangentialDeflection::ArcAngularStep(aRadius,
                                                               GetDFace()->GetDeflection(),
@@ -41,7 +42,7 @@ std::pair<double, double> BRepMesh_ConeRangeSplitter::GetSplitSteps(
   const double aDiffU = aRangeU.second - aRangeU.first;
   const double aDiffV = aRangeV.second - aRangeV.first;
   const double aScale = (Du * aRadius);
-  const double aRatio = std::max(1., std::log(aDiffV / aScale));
+  const double aRatio = std::max(1., OccMath::log(aDiffV / aScale));
   const int    nbU    = (int)(aDiffU / Du);
   const int    nbV    = (int)(aDiffV / aScale / aRatio);
 

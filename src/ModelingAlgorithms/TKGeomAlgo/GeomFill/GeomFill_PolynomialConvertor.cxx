@@ -14,6 +14,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <Convert_CompPolynomialToPoles.hxx>
 #include <GeomFill_PolynomialConvertor.hxx>
 #include <gp_Mat.hxx>
@@ -105,7 +106,7 @@ void GeomFill_PolynomialConvertor::Section(const gp_Pnt&               FirstPnt,
   math_Vector Vx(1, Ordre), Vy(1, Ordre);
   math_Vector Px(1, Ordre), Py(1, Ordre);
   int         ii;
-  double      Cos_b = std::cos(Angle), Sin_b = std::sin(Angle);
+  double      Cos_b = OccMath::cos(Angle), Sin_b = OccMath::sin(Angle);
   double      beta, beta2, beta3;
   gp_Vec      V1(Center, FirstPnt), V2;
   V2    = Dir ^ V1;
@@ -161,7 +162,7 @@ void GeomFill_PolynomialConvertor::Section(const gp_Pnt&               FirstPnt,
   math_Vector Vx(1, Ordre), Vy(1, Ordre), DVx(1, Ordre), DVy(1, Ordre);
   math_Vector Px(1, Ordre), Py(1, Ordre), DPx(1, Ordre), DPy(1, Ordre);
   int         ii;
-  double      Cos_b = std::cos(Angle), Sin_b = std::sin(Angle);
+  double      Cos_b = OccMath::cos(Angle), Sin_b = OccMath::sin(Angle);
   double      beta, beta2, beta3, bprim;
   gp_Vec      V1(Center, FirstPnt), V1Prim, V2;
   V2    = Dir ^ V1;
@@ -253,7 +254,7 @@ void GeomFill_PolynomialConvertor::Section(const gp_Pnt&               FirstPnt,
     D2Py(1, Ordre);
 
   int    ii;
-  double aux, Cos_b = std::cos(Angle), Sin_b = std::sin(Angle);
+  double aux, Cos_b = OccMath::cos(Angle), Sin_b = OccMath::sin(Angle);
   double beta, beta2, beta3, bprim, bprim2, bsecn;
   gp_Vec V1(Center, FirstPnt), V1Prim, V1Secn, V2;
   V2     = Dir ^ V1;

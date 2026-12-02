@@ -18,6 +18,7 @@
 // CREATION D UNE LIGNE TANGENTE A UNE COURBE ET PARALLELE A UNE DROITE. +
 //========================================================================
 
+#include <OccMath.hxx>
 #include <GccEnt_BadQualifier.hxx>
 #include <Geom2dGcc_CurveTool.hxx>
 #include <Geom2dGcc_FunctionTanObl.hxx>
@@ -77,8 +78,8 @@ Geom2dGcc_Lin2dTanOblIter::Geom2dGcc_Lin2dTanOblIter(const Geom2dGcc_QCurve& Qua
     }
     else
     {
-      TheDirection = gp_Dir2d(A * std::cos(Angle) - B * std::sin(Angle),
-                              A * std::sin(Angle) + B * std::cos(Angle));
+      TheDirection = gp_Dir2d(A * OccMath::cos(Angle) - B * OccMath::sin(Angle),
+                              A * OccMath::sin(Angle) + B * OccMath::cos(Angle));
     }
   }
   else

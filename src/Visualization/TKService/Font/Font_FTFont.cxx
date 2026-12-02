@@ -13,6 +13,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <Font_FTFont.hxx>
 
 #include <Font_FTLibrary.hxx>
@@ -174,12 +175,12 @@ bool Font_FTFont::Init(const occ::handle<NCollection_Buffer>& theData,
     const double THE_SHEAR_ANGLE = 10.0 * M_PI / 180.0;
 
     FT_Matrix aMat;
-    aMat.xx = FT_Fixed(std::cos(-THE_SHEAR_ANGLE) * (1 << 16));
+    aMat.xx = FT_Fixed(OccMath::cos(-THE_SHEAR_ANGLE) * (1 << 16));
     aMat.xy = 0;
     aMat.yx = 0;
     aMat.yy = aMat.xx;
 
-    FT_Fixed aFactor = FT_Fixed(std::tan(THE_SHEAR_ANGLE) * (1 << 16));
+    FT_Fixed aFactor = FT_Fixed(OccMath::tan(THE_SHEAR_ANGLE) * (1 << 16));
     aMat.xy += FT_MulFix(aFactor, aMat.xx);
 
     FT_Set_Transform(myFTFace, &aMat, nullptr);

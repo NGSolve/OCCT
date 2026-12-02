@@ -14,6 +14,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <cstdio>
 
 #include <Standard_Macro.hxx>
@@ -245,8 +246,8 @@ TrigonometricRoots::TrigonometricRoots(const double CC,
   for (i = 0; i < SvNbRoots; ++i)
   {
     double y;
-    double co = cos(Roots[i]);
-    double si = sin(Roots[i]);
+    double co = OccMath::cos(Roots[i]);
+    double si = OccMath::sin(Roots[i]);
     y         = co * (CC * co + (SC + SC) * si + C) + S * si + Cte;
     if (std::abs(y) > 1e-8)
     {
@@ -316,8 +317,8 @@ public:
   {
     double sinus, cosinus, aRet;
     //
-    sinus   = sin(U);
-    cosinus = cos(U);
+    sinus   = OccMath::sin(U);
+    cosinus = OccMath::cos(U);
     aRet    = CC * cosinus * cosinus + SS * sinus * sinus
            + 2.0 * (sinus * (SC * cosinus + S) + cosinus * C) + Cte;
     //
@@ -329,8 +330,8 @@ public:
   {
     double sinus, cosinus;
     //
-    sinus   = sin(U);
-    cosinus = cos(U);
+    sinus   = OccMath::sin(U);
+    cosinus = OccMath::cos(U);
     //
     return (2.0
             * ((sinus * cosinus) * (SS - CC) + S * cosinus - C * sinus
@@ -869,7 +870,7 @@ void IntAna_IntQuadQuad::Perform(const gp_Cone& Cone, const IntAna_Quadric& Quad
   tAx3.SetLocation(Cone.Apex());
   Quad.NewCoefficients(Qxx, Qyy, Qzz, Qxy, Qxz, Qyz, Qx, Qy, Qz, Q1, tAx3);
   //
-  TgAngle = 1. / (std::tan(Cone.SemiAngle()));
+  TgAngle = 1. / (OccMath::tan(Cone.SemiAngle()));
   //
   // The parametrization of the Cone
   //

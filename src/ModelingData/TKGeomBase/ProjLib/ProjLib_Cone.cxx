@@ -14,6 +14,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <ElSLib.hxx>
 #include <gp_Circ.hxx>
 #include <gp_Cone.hxx>
@@ -134,20 +135,20 @@ void ProjLib_Cone::Project(const gp_Circ& C)
   {
     U = 0.;
   }
-  else if (-myCone.RefRadius() > z * std::tan(myCone.SemiAngle()))
+  else if (-myCone.RefRadius() > z * OccMath::tan(myCone.SemiAngle()))
   {
-    U = std::atan2(-y, -x);
+    U = OccMath::atan2(-y, -x);
   }
   else
   {
-    U = std::atan2(y, x);
+    U = OccMath::atan2(y, x);
   }
   if (U < 0.)
   {
     U += 2 * M_PI;
   }
 
-  V = z / std::cos(myCone.SemiAngle());
+  V = z / OccMath::cos(myCone.SemiAngle());
 
   gp_Pnt2d P2d1(U, V);
   gp_Dir2d D2d;

@@ -11,6 +11,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <GeomEval_AHTBezierSurface.hxx>
 
 #include <NCollection_LocalArray.hxx>
@@ -348,8 +349,8 @@ void evalAxisDerivs(const double theT,
   if (theAlpha > 0.0)
   {
     const double aAlphaT   = theAlpha * theT;
-    const double aSinh     = std::sinh(aAlphaT);
-    const double aCosh     = std::cosh(aAlphaT);
+    const double aSinh     = OccMath::sinh(aAlphaT);
+    const double aCosh     = OccMath::cosh(aAlphaT);
     double       aAlphaPow = 1.0;
     for (int d = 0; d <= theMaxOrder; ++d)
     {
@@ -364,8 +365,8 @@ void evalAxisDerivs(const double theT,
   if (theBeta > 0.0)
   {
     const double aBetaT   = theBeta * theT;
-    const double aSin     = std::sin(aBetaT);
-    const double aCos     = std::cos(aBetaT);
+    const double aSin     = OccMath::sin(aBetaT);
+    const double aCos     = OccMath::cos(aBetaT);
     double       aBetaPow = 1.0;
     for (int d = 0; d <= theMaxOrder; ++d)
     {

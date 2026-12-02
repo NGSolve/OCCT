@@ -14,6 +14,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <BRepBlend_RstRstEvolRad.hxx>
 
 #include <Adaptor2d_Curve2d.hxx>
@@ -345,7 +346,7 @@ bool BRepBlend_RstRstEvolRad::IsSolution(const math_Vector& Sol, const double To
       Sina = -Sina; // nplan is changed into -nplan
     }
 
-    Angle = std::acos(Cosa);
+    Angle = OccMath::acos(Cosa);
     if (Sina < 0.)
     {
       Angle = 2. * M_PI - Angle;

@@ -14,6 +14,7 @@
 #ifndef _ExtremaPC_Hyperbola_HeaderFile
 #define _ExtremaPC_Hyperbola_HeaderFile
 
+#include <OccMath.hxx>
 #include <ElCLib.hxx>
 #include <ExtremaPC.hxx>
 #include <gp_Hypr.hxx>
@@ -85,8 +86,8 @@ public:
   gp_Pnt Value(double theU) const
   {
     // Hyperbola: P(u) = Center + R*cosh(u)*XDir + r*sinh(u)*YDir
-    const double aCosh  = std::cosh(theU);
-    const double aSinh  = std::sinh(theU);
+    const double aCosh  = OccMath::cosh(theU);
+    const double aSinh  = OccMath::sinh(theU);
     const double aRCosh = myMajorR * aCosh;
     const double arSinh = myMinorR * aSinh;
     return gp_Pnt(myCenterX + aRCosh * myXDirX + arSinh * myYDirX,
@@ -244,7 +245,7 @@ private:
       if (aV <= 0.0)
         continue;
 
-      double aU = std::log(aV);
+      double aU = OccMath::log(aV);
 
       // Check bounds if domain is specified
       if (theDomain.has_value())

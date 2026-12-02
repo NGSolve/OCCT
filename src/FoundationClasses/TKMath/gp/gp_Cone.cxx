@@ -15,6 +15,7 @@
 // LPA, JCV  07/92 passage sur C1.
 // JCV 07/92 Introduction de la method Dump
 
+#include <OccMath.hxx>
 #include <gp_Cone.hxx>
 
 #include <gp_Ax1.hxx>
@@ -38,7 +39,7 @@ void gp_Cone::Coefficients(double& A1,
   // X**2 + Y**2 - (radius + Z * std::tan(semiAngle))**2 = 0.0
   gp_Trsf T;
   T.SetTransformation(pos);
-  double KAng = std::tan(semiAngle);
+  double KAng = OccMath::tan(semiAngle);
   double T11  = T.Value(1, 1);
   double T12  = T.Value(1, 2);
   double T13  = T.Value(1, 3);

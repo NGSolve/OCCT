@@ -17,6 +17,7 @@
 // Approximation of a MultiLine of points described by the tool MLineTool.
 // with variational criteria
 
+#include <OccMath.hxx>
 #include <AppDef_MultiLine.hxx>
 #include <AppDef_Variational.hxx>
 #include <AppParCurves_MultiBSpCurve.hxx>
@@ -3063,7 +3064,7 @@ void AppDef_Variational::AssemblingConstraints(const occ::handle<FEmTool_Curve>&
       myHermitJacobi.D0(t, G0);
       for (k = 1; k < Order; k++)
       {
-        mfact = std::pow(coeff, k);
+        mfact = OccMath::pow(coeff, k);
         G0(k) *= mfact;
         G0(k + Order) *= mfact;
       }
@@ -3073,7 +3074,7 @@ void AppDef_Variational::AssemblingConstraints(const occ::handle<FEmTool_Curve>&
       myHermitJacobi.D1(t, G0, G1);
       for (k = 1; k < Order; k++)
       {
-        mfact = std::pow(coeff, k);
+        mfact = OccMath::pow(coeff, k);
         G0(k) *= mfact;
         G0(k + Order) *= mfact;
         G1(k) *= mfact;
@@ -3090,7 +3091,7 @@ void AppDef_Variational::AssemblingConstraints(const occ::handle<FEmTool_Curve>&
       myHermitJacobi.D2(t, G0, G1, G2);
       for (k = 1; k < Order; k++)
       {
-        mfact = std::pow(coeff, k);
+        mfact = OccMath::pow(coeff, k);
         G0(k) *= mfact;
         G0(k + Order) *= mfact;
         G1(k) *= mfact;
@@ -3368,9 +3369,9 @@ bool AppDef_Variational::InitTthetaF(const int                     ndimen,
     // Calculation of myTfthet
     if (typcon == AppParCurves_CurvaturePoint)
     {
-      XX = std::pow(T.X(), 2);
+      XX = OccMath::pow(T.X(), 2);
       XY = T.X() * T.Y();
-      YY = std::pow(T.Y(), 2);
+      YY = OccMath::pow(T.Y(), 2);
       if (ndimen == 2)
       {
         F.SetX(YY * theta1.X() - XY * theta1.Y());
@@ -3382,7 +3383,7 @@ bool AppDef_Variational::InitTthetaF(const int                     ndimen,
       {
         XZ = T.X() * T.Z();
         YZ = T.Y() * T.Z();
-        ZZ = std::pow(T.Z(), 2);
+        ZZ = OccMath::pow(T.Z(), 2);
 
         F.SetX((ZZ + YY) * theta1.X() - XY * theta1.Y() - XZ * theta1.Z());
         F.SetY((XX + ZZ) * theta1.Y() - XY * theta1.X() - YZ * theta1.Z());

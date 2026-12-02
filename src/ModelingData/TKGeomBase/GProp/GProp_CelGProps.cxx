@@ -12,6 +12,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <ElCLib.hxx>
 #include <gp_Circ.hxx>
 #include <gp_Lin.hxx>
@@ -40,16 +41,16 @@ void GProp_CelGProps::Perform(const gp_Circ& C, const double U1, const double U2
   double Ray = C.Radius();
 
   dim         = Ray * std::abs(U2 - U1);
-  double xloc = Ray * (std::sin(U2) - std::sin(U1)) / (U2 - U1);
-  double yloc = Ray * (std::cos(U1) - std::cos(U2)) / (U2 - U1);
+  double xloc = Ray * (OccMath::sin(U2) - OccMath::sin(U1)) / (U2 - U1);
+  double yloc = Ray * (OccMath::cos(U1) - OccMath::cos(U2)) / (U2 - U1);
 
   g.SetCoord(xloc * Xa1 + yloc * Xa2 + X0, xloc * Ya1 + yloc * Ya2 + Y0, Z0);
 
   math_Matrix Dm(1, 3, 1, 3);
-  Dm(1, 1) = Ray * Ray * Ray * (U2 / 2 - U1 / 2 - std::sin(2 * U2) / 4 + std::sin(2 * U1) / 4);
-  Dm(2, 2) = Ray * Ray * Ray * (U2 / 2 - U1 / 2 + std::sin(2 * U2) / 4 - std::sin(2 * U1) / 4);
+  Dm(1, 1) = Ray * Ray * Ray * (U2 / 2 - U1 / 2 - OccMath::sin(2 * U2) / 4 + OccMath::sin(2 * U1) / 4);
+  Dm(2, 2) = Ray * Ray * Ray * (U2 / 2 - U1 / 2 + OccMath::sin(2 * U2) / 4 - OccMath::sin(2 * U1) / 4);
   Dm(3, 3) = Ray * Ray * dim;
-  Dm(2, 1) = Dm(1, 2) = -Ray * Ray * Ray * (std::cos(2 * U1) / 4 - std::cos(2 * U2) / 4);
+  Dm(2, 1) = Dm(1, 2) = -Ray * Ray * Ray * (OccMath::cos(2 * U1) / 4 - OccMath::cos(2 * U2) / 4);
   Dm(3, 1) = Dm(1, 3) = 0.;
   Dm(3, 2) = Dm(2, 3) = 0.;
   math_Matrix Passage(1, 3, 1, 3);

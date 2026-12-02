@@ -14,6 +14,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <Adaptor3d_Curve.hxx>
 #include <Bnd_Box.hxx>
 #include <BndLib_Add3dCurve.hxx>
@@ -78,7 +79,7 @@ static double Penalite(const double angle, const double dist)
   }
   else if (dist < 2)
   {
-    penal = std::pow(dist, 2);
+    penal = OccMath::pow(dist, 2);
   }
   else
   {

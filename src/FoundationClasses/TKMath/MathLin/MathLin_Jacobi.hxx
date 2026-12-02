@@ -14,6 +14,7 @@
 #ifndef _MathLin_Jacobi_HeaderFile
 #define _MathLin_Jacobi_HeaderFile
 
+#include <OccMath.hxx>
 #include <MathUtils_Types.hxx>
 #include <MathUtils_Config.hxx>
 #include <math_Recipes.hxx>
@@ -202,7 +203,7 @@ inline std::optional<math_Matrix> MatrixPower(const math_Matrix& theA, double th
       // Can't take fractional power of negative eigenvalue
       return std::nullopt;
     }
-    aDp(i) = (aD(i) >= 0.0) ? std::pow(aD(i), thePower) : std::pow(-aD(i), thePower);
+    aDp(i) = (aD(i) >= 0.0) ? OccMath::pow(aD(i), thePower) : OccMath::pow(-aD(i), thePower);
     if (aD(i) < 0.0 && static_cast<int>(thePower) % 2 != 0)
     {
       aDp(i) = -aDp(i);

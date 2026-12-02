@@ -14,6 +14,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <Extrema_GenLocateExtPS.hxx>
 
 #include <Extrema_FuncPSNorm.hxx>
@@ -35,7 +36,7 @@ static void CorrectTol(const double theU0, const double theV0, math_Vector& theT
   const double     tolog10  = 0.43429;
   if (epsu > anEpsRef)
   {
-    int    n = RealToInt(tolog10 * std::log(epsu / anEpsRef) + 1) + 1;
+    int    n = RealToInt(tolog10 * OccMath::log(epsu / anEpsRef) + 1) + 1;
     int    i;
     double tol = aTolRef;
     for (i = 1; i <= n; ++i)
@@ -47,7 +48,7 @@ static void CorrectTol(const double theU0, const double theV0, math_Vector& theT
   double epsv = Epsilon(theV0);
   if (epsv > anEpsRef)
   {
-    int    n = RealToInt(tolog10 * std::log(epsv / anEpsRef) + 1) + 1;
+    int    n = RealToInt(tolog10 * OccMath::log(epsv / anEpsRef) + 1) + 1;
     int    i;
     double tol = aTolRef;
     for (i = 1; i <= n; ++i)

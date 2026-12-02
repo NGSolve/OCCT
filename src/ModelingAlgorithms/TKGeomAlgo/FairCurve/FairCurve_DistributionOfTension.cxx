@@ -18,6 +18,7 @@
   #define No_Standard_OutOfRange
 #endif
 
+#include <OccMath.hxx>
 #include <BSplCLib.hxx>
 #include <FairCurve_DistributionOfTension.hxx>
 #include <gp_Pnt2d.hxx>
@@ -101,7 +102,7 @@ bool FairCurve_DistributionOfTension::Value(const math_Vector& TParam, math_Vect
   }
   Difference = NormeCPrim - MyLengthSliding;
 
-  FTension(FTension.Lower()) = Hauteur * pow(Difference, 2) / MyLengthSliding;
+  FTension(FTension.Lower()) = Hauteur * OccMath::pow(Difference, 2) / MyLengthSliding;
 
   if (MyDerivativeOrder >= 1)
   {
@@ -128,7 +129,7 @@ bool FairCurve_DistributionOfTension::Value(const math_Vector& TParam, math_Vect
     if (MyNbValAux == 1)
     {
       LastGradientIndex                      = FTension.Lower() + 2 * MyPoles->Length() + 1;
-      GradDifference(GradDifference.Upper()) = (1 - pow(NormeCPrim / MyLengthSliding, 2));
+      GradDifference(GradDifference.Upper()) = (1 - OccMath::pow(NormeCPrim / MyLengthSliding, 2));
       FTension(LastGradientIndex)            = Hauteur * GradDifference(GradDifference.Upper());
     }
 
@@ -142,8 +143,8 @@ bool FairCurve_DistributionOfTension::Value(const math_Vector& TParam, math_Vect
 
       // (3) Evaluation du Hessien de la tension locale ----------------------
 
-      double FacteurX  = Difference * (1 - pow(Xaux, 2)) / NormeCPrim;
-      double FacteurY  = Difference * (1 - pow(Yaux, 2)) / NormeCPrim;
+      double FacteurX  = Difference * (1 - OccMath::pow(Xaux, 2)) / NormeCPrim;
+      double FacteurY  = Difference * (1 - OccMath::pow(Yaux, 2)) / NormeCPrim;
       double FacteurXY = -Difference * Xaux * Yaux / NormeCPrim;
       double Produit;
       int    k1, k2;
@@ -180,7 +181,7 @@ bool FairCurve_DistributionOfTension::Value(const math_Vector& TParam, math_Vect
           k2++;
         }
         // case where jj = ii: triangular fill
-        Produit = pow(Base(2, ii / 2), 2);
+        Produit = OccMath::pow(Base(2, ii / 2), 2);
 
         FTension(k1) = Facteur
                        * (GradDifference(ii - 1) * GradDifference(ii - 1)
@@ -195,8 +196,8 @@ bool FairCurve_DistributionOfTension::Value(const math_Vector& TParam, math_Vect
       }
       if (MyNbValAux == 1)
       {
-        FacteurX = -2 * CPrim.X() * Hauteur / pow(MyLengthSliding, 2);
-        FacteurY = -2 * CPrim.Y() * Hauteur / pow(MyLengthSliding, 2);
+        FacteurX = -2 * CPrim.X() * Hauteur / OccMath::pow(MyLengthSliding, 2);
+        FacteurY = -2 * CPrim.Y() * Hauteur / OccMath::pow(MyLengthSliding, 2);
 
         ii = LastGradientIndex - FTension.Lower();
         kk = LastGradientIndex + (ii - 1) * ii / 2 + FirstNonZero;
@@ -208,7 +209,7 @@ bool FairCurve_DistributionOfTension::Value(const math_Vector& TParam, math_Vect
           kk++;
         }
         FTension(FTension.Upper()) =
-          2 * Hauteur * pow(NormeCPrim / MyLengthSliding, 2) / MyLengthSliding;
+          2 * Hauteur * OccMath::pow(NormeCPrim / MyLengthSliding, 2) / MyLengthSliding;
       }
     }
   }

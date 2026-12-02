@@ -11,6 +11,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <BRep_Builder.hxx>
 #include <BRep_GCurve.hxx>
 #include <BRep_TEdge.hxx>
@@ -132,7 +133,7 @@ bool ShapeCustom_ConvertToRevolution::NewSurface(const TopoDS_Face&         F,
   else if (ES->IsKind(STANDARD_TYPE(Geom_ConicalSurface)))
   {
     occ::handle<Geom_ConicalSurface> CS = occ::down_cast<Geom_ConicalSurface>(ES);
-    gp_Dir                           N  = dir.XYZ() + X.XYZ() * std::tan(CS->SemiAngle());
+    gp_Dir                           N  = dir.XYZ() + X.XYZ() * OccMath::tan(CS->SemiAngle());
     gp_Ax1                           Ax1(pos.XYZ() + X.XYZ() * CS->RefRadius(), N);
     BasisCurve = new Geom_Line(Ax1);
   }

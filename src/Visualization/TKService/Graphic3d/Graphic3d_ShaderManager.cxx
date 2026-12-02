@@ -11,6 +11,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <Graphic3d_ShaderManager.hxx>
 
 #include <Graphic3d_LightSet.hxx>
@@ -109,7 +110,7 @@ const char THE_FUNC_directionalLightFirst[] =
       "  float aNdotL = max (0.0, dot (aFaceSideNormal, aLight));" EOL
       "  float aNdotH = max (0.0, dot (aFaceSideNormal, aHalf ));" EOL EOL
       "  float aSpecl = 0.0;" EOL "  if (aNdotL > 0.0)" EOL "  {" EOL
-      "    aSpecl = pow (aNdotH, occMaterial_Shininess(theIsFront));" EOL "  }" EOL EOL
+      "    aSpecl = OccMath::pow(aNdotH, occMaterial_Shininess(theIsFront));" EOL "  }" EOL EOL
       "  Diffuse  += occLight_Diffuse(0)  * aNdotL * theShadow;" EOL
       "  Specular += occLight_Specular(0) * aSpecl * theShadow;" EOL "}";
 
@@ -509,7 +510,7 @@ occ::handle<Graphic3d_ShaderProgram> Graphic3d_ShaderManager::getStdProgramFboBl
             "  for (int aSample = 0; aSample < THE_NUM_SAMPLES; ++aSample)" EOL "  {" EOL
             "    vec4 aVal = texelFetch (uColorSampler, anUV, aSample);" EOL
             "    aColor += aVal;" EOL "  }" EOL "  aColor /= float(THE_NUM_SAMPLES);" EOL
-            "#ifdef THE_SHIFT_sRGB" EOL "  aColor.rgb = pow (aColor.rgb, vec3 (1.0 / 2.2));" EOL
+            "#ifdef THE_SHIFT_sRGB" EOL "  aColor.rgb = OccMath::pow(aColor.rgb, vec3 (1.0 / 2.2));" EOL
             "#endif" EOL "  occSetFragColor (aColor);" EOL "}";
   }
   else
@@ -523,7 +524,7 @@ occ::handle<Graphic3d_ShaderProgram> Graphic3d_ShaderManager::getStdProgramFboBl
                      "  gl_FragDepth = occTexture2D (uDepthSampler, TexCoord).r;" EOL
                      "  vec4  aColor = occTexture2D (uColorSampler, TexCoord);" EOL
                      "#ifdef THE_SHIFT_sRGB" EOL
-                     "  aColor.rgb = pow (aColor.rgb, vec3 (1.0 / 2.2));" EOL "#endif" EOL
+                     "  aColor.rgb = OccMath::pow(aColor.rgb, vec3 (1.0 / 2.2));" EOL "#endif" EOL
                      "  occSetFragColor (aColor);" EOL "}";
   }
 
@@ -1811,8 +1812,8 @@ occ::handle<Graphic3d_ShaderProgram> Graphic3d_ShaderManager::getStdProgramStere
         mySRgbState ? EOL "#define sRgb2linear(theColor) theColor" EOL
                           "#define linear2sRgb(theColor) theColor"
                     : EOL
-          "#define sRgb2linear(theColor) pow(theColor, vec4(2.2, 2.2, 2.2, 1.0))" EOL
-          "#define linear2sRgb(theColor) pow(theColor, 1.0 / vec4(2.2, 2.2, 2.2, 1.0))";
+          "#define sRgb2linear(theColor) OccMath::pow(theColor, vec4(2.2, 2.2, 2.2, 1.0))" EOL
+          "#define linear2sRgb(theColor) OccMath::pow(theColor, 1.0 / vec4(2.2, 2.2, 2.2, 1.0))";
       aSrcFrag = aNormalize
                  + EOL "void main()" EOL "{" EOL
                        "  vec4 aColorL = occTexture2D (uLeftSampler,  TexCoord);" EOL
@@ -2338,7 +2339,7 @@ occ::handle<Graphic3d_ShaderProgram> Graphic3d_ShaderManager::getGridProgram() c
     "uPlaneYView));"
 
     // Bounded work area. Rectangular, radial and angular clipping can be mixed.
-    EOL "  float aR = length (aLocal);" EOL "  float aA = atan (aLocal.y, aLocal.x);" EOL
+    EOL "  float aR = length (aLocal);" EOL "  float aA = OccMath::atan(aLocal.y, aLocal.x);" EOL
     "  float aBoundFade = 1.0;" EOL "  if (uBounds.z > 0.0)" EOL "  {" EOL
     "    float aFwBR = fwidth (aR);" EOL "    if (aR > uBounds.z) { discard; }" EOL
     "    if (uIsBoundFade != 0)" EOL "    {" EOL

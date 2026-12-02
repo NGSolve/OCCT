@@ -14,6 +14,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <BRepAdaptor_CompCurve.hxx>
 
 #include <BRep_Tool.hxx>
@@ -404,7 +405,7 @@ gp_Vec BRepAdaptor_CompCurve::EvalDN(const double theU, const int theN) const
   double u     = theU, d;
   int    index = CurIndex;
   Prepare(u, d, index);
-  return myCurves->Value(index).EvalDN(u, theN) * std::pow(d, theN);
+  return myCurves->Value(index).EvalDN(u, theN) * OccMath::pow(d, theN);
 }
 
 double BRepAdaptor_CompCurve::Resolution(const double R3d) const

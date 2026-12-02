@@ -11,6 +11,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <GeomBndLib_Circle2d.hxx>
 
 #include <ElCLib.hxx>
@@ -63,7 +64,7 @@ Bnd_Box2d GeomBndLib_Circle2d::Box(const gp_Circ2d& theCirc,
 
   // Add arc endpoints.
   auto aEval = [&](double theT) -> gp_Pnt2d {
-    return gp_Pnt2d(aO + aR * std::cos(theT) * aXd + aR * std::sin(theT) * aYd);
+    return gp_Pnt2d(aO + aR * OccMath::cos(theT) * aXd + aR * OccMath::sin(theT) * aYd);
   };
   aBox.Add(aEval(theU1));
   aBox.Add(aEval(theU2));
@@ -77,7 +78,7 @@ Bnd_Box2d GeomBndLib_Circle2d::Box(const gp_Circ2d& theCirc,
     double aTExtrMin;
     if (std::abs(aXk) > gp::Resolution())
     {
-      aTExtrMin = std::atan(aYk / aXk);
+      aTExtrMin = OccMath::atan(aYk / aXk);
       aTExtrMin = ElCLib::InPeriod(aTExtrMin, 0., 2. * M_PI);
     }
     else

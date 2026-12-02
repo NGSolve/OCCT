@@ -14,6 +14,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <Bnd_Box.hxx>
 #include <BRepAlgo.hxx>
 #include <BRepAlgoAPI_Cut.hxx>
@@ -217,7 +218,7 @@ void BRepFeat_MakeDPrism::Perform(const double Height)
   myPerfSelection = BRepFeat_NoSelection;
   PerfSelectionValid();
 
-  double theheight = Height / cos(myAngle);
+  double theheight = Height / OccMath::cos(myAngle);
   //  myPbase.Orientation(TopAbs_FORWARD);
 
   LocOpe_DPrism       theDPrism(myPbase, theheight, myAngle);

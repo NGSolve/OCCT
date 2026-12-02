@@ -12,6 +12,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <ElCLib.hxx>
 #include <ElSLib.hxx>
 #include <gp.hxx>
@@ -91,7 +92,7 @@ IntSurf_Quadric::IntSurf_Quadric(const gp_Cone& C)
   lin.SetPosition(ax3.Axis());
   prm1 = C.RefRadius();
   prm2 = C.SemiAngle();
-  prm3 = std::cos(prm2);
+  prm3 = OccMath::cos(prm2);
   prm4 = 0.0;
 }
 
@@ -150,7 +151,7 @@ void IntSurf_Quadric::SetValue(const gp_Cone& C)
   lin.SetPosition(ax3.Axis());
   prm1 = C.RefRadius();
   prm2 = C.SemiAngle();
-  prm3 = std::cos(prm2);
+  prm3 = OccMath::cos(prm2);
   prm4 = 0.0;
 }
 

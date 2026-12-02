@@ -19,6 +19,7 @@
   #define No_Standard_OutOfRange
 #endif
 
+#include <OccMath.hxx>
 #include <gp_Ax3.hxx>
 #include <gp_Trsf.hxx>
 #include <IntAna_Quadric.hxx>
@@ -97,7 +98,7 @@ IntAna_Quadric::IntAna_Quadric(const gp_Cone& Cone)
 void IntAna_Quadric::SetQuadric(const gp_Cone& Cone)
 {
   Cone.Coefficients(CXX, CYY, CZZ, CXY, CXZ, CYZ, CX, CY, CZ, CCte);
-  const double aVParam = -Cone.RefRadius() / std::sin(Cone.SemiAngle());
+  const double aVParam = -Cone.RefRadius() / OccMath::sin(Cone.SemiAngle());
   mySpecialPoints.Append(ElSLib::Value(0.0, aVParam, Cone));
 }
 

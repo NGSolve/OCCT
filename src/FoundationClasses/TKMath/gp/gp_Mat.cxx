@@ -17,6 +17,7 @@
   #define No_Standard_ConstructionError
 #endif
 
+#include <OccMath.hxx>
 #include <gp_Mat.hxx>
 
 #include <gp_GTrsf.hxx>
@@ -130,8 +131,8 @@ void gp_Mat::SetRotation(const gp_XYZ& theAxis, const double theAng)
   const double C = aV.Z();
 
   // Precompute trigonometric values
-  const double aCos   = cos(theAng);
-  const double aSin   = sin(theAng);
+  const double aCos   = OccMath::cos(theAng);
+  const double aSin   = OccMath::sin(theAng);
   const double aOmCos = 1.0 - aCos; // One minus cosine
 
   // Precompute terms

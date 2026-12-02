@@ -14,6 +14,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <BRepTest.hxx>
 #include <GeometryTest.hxx>
 #include <gp_Pnt2d.hxx>
@@ -987,13 +988,13 @@ static int profile(Draw_Interpretor& di, int n, const char** a)
         angle = Draw::Atof(a[i]) * (M_PI / 180.0);
         if ((a[i - 1][1] == 'R') || (a[i - 1][1] == 'r'))
         {
-          dx = std::cos(angle);
-          dy = std::sin(angle);
+          dx = OccMath::cos(angle);
+          dy = OccMath::sin(angle);
         }
         else
         {
-          double c = std::cos(angle);
-          double s = std::sin(angle);
+          double c = OccMath::cos(angle);
+          double s = OccMath::sin(angle);
           double t = c * dx - s * dy;
           dy       = s * dx + c * dy;
           dx       = t;
@@ -1648,13 +1649,13 @@ static int profile2d(Draw_Interpretor& di, int n, const char** a)
         angle = Draw::Atof(a[i]) * (M_PI / 180.0);
         if ((a[i - 1][1] == 'R') || (a[i - 1][1] == 'r'))
         {
-          dx = std::cos(angle);
-          dy = std::sin(angle);
+          dx = OccMath::cos(angle);
+          dy = OccMath::sin(angle);
         }
         else
         {
-          double c = std::cos(angle);
-          double s = std::sin(angle);
+          double c = OccMath::cos(angle);
+          double s = OccMath::sin(angle);
           double t = c * dx - s * dy;
           dy       = s * dx + c * dy;
           dx       = t;

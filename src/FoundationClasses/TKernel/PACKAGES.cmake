@@ -6,6 +6,7 @@ set(OCCT_TKernel_LIST_OF_PACKAGES
   Quantity
   Resource
   Standard
+  OccMath
   StdFail
   Storage
   TColStd

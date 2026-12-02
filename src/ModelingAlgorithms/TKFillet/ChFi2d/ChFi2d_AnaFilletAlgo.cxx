@@ -11,6 +11,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <ChFi2d_AnaFilletAlgo.hxx>
 
 #include <gp_Ax3.hxx>
@@ -624,7 +625,7 @@ bool ChFi2d_AnaFilletAlgo::SegmentFilletSegment(const double radius,
   double beta = v1.Angle(bisec);
 
   // Length along the bisectrissa till the center of fillet.
-  double L = radius / sin(fabs(beta));
+  double L = radius / OccMath::sin(fabs(beta));
 
   // Center point of fillet.
   gp_Pnt2d pc = p12.Translated(L * bisec);

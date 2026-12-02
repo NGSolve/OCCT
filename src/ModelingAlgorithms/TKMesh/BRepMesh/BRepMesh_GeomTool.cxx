@@ -14,6 +14,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <BRepMesh_GeomTool.hxx>
 
 #include <BRepMesh_DefaultRangeSplitter.hxx>
@@ -99,11 +100,11 @@ void AdjustCellsCounts(const occ::handle<Adaptor3d_Surface>& theFace,
   double aSqNbVert = theNbVertices;
   if (aType == GeomAbs_Plane)
   {
-    theCellsCountU = theCellsCountV = (int)std::ceil(std::pow(2, std::log10(aSqNbVert)));
+    theCellsCountU = theCellsCountV = (int)std::ceil(OccMath::pow(2, OccMath::log10(aSqNbVert)));
   }
   else if (aType == GeomAbs_Cylinder || aType == GeomAbs_Cone)
   {
-    theCellsCountV = (int)std::ceil(std::pow(2, std::log10(aSqNbVert)));
+    theCellsCountV = (int)std::ceil(OccMath::pow(2, OccMath::log10(aSqNbVert)));
   }
   else if (aType == GeomAbs_SurfaceOfExtrusion || aType == GeomAbs_SurfaceOfRevolution)
   {
@@ -114,28 +115,28 @@ void AdjustCellsCounts(const occ::handle<Adaptor3d_Surface>& theFace,
       // planar, cylindrical, conical cases
       if (aType == GeomAbs_SurfaceOfExtrusion)
       {
-        theCellsCountU = (int)std::ceil(std::pow(2, std::log10(aSqNbVert)));
+        theCellsCountU = (int)std::ceil(OccMath::pow(2, OccMath::log10(aSqNbVert)));
       }
       else
       {
-        theCellsCountV = (int)std::ceil(std::pow(2, std::log10(aSqNbVert)));
+        theCellsCountV = (int)std::ceil(OccMath::pow(2, OccMath::log10(aSqNbVert)));
       }
     }
     if (aType == GeomAbs_SurfaceOfExtrusion)
     {
       // V is always a line
-      theCellsCountV = (int)std::ceil(std::pow(2, std::log10(aSqNbVert)));
+      theCellsCountV = (int)std::ceil(OccMath::pow(2, OccMath::log10(aSqNbVert)));
     }
   }
   else if (aType == GeomAbs_BezierSurface || aType == GeomAbs_BSplineSurface)
   {
     if (theFace->UDegree() < 2)
     {
-      theCellsCountU = (int)std::ceil(std::pow(2, std::log10(aSqNbVert)));
+      theCellsCountU = (int)std::ceil(OccMath::pow(2, OccMath::log10(aSqNbVert)));
     }
     if (theFace->VDegree() < 2)
     {
-      theCellsCountV = (int)std::ceil(std::pow(2, std::log10(aSqNbVert)));
+      theCellsCountV = (int)std::ceil(OccMath::pow(2, OccMath::log10(aSqNbVert)));
     }
   }
 
@@ -486,25 +487,25 @@ std::pair<int, int> BRepMesh_GeomTool::CellsCount(
   if (aType == GeomAbs_Torus)
   {
     aCellsCountU =
-      (int)std::ceil(std::pow(2, std::log10((aRangeU.second - aRangeU.first) / aDelta.first)));
+      (int)std::ceil(OccMath::pow(2, OccMath::log10((aRangeU.second - aRangeU.first) / aDelta.first)));
     aCellsCountV =
-      (int)std::ceil(std::pow(2, std::log10((aRangeV.second - aRangeV.first) / aDelta.second)));
+      (int)std::ceil(OccMath::pow(2, OccMath::log10((aRangeV.second - aRangeV.first) / aDelta.second)));
   }
   else if (aType == GeomAbs_Cylinder)
   {
     aCellsCountU =
-      (int)std::ceil(std::pow(2,
-                              std::log10((aRangeU.second - aRangeU.first) / aDelta.first
+      (int)std::ceil(OccMath::pow(2,
+                              OccMath::log10((aRangeU.second - aRangeU.first) / aDelta.first
                                          / (aRangeV.second - aRangeV.first))));
     aCellsCountV =
-      (int)std::ceil(std::pow(2, std::log10((aRangeV.second - aRangeV.first) / anErrFactorV)));
+      (int)std::ceil(OccMath::pow(2, OccMath::log10((aRangeV.second - aRangeV.first) / anErrFactorV)));
   }
   else
   {
     aCellsCountU = (int)std::ceil(
-      std::pow(2, std::log10((aRangeU.second - aRangeU.first) / aDelta.first / anErrFactorU)));
+      OccMath::pow(2, OccMath::log10((aRangeU.second - aRangeU.first) / aDelta.first / anErrFactorU)));
     aCellsCountV = (int)std::ceil(
-      std::pow(2, std::log10((aRangeV.second - aRangeV.first) / aDelta.second / anErrFactorV)));
+      OccMath::pow(2, OccMath::log10((aRangeV.second - aRangeV.first) / aDelta.second / anErrFactorV)));
   }
 
   AdjustCellsCounts(theSurface, theVerticesNb, aCellsCountU, aCellsCountV);

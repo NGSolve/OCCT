@@ -13,6 +13,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <QABugs.hxx>
 
 #include <Draw.hxx>
@@ -120,8 +121,8 @@ static int OCC544(Draw_Interpretor& di, int argc, const char** argv)
 
   // This point will be the center of the second face.
   gp_Pnt endPoint = origin.Location();
-  endPoint.Translate(major_rad * (1.0 - cos(bend_angle)) * origin.XDirection());
-  endPoint.Translate((-major_rad * sin(bend_angle)) * origin.Direction());
+  endPoint.Translate(major_rad * (1.0 - OccMath::cos(bend_angle)) * origin.XDirection());
+  endPoint.Translate((-major_rad * OccMath::sin(bend_angle)) * origin.Direction());
 
   // Construct the plane for the second face to sit on.
   gp_Pln circ2Plane =

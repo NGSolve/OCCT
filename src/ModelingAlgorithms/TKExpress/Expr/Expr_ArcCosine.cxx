@@ -14,6 +14,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <Expr.hxx>
 #include <Expr_ArcCosine.hxx>
 #include <Expr_Cosine.hxx>
@@ -40,7 +41,7 @@ occ::handle<Expr_GeneralExpression> Expr_ArcCosine::ShallowSimplified() const
   if (op->IsKind(STANDARD_TYPE(Expr_NumericValue)))
   {
     occ::handle<Expr_NumericValue> valop = occ::down_cast<Expr_NumericValue>(op);
-    return new Expr_NumericValue(std::acos(valop->GetValue()));
+    return new Expr_NumericValue(OccMath::acos(valop->GetValue()));
   }
   if (op->IsKind(STANDARD_TYPE(Expr_Cosine)))
   {
@@ -98,7 +99,7 @@ occ::handle<Expr_GeneralExpression> Expr_ArcCosine::Derivative(
 double Expr_ArcCosine::Evaluate(const NCollection_Array1<occ::handle<Expr_NamedUnknown>>& vars,
                                 const NCollection_Array1<double>& vals) const
 {
-  return std::acos(Operand()->Evaluate(vars, vals));
+  return OccMath::acos(Operand()->Evaluate(vars, vals));
 }
 
 TCollection_AsciiString Expr_ArcCosine::String() const

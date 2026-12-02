@@ -17,6 +17,7 @@
 //--------------------------------------------------------------------
 // #59 rln 29.12.98 PRO17015
 
+#include <OccMath.hxx>
 #include <gp_Dir.hxx>
 #include <gp_GTrsf.hxx>
 #include <gp_Pnt.hxx>
@@ -281,14 +282,14 @@ void IGESGeom_ConicArc::ComputedDefinition(double& Xcen,
       double teta = M_PI / 2.;
       if (std::abs(b) > eps)
       {
-        teta = std::atan(-a / b);
+        teta = OccMath::atan(-a / b);
       }
       if (fc < 0)
       {
         teta += M_PI;
       }
-      Xax = std::cos(teta);
-      Yax = std::sin(teta);
+      Xax = OccMath::cos(teta);
+      Yax = OccMath::sin(teta);
 
       Rmin = Rmax = std::abs(fc) / sqrt(a * a + b * b) / 2.;
     }

@@ -14,6 +14,7 @@
 #ifndef _MathInteg_DoubleExp_HeaderFile
 #define _MathInteg_DoubleExp_HeaderFile
 
+#include <OccMath.hxx>
 #include <MathUtils_Types.hxx>
 #include <MathUtils_Config.hxx>
 #include <MathUtils_Core.hxx>
@@ -102,8 +103,8 @@ IntegResult TanhSinh(Function&              theFunc,
       double aT = k * aH;
 
       // Sinh and cosh of t
-      double aSinhT = std::sinh(aT);
-      double aCoshT = std::cosh(aT);
+      double aSinhT = OccMath::sinh(aT);
+      double aCoshT = OccMath::cosh(aT);
 
       // u = pi/2 * sinh(t)
       double aU = aHalfPi * aSinhT;
@@ -115,8 +116,8 @@ IntegResult TanhSinh(Function&              theFunc,
       }
 
       // tanh(u) and sech^2(u) = 1/cosh^2(u)
-      double aTanhU  = std::tanh(aU);
-      double aCoshU  = std::cosh(aU);
+      double aTanhU  = OccMath::tanh(aU);
+      double aCoshU  = OccMath::cosh(aU);
       double aSech2U = 1.0 / (aCoshU * aCoshU);
 
       // x = mid + half * tanh(u)
@@ -167,8 +168,8 @@ IntegResult TanhSinh(Function&              theFunc,
     {
       double aT = -k * aH;
 
-      double aSinhT = std::sinh(aT);
-      double aCoshT = std::cosh(aT);
+      double aSinhT = OccMath::sinh(aT);
+      double aCoshT = OccMath::cosh(aT);
       double aU     = aHalfPi * aSinhT;
 
       if (std::abs(aU) > 700.0)
@@ -176,8 +177,8 @@ IntegResult TanhSinh(Function&              theFunc,
         break;
       }
 
-      double aTanhU  = std::tanh(aU);
-      double aCoshU  = std::cosh(aU);
+      double aTanhU  = OccMath::tanh(aU);
+      double aCoshU  = OccMath::cosh(aU);
       double aSech2U = 1.0 / (aCoshU * aCoshU);
 
       double aX = aMid + aHalf * aTanhU;
@@ -294,8 +295,8 @@ IntegResult ExpSinh(Function&              theFunc,
 
         double aT = aSign * k * aH;
 
-        double aSinhT = std::sinh(aT);
-        double aCoshT = std::cosh(aT);
+        double aSinhT = OccMath::sinh(aT);
+        double aCoshT = OccMath::cosh(aT);
         double aU     = aHalfPi * aSinhT;
 
         // exp(u) for x transformation
@@ -304,7 +305,7 @@ IntegResult ExpSinh(Function&              theFunc,
           break; // Overflow
         }
 
-        double aExpU = std::exp(aU);
+        double aExpU = OccMath::exp(aU);
 
         // x = a + exp(u)
         double aX = theLower + aExpU;
@@ -417,8 +418,8 @@ IntegResult SinhSinh(Function& theFunc, const DoubleExpConfig& theConfig = Doubl
 
         double aT = aSign * k * aH;
 
-        double aSinhT = std::sinh(aT);
-        double aCoshT = std::cosh(aT);
+        double aSinhT = OccMath::sinh(aT);
+        double aCoshT = OccMath::cosh(aT);
         double aU     = aHalfPi * aSinhT;
 
         // sinh(u) and cosh(u) for transformation
@@ -427,8 +428,8 @@ IntegResult SinhSinh(Function& theFunc, const DoubleExpConfig& theConfig = Doubl
           break;
         }
 
-        double aSinhU = std::sinh(aU);
-        double aCoshU = std::cosh(aU);
+        double aSinhU = OccMath::sinh(aU);
+        double aCoshU = OccMath::cosh(aU);
 
         // x = sinh(u)
         double aX = aSinhU;

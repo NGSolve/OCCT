@@ -12,6 +12,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <Bnd_Box.hxx>
 #include <BndLib_Add3dCurve.hxx>
 #include <Standard_Integer.hxx>
@@ -579,17 +580,37 @@ bool IntTools_EdgeEdge::FindParameters(const BRepAdaptor_Curve& theBAC,
   //
   for (i = 0; i < 2; ++i)
   {
-    aTB      = !i ? aT1 : aT2;
-    aT       = !i ? aT2 : aTB1;
-    aC       = !i ? 1 : -1;
-    aDt      = theRes;
-    aDistP   = 0.;
-    bRet     = false;
-    double k = 1;
+    aTB            = !i ? aT1 : aT2;
+    aT             = !i ? aT2 : aTB1;
+    aC             = !i ? 1 : -1;
+    aDt            = theRes;
+    aDistP         = 0.;
+    bRet           = false;
+    double k       = 1;
+    double aTBPrev = aTB;
+    bool   isGrown = false;
+    gp_Pnt aPPrev;
     // looking for the point on the edge which is in the box;
-    while (aC * (aT - aTB) >= 0)
+    for (;;)
     {
-      theBAC.D0(aTB, aP);
+      const bool isPast = aC * (aT - aTB) < 0;
+      if (!isPast)
+      {
+        theBAC.D0(aTB, aP);
+      }
+      // a grown step moves further than the distance to the box and may jump over it,
+      // repeat it with the safe step
+      if (isGrown && (isPast || aP.Distance(aPPrev) > aDistP))
+      {
+        k       = 1;
+        isGrown = false;
+        aTB     = aTBPrev + aC * Resolution(aCurve, aCurveType, theResCoeff, aDistP);
+        continue;
+      }
+      if (isPast)
+      {
+        break;
+      }
       aDist = PointBoxDistance(theCBox, aP);
       if (aDist > theTol)
       {
@@ -610,7 +631,10 @@ bool IntTools_EdgeEdge::FindParameters(const BRepAdaptor_Curve& theBAC,
             k   = 1;
             aDt = Resolution(aCurve, aCurveType, theResCoeff, aDist);
           }
+          isGrown = toGrow && k > 2;
         }
+        aTBPrev = aTB;
+        aPPrev  = aP;
         aTB += aC * aDt;
       }
       else
@@ -1572,7 +1596,7 @@ double Resolution(const occ::handle<Geom_Curve>& theCurve,
       break;
     case GeomAbs_Circle: {
       double aDt = theResCoeff * theR3D;
-      aRes       = (aDt <= 1.) ? 2 * std::asin(aDt) : 2 * M_PI;
+      aRes       = (aDt <= 1.) ? 2 * OccMath::asin(aDt) : 2 * M_PI;
       break;
     }
     case GeomAbs_BezierCurve:
@@ -1593,7 +1617,7 @@ double Resolution(const occ::handle<Geom_Curve>& theCurve,
       else if (aBCType == GeomAbs_Circle)
       {
         double aDt = theResCoeff * theR3D;
-        aRes       = (aDt <= 1.) ? 2 * std::asin(aDt) : 2 * M_PI;
+        aRes       = (aDt <= 1.) ? 2 * OccMath::asin(aDt) : 2 * M_PI;
         break;
       }
     }

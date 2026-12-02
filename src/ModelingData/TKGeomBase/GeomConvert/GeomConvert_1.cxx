@@ -12,6 +12,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <GeomConvert.hxx>
 
 #include <Convert_ConeToBSplineSurface.hxx>
@@ -613,7 +614,7 @@ occ::handle<Geom_BSplineSurface> GeomConvert::SurfaceToBSplineSurface(
         }
       }
       gp_GTrsf Aff;
-      Aff.SetAffinity(Revol->Axis(), 1 / std::cos(AlfaU));
+      Aff.SetAffinity(Revol->Axis(), 1 / OccMath::cos(AlfaU));
       gp_XYZ coord;
       for (j = 1; j <= NbVPoles; j++)
       {
@@ -627,7 +628,7 @@ occ::handle<Geom_BSplineSurface> GeomConvert::SurfaceToBSplineSurface(
         for (j = 1; j <= NbVPoles; j++)
         {
           NewPoles(i, j)   = Poles(j).Transformed(Trsf);
-          NewWeights(i, j) = Weights(j) * std::cos(AlfaU);
+          NewWeights(i, j) = Weights(j) * OccMath::cos(AlfaU);
         }
       }
 
@@ -858,7 +859,7 @@ occ::handle<Geom_BSplineSurface> GeomConvert::SurfaceToBSplineSurface(
         }
       }
       gp_GTrsf Aff;
-      Aff.SetAffinity(Revol->Axis(), 1 / std::cos(AlfaU));
+      Aff.SetAffinity(Revol->Axis(), 1 / OccMath::cos(AlfaU));
       gp_XYZ coord;
       for (j = 1; j <= NbVPoles; j++)
       {
@@ -872,7 +873,7 @@ occ::handle<Geom_BSplineSurface> GeomConvert::SurfaceToBSplineSurface(
         for (j = 1; j <= NbVPoles; j++)
         {
           NewPoles(i, j)   = Poles(j).Transformed(Trsf);
-          NewWeights(i, j) = Weights(j) * std::cos(AlfaU);
+          NewWeights(i, j) = Weights(j) * OccMath::cos(AlfaU);
         }
       }
 

@@ -132,6 +132,9 @@ private:
 
   Standard_EXPORT void FindSolution(const gp_Pnt& P, const Extrema_POnSurfParams& theParams);
 
+  //! Continues from a root of the solver that is no extremum of the distance.
+  void polishRoot(const gp_Pnt& theP, double theU, double theV);
+
   //! Selection of points to build grid, depending on the type of surface
   Standard_EXPORT void GetGridPoints(const Adaptor3d_Surface& theSurf);
 

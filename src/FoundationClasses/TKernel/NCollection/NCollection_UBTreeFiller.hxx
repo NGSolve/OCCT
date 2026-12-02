@@ -16,6 +16,7 @@
 #ifndef NCollection_UBTreeFiller_HeaderFile
 #define NCollection_UBTreeFiller_HeaderFile
 
+#include <OccMath.hxx>
 #include <NCollection_UBTree.hxx>
 #include <NCollection_DynamicArray.hxx>
 
@@ -181,7 +182,7 @@ int NCollection_UBTreeFiller<TheObjType, TheBndType>::CheckTree(Standard_OStream
   const double aLen  = checkNode(myTree.Root(), 0, aNumber);
   const double num   = (double)aNumber;
   const double aLen1 = sqrt(aLen / num);
-  const double aLen0 = log(num) / log(2.);
+  const double aLen0 = OccMath::log(num) / OccMath::log(2.);
   char         buf[128];
   Sprintf(buf, "Checking UBTree:%8d leaves, balance =%7.2f", aNumber, aLen1 / aLen0);
   theStream << buf << std::endl;

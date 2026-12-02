@@ -13,6 +13,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <Prs3d_ToolDisk.hxx>
 
 #include <Graphic3d_ArrayOfTriangles.hxx>
@@ -41,7 +42,7 @@ gp_Pnt Prs3d_ToolDisk::Vertex(const double theU, const double theV) const
 {
   const double aU      = myStartAngle + theU * (myEndAngle - myStartAngle);
   const double aRadius = myInnerRadius + (myOuterRadius - myInnerRadius) * theV;
-  return gp_Pnt(std::cos(aU) * aRadius, std::sin(aU) * aRadius, 0.0);
+  return gp_Pnt(OccMath::cos(aU) * aRadius, OccMath::sin(aU) * aRadius, 0.0);
 }
 
 //=================================================================================================

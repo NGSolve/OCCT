@@ -14,6 +14,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <Adaptor3d_Curve.hxx>
 #include <Approx_CurveOnSurface.hxx>
 #include <BRep_Builder.hxx>
@@ -131,7 +132,7 @@ void BRepAlgo_NormalProjection::SetParams(const double        Tol3D,
 void BRepAlgo_NormalProjection::SetDefaultParams()
 {
   myTol3d      = 1.e-4;
-  myTol2d      = std::pow(myTol3d, 2. / 3);
+  myTol2d      = OccMath::pow(myTol3d, 2. / 3);
   myContinuity = GeomAbs_C1;
   myMaxDegree  = 14;
   myMaxSeg     = 16;

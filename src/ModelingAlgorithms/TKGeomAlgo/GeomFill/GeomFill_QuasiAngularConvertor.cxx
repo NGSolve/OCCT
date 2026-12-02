@@ -14,6 +14,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <Convert_CompPolynomialToPoles.hxx>
 #include <GeomFill_QuasiAngularConvertor.hxx>
 #include <gp_Mat.hxx>
@@ -169,7 +170,7 @@ void GeomFill_QuasiAngularConvertor::Section(const gp_Pnt&               FirstPn
     }
     else
     {
-      tan_b = std::tan(beta);
+      tan_b = OccMath::tan(beta);
       b     = -1.0e0 / beta2;
       b += beta / (3 * (tan_b - beta));
     }
@@ -247,8 +248,8 @@ void GeomFill_QuasiAngularConvertor::Section(const gp_Pnt&               FirstPn
   // La derive s'ecrit donc :
   // AngPrim * (sin(Ang)*D*D + cos(Ang)*D)
   // + sin(Ang)*DPrim  + (1. - cos(Ang)) *(DPrim*D + D*DPrim)
-  Sina = std::sin(Angle / 2);
-  Cosa = std::cos(Angle / 2);
+  Sina = OccMath::sin(Angle / 2);
+  Cosa = OccMath::cos(Angle / 2);
   D.SetCross(Dir.XYZ());
   DPrim.SetCross(DDir.XYZ());
 
@@ -294,7 +295,7 @@ void GeomFill_QuasiAngularConvertor::Section(const gp_Pnt&               FirstPn
     bpr = (2 * betaprim) / beta3;
     if ((M_PI / 2 - beta) > NullAngle)
     {
-      tan_b  = std::tan(beta);
+      tan_b  = OccMath::tan(beta);
       dtan_b = betaprim * (1 + tan_b * tan_b);
       b2     = tan_b - beta;
       b += beta / (3 * b2);
@@ -403,8 +404,8 @@ void GeomFill_QuasiAngularConvertor::Section(const gp_Pnt&               FirstPn
   // La derive s'ecrit donc :
   // AngPrim * (sin(Ang)*D*D + cos(Ang)*D)
   // + sin(Ang)*DPrim  + (1. - cos(Ang)) *(DPrim*D + D*DPrim)
-  Sina = std::sin(Angle / 2);
-  Cosa = std::cos(Angle / 2);
+  Sina = OccMath::sin(Angle / 2);
+  Cosa = OccMath::cos(Angle / 2);
   D.SetCross(Dir.XYZ());
   DPrim.SetCross(DDir.XYZ());
   DSecn.SetCross(D2Dir.XYZ());
@@ -487,7 +488,7 @@ void GeomFill_QuasiAngularConvertor::Section(const gp_Pnt&               FirstPn
     bsc = (2 * betasecn - 6 * betaprim * (betaprim / beta)) / beta3;
     if ((M_PI / 2 - beta) > NullAngle)
     {
-      tan_b   = std::tan(beta);
+      tan_b   = OccMath::tan(beta);
       dtan_b  = betaprim * (1 + tan_b * tan_b);
       d2tan_b = betasecn * (1 + tan_b * tan_b) + 2 * betaprim * tan_b * dtan_b;
       b2      = tan_b - beta;
@@ -573,7 +574,7 @@ void GeomFill_QuasiAngularConvertor::Section(const gp_Pnt&               FirstPn
 
     D2P.SetCoord(D2Px(ii) / wi, D2Py(ii) / wi, 0);
     D2P -= 2 * (dwi / wi) * DP;
-    D2P += (2 * std::pow(dwi / wi, 2) - D2W(ii) / wi) * P;
+    D2P += (2 * OccMath::pow(dwi / wi, 2) - D2W(ii) / wi) * P;
     DP -= (DW(ii) / wi) * P;
 
     Poles(ii).ChangeCoord() = M * P + Center.XYZ();

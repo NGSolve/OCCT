@@ -14,6 +14,7 @@
 
 // JCV 16/10/91
 
+#include <OccMath.hxx>
 #include <Convert_HyperbolaToBSplineCurve.hxx>
 #include <gp.hxx>
 #include <gp_Dir2d.hxx>
@@ -60,15 +61,15 @@ Convert_HyperbolaToBSplineCurve::Convert_HyperbolaToBSplineCurve(const gp_Hypr2d
   // the weight of this pole is equal to : std::cosh((UL-UF)/2)
 
   myWeights(1) = 1.;
-  myWeights(2) = std::cosh((UL - UF) / 2);
+  myWeights(2) = OccMath::cosh((UL - UF) / 2);
   myWeights(3) = 1.;
 
-  double delta = std::sinh(UL - UF);
-  double x     = R * (std::sinh(UL) - std::sinh(UF)) / delta;
-  double y     = S * r * (std::cosh(UL) - std::cosh(UF)) / delta;
-  myPoles(1)   = gp_Pnt2d(R * std::cosh(UF), S * r * std::sinh(UF));
+  double delta = OccMath::sinh(UL - UF);
+  double x     = R * (OccMath::sinh(UL) - OccMath::sinh(UF)) / delta;
+  double y     = S * r * (OccMath::cosh(UL) - OccMath::cosh(UF)) / delta;
+  myPoles(1)   = gp_Pnt2d(R * OccMath::cosh(UF), S * r * OccMath::sinh(UF));
   myPoles(2)   = gp_Pnt2d(x, y);
-  myPoles(3)   = gp_Pnt2d(R * std::cosh(UL), S * r * std::sinh(UL));
+  myPoles(3)   = gp_Pnt2d(R * OccMath::cosh(UL), S * r * OccMath::sinh(UL));
 
   // replace the bspline in the mark of the hyperbola
   gp_Trsf2d Trsf;

@@ -15,6 +15,7 @@
 #ifndef _gp_Mat2d_HeaderFile
 #define _gp_Mat2d_HeaderFile
 
+#include <OccMath.hxx>
 #include <gp.hxx>
 #include <Standard_ConstructionError.hxx>
 #include <Standard_OutOfRange.hxx>
@@ -270,8 +271,8 @@ private:
 
 inline void gp_Mat2d::SetRotation(const double theAng)
 {
-  double aSinA = sin(theAng);
-  double aCosA = cos(theAng);
+  double aSinA = OccMath::sin(theAng);
+  double aCosA = OccMath::cos(theAng);
   myMat[0][0] = myMat[1][1] = aCosA;
   myMat[0][1]               = -aSinA;
   myMat[1][0]               = aSinA;

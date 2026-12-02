@@ -14,6 +14,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <Expr.hxx>
 #include <Expr_ArcTangent.hxx>
 #include <Expr_GeneralExpression.hxx>
@@ -38,7 +39,7 @@ occ::handle<Expr_GeneralExpression> Expr_ArcTangent::ShallowSimplified() const
   if (op->IsKind(STANDARD_TYPE(Expr_NumericValue)))
   {
     occ::handle<Expr_NumericValue> valop = occ::down_cast<Expr_NumericValue>(op);
-    return new Expr_NumericValue(std::atan(valop->GetValue()));
+    return new Expr_NumericValue(OccMath::atan(valop->GetValue()));
   }
   if (op->IsKind(STANDARD_TYPE(Expr_Tangent)))
   {
@@ -91,7 +92,7 @@ occ::handle<Expr_GeneralExpression> Expr_ArcTangent::Derivative(
 double Expr_ArcTangent::Evaluate(const NCollection_Array1<occ::handle<Expr_NamedUnknown>>& vars,
                                  const NCollection_Array1<double>& vals) const
 {
-  return std::atan(Operand()->Evaluate(vars, vals));
+  return OccMath::atan(Operand()->Evaluate(vars, vals));
 }
 
 TCollection_AsciiString Expr_ArcTangent::String() const

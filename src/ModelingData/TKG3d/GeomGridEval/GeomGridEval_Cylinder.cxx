@@ -11,6 +11,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <GeomGridEval_Cylinder.hxx>
 
 #include <gp_Cylinder.hxx>
@@ -47,8 +48,8 @@ GeomGridEval_Cylinder::Data GeomGridEval_Cylinder::extractData() const
 GeomGridEval_Cylinder::UContext GeomGridEval_Cylinder::computeUContext(const Data& theData,
                                                                        double      theU)
 {
-  const double cosU = std::cos(theU);
-  const double sinU = std::sin(theU);
+  const double cosU = OccMath::cos(theU);
+  const double sinU = OccMath::sin(theU);
 
   // DirU = cosU*XDir + sinU*YDir (circle point direction at angle U)
   // dDirU = -sinU*XDir + cosU*YDir (derivative of DirU w.r.t. U)

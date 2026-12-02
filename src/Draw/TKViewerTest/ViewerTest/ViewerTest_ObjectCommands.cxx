@@ -14,6 +14,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <ViewerTest.hxx>
 
 #include <AIS_PlaneTrihedron.hxx>
@@ -2938,10 +2939,10 @@ occ::handle<Poly_Triangulation> CalculationOfSphere(double X,
     for (j = jStart; j < jEnd; j++)
     {
       phi    = startPhi + j * deltaPhi;
-      radius = mRadius * sin((double)phi);
-      n[0]   = radius * cos((double)theta);
-      n[1]   = radius * sin((double)theta);
-      n[2]   = mRadius * cos((double)phi);
+      radius = mRadius * OccMath::sin((double)phi);
+      n[0]   = radius * OccMath::cos((double)theta);
+      n[1]   = radius * OccMath::sin((double)theta);
+      n[2]   = mRadius * OccMath::cos((double)phi);
       x[0]   = n[0] + mCenter[0];
       x[1]   = n[1] + mCenter[1];
       x[2]   = n[2] + mCenter[2];
@@ -5560,7 +5561,7 @@ void ViewerTest_MarkersArrayObject::Compute(const occ::handle<PrsMgr_Presentatio
                                             const int)
 {
   occ::handle<Graphic3d_ArrayOfPrimitives> anArray =
-    new Graphic3d_ArrayOfPoints((int)std::pow(myPointsOnSide, 3), myPointsOnSide != 1);
+    new Graphic3d_ArrayOfPoints((int)OccMath::pow(myPointsOnSide, 3), myPointsOnSide != 1);
   if (myPointsOnSide == 1)
   {
     anArray->AddVertex(myStartPoint);
@@ -6501,9 +6502,9 @@ static int VPointCloud(Draw_Interpretor& theDI, int theArgNum, const char** theA
       double aBeta     = aBetaDistrib(aRandomGenerator);
       double aDistance = isSurface ? aDistRadius : aRadiusDistrib(aRandomGenerator);
 
-      gp_Dir aDir(std::cos(anAlpha) * std::sin(aBeta),
-                  std::sin(anAlpha),
-                  std::cos(anAlpha) * std::cos(aBeta));
+      gp_Dir aDir(OccMath::cos(anAlpha) * OccMath::sin(aBeta),
+                  OccMath::sin(anAlpha),
+                  OccMath::cos(anAlpha) * OccMath::cos(aBeta));
       gp_Pnt aPoint = aDistCenter.Translated(aDir.XYZ() * aDistance);
 
       const int anIndexOfPoint = anArrayPoints->AddVertex(aPoint);

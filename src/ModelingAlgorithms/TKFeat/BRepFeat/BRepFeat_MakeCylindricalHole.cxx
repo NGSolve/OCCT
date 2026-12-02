@@ -14,6 +14,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <Bnd_Box.hxx>
 #include <BRepBndLib.hxx>
 #include <BRepFeat_MakeCylindricalHole.hxx>
@@ -771,7 +772,7 @@ bool GetOffset(const LocOpe_PntFace& PntInfo,
   {
     return false;
   }
-  outOff = Radius * std::abs(tan(angle));
+  outOff = Radius * std::abs(OccMath::tan(angle));
   return true;
 }
 

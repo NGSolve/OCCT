@@ -16,6 +16,7 @@
 //--------------------------------------------------------------------
 //--------------------------------------------------------------------
 
+#include <OccMath.hxx>
 #include <gp_GTrsf.hxx>
 #include <gp_Pnt.hxx>
 #include <gp_XYZ.hxx>
@@ -120,5 +121,5 @@ double IGESDimen_FlagNote::TextWidth() const
 
 double IGESDimen_FlagNote::TipLength() const
 {
-  return (0.5 * (Height() / std::tan((35. / 180.) * M_PI)));
+  return (0.5 * (Height() / OccMath::tan((35. / 180.) * M_PI)));
 }

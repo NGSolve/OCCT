@@ -16,6 +16,7 @@
 //--------------------------------------------------------------------
 //--------------------------------------------------------------------
 
+#include <OccMath.hxx>
 #include <IGESGraph_Color.hxx>
 #include <Standard_Type.hxx>
 #include <TCollection_HAsciiString.hxx>
@@ -61,7 +62,7 @@ void IGESGraph_Color::CMYIntensity(double& Cyan, double& Magenta, double& Yellow
 void IGESGraph_Color::HLSPercentage(double& Hue, double& Lightness, double& Saturation) const
 {
   Hue        = ((1.0 / (2.0 * M_PI))
-         * (std::atan(((2 * theRed) - theGreen - theBlue) / (SQRT_3 * (theGreen - theBlue)))));
+         * (OccMath::atan(((2 * theRed) - theGreen - theBlue) / (SQRT_3 * (theGreen - theBlue)))));
   Lightness  = ((1.0 / 3.0) * (theRed + theGreen + theBlue));
   Saturation = (std::sqrt((theRed * theRed) + (theGreen * theGreen) + (theBlue * theBlue)
                           - (theRed * theGreen) - (theRed * theBlue) - (theBlue * theGreen)));

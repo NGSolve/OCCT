@@ -14,6 +14,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <Expr.hxx>
 #include <Expr_Division.hxx>
 #include <Expr_Exponential.hxx>
@@ -37,7 +38,7 @@ occ::handle<Expr_GeneralExpression> Expr_LogOfe::ShallowSimplified() const
   if (myexp->IsKind(STANDARD_TYPE(Expr_NumericValue)))
   {
     occ::handle<Expr_NumericValue> myNVexp = occ::down_cast<Expr_NumericValue>(myexp);
-    return new Expr_NumericValue(std::log(myNVexp->GetValue()));
+    return new Expr_NumericValue(OccMath::log(myNVexp->GetValue()));
   }
   if (myexp->IsKind(STANDARD_TYPE(Expr_Exponential)))
   {
@@ -83,7 +84,7 @@ occ::handle<Expr_GeneralExpression> Expr_LogOfe::Derivative(
 double Expr_LogOfe::Evaluate(const NCollection_Array1<occ::handle<Expr_NamedUnknown>>& vars,
                              const NCollection_Array1<double>&                         vals) const
 {
-  return std::log(Operand()->Evaluate(vars, vals));
+  return OccMath::log(Operand()->Evaluate(vars, vals));
 }
 
 TCollection_AsciiString Expr_LogOfe::String() const

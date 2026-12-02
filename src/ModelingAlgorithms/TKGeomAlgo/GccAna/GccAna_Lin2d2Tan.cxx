@@ -17,6 +17,7 @@
 //   through point.                                                        +
 //=========================================================================
 
+#include <OccMath.hxx>
 #include <ElCLib.hxx>
 #include <GccAna_Lin2d2Tan.hxx>
 #include <GccEnt_BadQualifier.hxx>
@@ -151,7 +152,7 @@ GccAna_Lin2d2Tan::GccAna_Lin2d2Tan(const GccEnt_QualifiedCirc& Qualified1,
     }
     for (int i = 1; i <= NbrSol; i++)
     {
-      gp_Pnt2d P1(C1.Location().Rotated(ThePoint, std::asin(signe * R1 / dist)));
+      gp_Pnt2d P1(C1.Location().Rotated(ThePoint, OccMath::asin(signe * R1 / dist)));
       gp_Dir2d D1(gp_Vec2d(P1, ThePoint));
       P1        = gp_Pnt2d(P1.XY() + d * D1.XY());
       linsol(i) = gp_Lin2d(P1, gp_Dir2d(gp_Vec2d(P1, ThePoint)));
@@ -263,7 +264,7 @@ GccAna_Lin2d2Tan::GccAna_Lin2d2Tan(const GccEnt_QualifiedCirc& Qualified1,
         }
         else
         {
-          gp_Pnt2d P1(C2.Location().Rotated(C1.Location(), std::asin((R1 - R2) / dist)));
+          gp_Pnt2d P1(C2.Location().Rotated(C1.Location(), OccMath::asin((R1 - R2) / dist)));
           D1        = gp_Dir2d(gp_Vec2d(C1.Location(), P1));
           P1        = gp_Pnt2d((C1.Location().XY() + gp_XY(R1 * D1.Y(), -R1 * D1.X())));
           linsol(1) = gp_Lin2d(P1, D1);
@@ -308,7 +309,7 @@ GccAna_Lin2d2Tan::GccAna_Lin2d2Tan(const GccEnt_QualifiedCirc& Qualified1,
         }
         else
         {
-          gp_Pnt2d P1(C2.Location().Rotated(C1.Location(), std::asin(signe * (R1 + R2) / dist)));
+          gp_Pnt2d P1(C2.Location().Rotated(C1.Location(), OccMath::asin(signe * (R1 + R2) / dist)));
           D1        = gp_Dir2d(gp_Vec2d(C1.Location(), P1));
           P1        = gp_Pnt2d(C1.Location().XY() + signe * (gp_XY(R1 * D1.Y(), -R1 * D1.X())));
           linsol(1) = gp_Lin2d(P1, D1);
@@ -348,7 +349,7 @@ GccAna_Lin2d2Tan::GccAna_Lin2d2Tan(const GccEnt_QualifiedCirc& Qualified1,
         }
         else
         {
-          gp_Pnt2d P1(C2.Location().Rotated(C1.Location(), std::asin((R2 - R1) / dist)));
+          gp_Pnt2d P1(C2.Location().Rotated(C1.Location(), OccMath::asin((R2 - R1) / dist)));
           D1        = gp_Dir2d(gp_Vec2d(C1.Location(), P1));
           P1        = gp_Pnt2d(C1.Location().XY() + gp_XY(-R1 * D1.Y(), R1 * D1.X()));
           linsol(1) = gp_Lin2d(P1, D1);
@@ -400,7 +401,7 @@ GccAna_Lin2d2Tan::GccAna_Lin2d2Tan(const GccEnt_QualifiedCirc& Qualified1,
           }
           else
           {
-            gp_Pnt2d P1(C2.Location().Rotated(C1.Location(), std::asin((R1 - R2) / dist)));
+            gp_Pnt2d P1(C2.Location().Rotated(C1.Location(), OccMath::asin((R1 - R2) / dist)));
             D1        = gp_Dir2d(gp_Vec2d(C1.Location(), P1));
             P1        = gp_Pnt2d(C1.Location().XY() + gp_XY(R1 * D1.Y(), -R1 * D1.X()));
             linsol(1) = gp_Lin2d(P1, D1);
@@ -415,7 +416,7 @@ GccAna_Lin2d2Tan::GccAna_Lin2d2Tan(const GccEnt_QualifiedCirc& Qualified1,
             if (std::min(R1, R2) + std::max(R1, R2) < dist)
             {
               gp_Pnt2d P2(
-                C2.Location().Rotated(C1.Location(), std::asin(signe * (R1 + R2) / dist)));
+                C2.Location().Rotated(C1.Location(), OccMath::asin(signe * (R1 + R2) / dist)));
               gp_Dir2d D2(gp_Vec2d(C1.Location(), P2));
               P2        = gp_Pnt2d(C1.Location().XY() + signe * (gp_XY(R1 * D2.Y(), -R1 * D2.X())));
               linsol(2) = gp_Lin2d(P2, D2);
@@ -465,7 +466,7 @@ GccAna_Lin2d2Tan::GccAna_Lin2d2Tan(const GccEnt_QualifiedCirc& Qualified1,
           }
           else
           {
-            gp_Pnt2d P1(C2.Location().Rotated(C1.Location(), std::asin(signe * (R2 - R1) / dist)));
+            gp_Pnt2d P1(C2.Location().Rotated(C1.Location(), OccMath::asin(signe * (R2 - R1) / dist)));
             D1        = gp_Dir2d(gp_Vec2d(C1.Location(), P1));
             P1        = gp_Pnt2d(C1.Location().XY() + gp_XY(-R1 * D1.Y(), R1 * D1.X()));
             linsol(1) = gp_Lin2d(P1, D1);
@@ -480,7 +481,7 @@ GccAna_Lin2d2Tan::GccAna_Lin2d2Tan(const GccEnt_QualifiedCirc& Qualified1,
             if (std::min(R1, R2) + std::max(R1, R2) < dist)
             {
               gp_Pnt2d P2(
-                C2.Location().Rotated(C1.Location(), std::asin(signe * (-R2 - R1) / dist)));
+                C2.Location().Rotated(C1.Location(), OccMath::asin(signe * (-R2 - R1) / dist)));
               gp_Dir2d D2(gp_Vec2d(C1.Location(), P2));
               P2        = gp_Pnt2d(C1.Location().XY() + signe * (gp_XY(-R1 * D2.Y(), R1 * D2.X())));
               linsol(2) = gp_Lin2d(P2, D2);
@@ -502,7 +503,7 @@ GccAna_Lin2d2Tan::GccAna_Lin2d2Tan(const GccEnt_QualifiedCirc& Qualified1,
       {
         signe = -signe;
         NbrSol++;
-        gp_Pnt2d P1(C2.Location().Rotated(C1.Location(), std::asin(signe * (R2 - R1) / dist)));
+        gp_Pnt2d P1(C2.Location().Rotated(C1.Location(), OccMath::asin(signe * (R2 - R1) / dist)));
         D1             = gp_Dir2d(gp_Vec2d(C1.Location(), P1));
         P1             = gp_Pnt2d(C1.Location().XY() + signe * gp_XY(-R1 * D1.Y(), R1 * D1.X()));
         linsol(NbrSol) = gp_Lin2d(P1, D1);
@@ -515,7 +516,7 @@ GccAna_Lin2d2Tan::GccAna_Lin2d2Tan(const GccEnt_QualifiedCirc& Qualified1,
         WellDone = true;
         if (std::min(R1, R2) + std::max(R1, R2) < dist)
         {
-          gp_Pnt2d P2(C2.Location().Rotated(C1.Location(), std::asin(signe * (R2 + R1) / dist)));
+          gp_Pnt2d P2(C2.Location().Rotated(C1.Location(), OccMath::asin(signe * (R2 + R1) / dist)));
           gp_Dir2d D2(gp_Vec2d(C1.Location(), P2));
           P2 = gp_Pnt2d(C1.Location().XY() + signe * (gp_XY(R1 * D2.Y(), -R1 * D2.X())));
           NbrSol++;

@@ -18,6 +18,7 @@
 // S4181 pdn 20.04.99 implementing of writing IGES elementary surfaces.
 // szv#10:PRO19566:05Oct99 workaround against weights array loss
 
+#include <OccMath.hxx>
 #include <gce_MakeLin.hxx>
 #include <Geom_BezierSurface.hxx>
 #include <Geom_BoundedSurface.hxx>
@@ -815,7 +816,7 @@ occ::handle<IGESData_IGESEntity> GeomToIGES_GeomSurface::TransferSurface(
   // creation of the generatrix : Generatrix
   occ::handle<Geom_Line> Ligne =
     new Geom_Line(gp_Pnt(start->Cone().RefRadius(), 0.0, 0.0),
-                  gp_Dir(sin(start->Cone().SemiAngle()), 0., cos(start->Cone().SemiAngle())));
+                  gp_Dir(OccMath::sin(start->Cone().SemiAngle()), 0., OccMath::cos(start->Cone().SemiAngle())));
   GeomToIGES_GeomCurve             GC(*this);
   occ::handle<IGESData_IGESEntity> Generatrix = GC.TransferCurve(Ligne, V1, V2);
   gp_Pnt                           gen1       = Ligne->Value(V1);

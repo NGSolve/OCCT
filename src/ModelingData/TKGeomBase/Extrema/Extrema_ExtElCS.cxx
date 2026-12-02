@@ -14,6 +14,7 @@
 
 //  Modified by skv - Thu Jul  7 14:37:05 2005 OCC9134
 
+#include <OccMath.hxx>
 #include <ElCLib.hxx>
 #include <ElSLib.hxx>
 #include <Extrema_ExtElC.hxx>
@@ -740,7 +741,7 @@ void Extrema_ExtElCS::Perform(const gp_Hypr& C, const gp_Pln& S)
 
     if (std::abs(B) > std::abs(A))
     {
-      double          T  = -0.5 * std::log((A + B) / (B - A));
+      double          T  = -0.5 * OccMath::log((A + B) / (B - A));
       gp_Pnt          Ph = ElCLib::HyperbolaValue(T, Pos, C.MajorRadius(), C.MinorRadius());
       Extrema_POnCurv PC(T, Ph);
       myPoint1 = new NCollection_HArray1<Extrema_POnCurv>(1, 1);

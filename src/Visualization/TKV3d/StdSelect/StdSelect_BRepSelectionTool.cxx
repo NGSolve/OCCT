@@ -14,6 +14,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <StdSelect_BRepSelectionTool.hxx>
 
 #include <BRep_Tool.hxx>
@@ -1025,10 +1026,10 @@ bool StdSelect_BRepSelectionTool::GetSensitiveForCylinder(
       const gp_Cone aCone = BRepAdaptor_Surface(*aFaces[aConIndex]).Cone();
       const double  aRad1 = aCone.RefRadius();
       const double  aHeight =
-        (aRad1 != 0.0) ? aRad1 / std::abs(std::tan(aCone.SemiAngle()))
+        (aRad1 != 0.0) ? aRad1 / std::abs(OccMath::tan(aCone.SemiAngle()))
                         : aCone.Location().Distance(
                            aGeomPln->Location().Transformed(aLocSurf[aConIndex == 0 ? 1 : 0]));
-      const double aRad2 = (aRad1 != 0.0) ? 0.0 : std::tan(aCone.SemiAngle()) * aHeight;
+      const double aRad2 = (aRad1 != 0.0) ? 0.0 : OccMath::tan(aCone.SemiAngle()) * aHeight;
       gp_Trsf      aTrsf;
       aTrsf.SetTransformation(aCone.Position(), gp::XOY());
       occ::handle<Select3D_SensitiveCylinder> aSensSCyl =
@@ -1100,8 +1101,8 @@ bool StdSelect_BRepSelectionTool::GetSensitiveForCylinder(
         gp_Trsf aTrsf;
         aTrsf.SetTransformation(aCone.Position(), gp::XOY());
         const double aTriangleHeight = (aCone.SemiAngle() > 0.0)
-                                         ? aRad1 / std::tan(aCone.SemiAngle())
-                                         : aRad1 / std::tan(std::abs(aCone.SemiAngle())) - aHeight;
+                                         ? aRad1 / OccMath::tan(aCone.SemiAngle())
+                                         : aRad1 / OccMath::tan(std::abs(aCone.SemiAngle())) - aHeight;
         const double aRad2           = (aCone.SemiAngle() > 0.0)
                                          ? aRad1 * (aTriangleHeight + aHeight) / aTriangleHeight
                                          : aRad1 * aTriangleHeight / (aTriangleHeight + aHeight);

@@ -16,6 +16,7 @@
 
 //  Modified by skv - Tue Aug  1 16:29:59 2006 OCC13116
 
+#include <OccMath.hxx>
 #include <ElCLib.hxx>
 #include <gp.hxx>
 #include <gp_Circ.hxx>
@@ -71,7 +72,7 @@ static gp_Pnt2d EvalPnt2d(const gp_Vec& P, const gp_Sphere& Sp)
 
   if (std::abs(X) > Precision::PConfusion() || std::abs(Y) > Precision::PConfusion())
   {
-    double UU = std::atan2(Y, X);
+    double UU = OccMath::atan2(Y, X);
     U         = ElCLib::InPeriod(UU, 0., 2 * M_PI);
   }
   else
@@ -87,7 +88,7 @@ static gp_Pnt2d EvalPnt2d(const gp_Vec& P, const gp_Sphere& Sp)
   {
     Z = -1.;
   }
-  V = std::asin(Z);
+  V = OccMath::asin(Z);
 
   return gp_Pnt2d(U, V);
 }
@@ -170,7 +171,7 @@ void ProjLib_Sphere::Project(const gp_Circ& C)
       U += 2 * M_PI;
     }
     double Z = gp_Vec(O, C.Location()).Dot(Zs);
-    double V = std::asin(Z / mySphere.Radius());
+    double V = OccMath::asin(Z / mySphere.Radius());
     P2d1     = gp_Pnt2d(U, V);
     D2d      = gp_Dir2d((Xc ^ Yc).Dot(Xs ^ Ys), 0.);
     isDone   = true;

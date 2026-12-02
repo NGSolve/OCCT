@@ -14,6 +14,7 @@
 #ifndef _MathUtils_FunctorVector_HeaderFile
 #define _MathUtils_FunctorVector_HeaderFile
 
+#include <OccMath.hxx>
 #include <math_Vector.hxx>
 #include <math_Matrix.hxx>
 
@@ -535,7 +536,7 @@ public:
     theY                    = myA * static_cast<double>(n);
     for (int i = theX.Lower(); i <= theX.Upper(); ++i)
     {
-      theY += theX(i) * theX(i) - myA * std::cos(aTwoPi * theX(i));
+      theY += theX(i) * theX(i) - myA * OccMath::cos(aTwoPi * theX(i));
     }
     return true;
   }
@@ -549,7 +550,7 @@ public:
     constexpr double aTwoPi = 2.0 * 3.14159265358979323846;
     for (int i = theX.Lower(); i <= theX.Upper(); ++i)
     {
-      theG(i) = 2.0 * theX(i) + myA * aTwoPi * std::sin(aTwoPi * theX(i));
+      theG(i) = 2.0 * theX(i) + myA * aTwoPi * OccMath::sin(aTwoPi * theX(i));
     }
     return true;
   }
@@ -599,9 +600,9 @@ public:
     for (int i = theX.Lower(); i <= theX.Upper(); ++i)
     {
       aSumSq += theX(i) * theX(i);
-      aSumCos += std::cos(myC * theX(i));
+      aSumCos += OccMath::cos(myC * theX(i));
     }
-    theY = -myA * std::exp(-myB * std::sqrt(aSumSq / n)) - std::exp(aSumCos / n) + myA + aE;
+    theY = -myA * OccMath::exp(-myB * std::sqrt(aSumSq / n)) - OccMath::exp(aSumCos / n) + myA + aE;
     return true;
   }
 

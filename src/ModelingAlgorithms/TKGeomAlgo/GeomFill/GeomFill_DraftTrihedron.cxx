@@ -14,6 +14,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <GeomFill_DraftTrihedron.hxx>
 
 #include <Adaptor3d_Curve.hxx>
@@ -56,7 +57,7 @@ GeomFill_DraftTrihedron::GeomFill_DraftTrihedron(const gp_Vec& BiNormal, const d
 void GeomFill_DraftTrihedron::SetAngle(const double Angle)
 {
   myAngle = M_PI / 2 + Angle;
-  myCos   = std::cos(myAngle);
+  myCos   = OccMath::cos(myAngle);
 }
 
 //=================================================================================================

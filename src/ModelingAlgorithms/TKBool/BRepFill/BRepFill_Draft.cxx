@@ -14,6 +14,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <BRepFill_Draft.hxx>
 
 #include <BndLib_Add3dCurve.hxx>
@@ -340,7 +341,7 @@ void BRepFill_Draft::Perform(const occ::handle<Geom_Surface>& Surface, const boo
 
   // calculate the maximum length of the rule.
   L = Longueur(WBox, SBox, myDir, Pt);
-  L /= std::abs(std::cos(myAngle));
+  L /= std::abs(OccMath::cos(myAngle));
 
   // Construction
   Init(Surface, L, WBox);
@@ -390,7 +391,7 @@ void BRepFill_Draft::Perform(const TopoDS_Shape& StopShape, const bool KeepOutSi
 
   // calculate the maximum length of the rule.
   L = Longueur(WBox, SBox, myDir, Pt);
-  L /= std::abs(std::cos(myAngle));
+  L /= std::abs(OccMath::cos(myAngle));
 
   // surface of stop
   gp_Trsf Inv;

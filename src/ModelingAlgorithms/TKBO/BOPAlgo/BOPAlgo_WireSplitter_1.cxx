@@ -12,6 +12,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <BOPAlgo_WireEdgeSet.hxx>
 #include <BOPAlgo_WireSplitter.hxx>
 #include <BOPTools_AlgoTools2D.hxx>
@@ -772,7 +773,7 @@ double Angle2D(const TopoDS_Vertex&                 aV,
                const bool                           bIsIN,
                const occ::handle<IntTools_Context>& theContext)
 {
-  double                    aFirst, aLast, aToler, dt, aTV, aTV1, anAngle, aTX;
+  double                    aFirst, aLast, aToler, dt, aTV, anAngle, aTX;
   gp_Pnt2d                  aPV, aPV1;
   gp_Vec2d                  aV2D;
   occ::handle<Geom2d_Curve> aC2D;
@@ -802,7 +803,7 @@ double Angle2D(const TopoDS_Vertex&                 aV,
       {
         R             = 1. / R;
         double cosphi = R / (R + tol2d);
-        dt            = std::max(dt, std::acos(cosphi)); // to avoid small dt for big R.
+        dt            = std::max(dt, OccMath::acos(cosphi)); // to avoid small dt for big R.
       }
     }
   }
@@ -819,17 +820,23 @@ double Angle2D(const TopoDS_Vertex&                 aV,
     dt = aTX;
   }
 
-  if (fabs(aTV - aFirst) < fabs(aTV - aLast))
-  {
-    aTV1 = aTV + dt;
-  }
-  else
-  {
-    aTV1 = aTV - dt;
-  }
-  //
-  aGAC2D.D0(aTV1, aPV1);
+  const double aSign = (fabs(aTV - aFirst) < fabs(aTV - aLast)) ? 1. : -1.;
   aGAC2D.D0(aTV, aPV);
+  aGAC2D.D0(aTV + aSign * dt, aPV1);
+  // On a strongly curved p-curve the chord to a far point deviates from the tangent and may
+  // swap the order of edges leaving the vertex at a small angle. Shrink the step as long as
+  // the point stays outside the tolerance zone of the vertex.
+  for (int i = 0; i < 50 && aPV1.Distance(aPV) > 10. * tol2d; ++i)
+  {
+    gp_Pnt2d aPV2;
+    aGAC2D.D0(aTV + aSign * 0.5 * dt, aPV2);
+    if (aPV2.Distance(aPV) < 2. * tol2d)
+    {
+      break;
+    }
+    dt *= 0.5;
+    aPV1 = aPV2;
+  }
   //
   aV2D = bIsIN ? gp_Vec2d(aPV1, aPV) : gp_Vec2d(aPV, aPV1);
   //
@@ -1070,8 +1077,8 @@ bool RefineAngle2D(const TopoDS_Vertex&                 aV,
   for (i = 0; i < 2; ++i)
   {
     aAi = (!i) ? aA1 : (aA2 + M_PI);
-    aXi = cos(aAi);
-    aYi = sin(aAi);
+    aXi = OccMath::cos(aAi);
+    aYi = OccMath::sin(aAi);
     gp_Dir2d aDiri(aXi, aYi);
     aLi = new Geom2d_Line(aPV, aDiri);
     //

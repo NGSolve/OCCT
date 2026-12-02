@@ -11,6 +11,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <IntTools_BeanFaceIntersector.hxx>
 
 #include <BndLib_Add3dCurve.hxx>
@@ -2613,7 +2614,7 @@ static void CheckSampling(const IntTools_CurveRangeSample&         theCurveRange
   int aSamplesNb = theCurveRange.GetDepth() == 0 ? 1 : theCurveData.GetNbSample();
 
   // check
-  if ((pow((double)theCurveData.GetNbSample(), (double)(theCurveRange.GetDepth() + 1)) > dLimit)
+  if ((OccMath::pow((double)theCurveData.GetNbSample(), (double)(theCurveRange.GetDepth() + 1)) > dLimit)
       || ((DiffC / (double)aSamplesNb) < theCurveData.GetMinRange()))
   {
     bAllowSamplingC = false;
@@ -2621,7 +2622,7 @@ static void CheckSampling(const IntTools_CurveRangeSample&         theCurveRange
 
   aSamplesNb = theSurfaceRange.GetDepthU() == 0 ? 1 : theSurfaceData.GetNbSampleU();
 
-  if ((pow((double)theSurfaceData.GetNbSampleU(), (double)(theSurfaceRange.GetDepthU() + 1))
+  if ((OccMath::pow((double)theSurfaceData.GetNbSampleU(), (double)(theSurfaceRange.GetDepthU() + 1))
        > dLimit)
       || ((DiffU / (double)aSamplesNb) < theSurfaceData.GetMinRangeU()))
   {
@@ -2630,7 +2631,7 @@ static void CheckSampling(const IntTools_CurveRangeSample&         theCurveRange
 
   aSamplesNb = theSurfaceRange.GetDepthV() == 0 ? 1 : theSurfaceData.GetNbSampleV();
 
-  if ((pow((double)theSurfaceData.GetNbSampleV(), (double)(theSurfaceRange.GetDepthV() + 1))
+  if ((OccMath::pow((double)theSurfaceData.GetNbSampleV(), (double)(theSurfaceRange.GetDepthV() + 1))
        > dLimit)
       || ((DiffV / (double)aSamplesNb) < theSurfaceData.GetMinRangeV()))
   {

@@ -13,6 +13,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <AIS_LightSource.hxx>
 
 #include <AIS_InteractiveContext.hxx>
@@ -807,7 +808,7 @@ void AIS_LightSource::computeSpot(const occ::handle<Prs3d_Presentation>& thePrs,
   if (theMode == 0 && myToDisplayRange)
   {
     const float  aHalfAngle = myLightSource->Angle() / 2.0f;
-    const double aRadius    = aDistance * std::tan(aHalfAngle);
+    const double aRadius    = aDistance * OccMath::tan(aHalfAngle);
     gp_Ax3       aSystem(aLightPos + aLightDir.XYZ() * aDistance, -aLightDir);
     gp_Trsf      aTrsfCone;
     aTrsfCone.SetTransformation(aSystem, gp_Ax3());

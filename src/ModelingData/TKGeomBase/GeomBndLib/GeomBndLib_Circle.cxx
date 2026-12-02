@@ -11,6 +11,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <GeomBndLib_Circle.hxx>
 
 #include <ElCLib.hxx>
@@ -79,7 +80,7 @@ Bnd_Box GeomBndLib_Circle::Box(const gp_Circ& theCirc, double theU1, double theU
     double aTExtrMin;
     if (std::abs(aXk) > gp::Resolution())
     {
-      aTExtrMin = std::atan(aYk / aXk);
+      aTExtrMin = OccMath::atan(aYk / aXk);
       aTExtrMin = ElCLib::InPeriod(aTExtrMin, 0., 2. * M_PI);
     }
     else
@@ -88,8 +89,8 @@ Bnd_Box GeomBndLib_Circle::Box(const gp_Circ& theCirc, double theU1, double theU
     }
     double aTExtrMax = aTExtrMin <= M_PI ? aTExtrMin + M_PI : aTExtrMin - M_PI;
 
-    double aValMin = aR * std::cos(aTExtrMin) * aXk + aR * std::sin(aTExtrMin) * aYk + aO.Coord(k);
-    double aValMax = aR * std::cos(aTExtrMax) * aXk + aR * std::sin(aTExtrMax) * aYk + aO.Coord(k);
+    double aValMin = aR * OccMath::cos(aTExtrMin) * aXk + aR * OccMath::sin(aTExtrMin) * aYk + aO.Coord(k);
+    double aValMax = aR * OccMath::cos(aTExtrMax) * aXk + aR * OccMath::sin(aTExtrMax) * aYk + aO.Coord(k);
     if (aValMin > aValMax)
     {
       std::swap(aValMin, aValMax);

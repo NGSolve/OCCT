@@ -13,6 +13,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <OpenGl_View.hxx>
 
 #include <Graphic3d_TextureParams.hxx>
@@ -325,8 +326,8 @@ void buildTextureTransform(const occ::handle<Graphic3d_TextureParams>& theParams
 
   // Apply rotation
   const float aAngle = -theParams->Rotation() * static_cast<float>(M_PI / 180.0);
-  const float aSin   = std::sin(aAngle);
-  const float aCos   = std::cos(aAngle);
+  const float aSin   = OccMath::sin(aAngle);
+  const float aCos   = OccMath::cos(aAngle);
 
   BVH_Mat4f aRotationMat;
   aRotationMat.SetValue(0, 0, aCos);
@@ -2173,7 +2174,7 @@ void OpenGl_View::updatePerspCameraPT(const NCollection_Mat4<float>& theOrientat
 
   myEyeSide = NCollection_Vec3<float>::Cross(anEyeViewMono, myEyeVert);
 
-  const double aScaleY = tan(myCamera->FOVy() / 360 * M_PI);
+  const double aScaleY = OccMath::tan(myCamera->FOVy() / 360 * M_PI);
   const double aScaleX = theWinSizeX * aScaleY / theWinSizeY;
 
   myEyeSize = NCollection_Vec2<float>(static_cast<float>(aScaleX), static_cast<float>(aScaleY));

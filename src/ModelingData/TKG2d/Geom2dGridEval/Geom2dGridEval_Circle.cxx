@@ -11,6 +11,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <Geom2dGridEval_Circle.hxx>
 
 #include <gp_Circ2d.hxx>
@@ -48,8 +49,8 @@ NCollection_Array1<gp_Pnt2d> Geom2dGridEval_Circle::EvaluateGrid(
   for (int i = theParams.Lower(); i <= theParams.Upper(); ++i)
   {
     const double u    = theParams.Value(i);
-    const double cosU = std::cos(u);
-    const double sinU = std::sin(u);
+    const double cosU = OccMath::cos(u);
+    const double sinU = OccMath::sin(u);
 
     aResult.SetValue(i - theParams.Lower() + 1,
                      gp_Pnt2d(aCX + aRadius * (cosU * aXX + sinU * aYX),
@@ -87,8 +88,8 @@ NCollection_Array1<Geom2dGridEval::CurveD1> Geom2dGridEval_Circle::EvaluateGridD
   for (int i = theParams.Lower(); i <= theParams.Upper(); ++i)
   {
     const double u    = theParams.Value(i);
-    const double cosU = std::cos(u);
-    const double sinU = std::sin(u);
+    const double cosU = OccMath::cos(u);
+    const double sinU = OccMath::sin(u);
 
     // P = C + R * (cos(u) * X + sin(u) * Y)
     // D1 = R * (-sin(u) * X + cos(u) * Y)
@@ -129,8 +130,8 @@ NCollection_Array1<Geom2dGridEval::CurveD2> Geom2dGridEval_Circle::EvaluateGridD
   for (int i = theParams.Lower(); i <= theParams.Upper(); ++i)
   {
     const double u    = theParams.Value(i);
-    const double cosU = std::cos(u);
-    const double sinU = std::sin(u);
+    const double cosU = OccMath::cos(u);
+    const double sinU = OccMath::sin(u);
 
     // P = C + R * (cos(u) * X + sin(u) * Y)
     // D1 = R * (-sin(u) * X + cos(u) * Y)
@@ -173,8 +174,8 @@ NCollection_Array1<Geom2dGridEval::CurveD3> Geom2dGridEval_Circle::EvaluateGridD
   for (int i = theParams.Lower(); i <= theParams.Upper(); ++i)
   {
     const double u    = theParams.Value(i);
-    const double cosU = std::cos(u);
-    const double sinU = std::sin(u);
+    const double cosU = OccMath::cos(u);
+    const double sinU = OccMath::sin(u);
 
     // P = C + R * (cos(u) * X + sin(u) * Y)
     // D1 = R * (-sin(u) * X + cos(u) * Y)
@@ -224,8 +225,8 @@ NCollection_Array1<gp_Vec2d> Geom2dGridEval_Circle::EvaluateGridDN(
   for (int i = theParams.Lower(); i <= theParams.Upper(); ++i)
   {
     const double u    = theParams.Value(i);
-    const double cosU = std::cos(u);
-    const double sinU = std::sin(u);
+    const double cosU = OccMath::cos(u);
+    const double sinU = OccMath::sin(u);
 
     double aCoeffX, aCoeffY;
     switch (aPhase)

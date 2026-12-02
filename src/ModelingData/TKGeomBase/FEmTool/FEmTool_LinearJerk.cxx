@@ -14,6 +14,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <FEmTool_ElementsOfRefMatrix.hxx>
 #include <FEmTool_LinearJerk.hxx>
 #include <math.hxx>
@@ -106,7 +107,7 @@ double FEmTool_LinearJerk::Value()
 
   NCollection_Array2<double> NewCoeff(1, NbDim, 0, deg);
 
-  double coeff = (myLast - myFirst) / 2., cteh3 = 2. / std::pow(coeff, 5), mfact, Jline;
+  double coeff = (myLast - myFirst) / 2., cteh3 = 2. / OccMath::pow(coeff, 5), mfact, Jline;
 
   int k1;
 
@@ -115,7 +116,7 @@ double FEmTool_LinearJerk::Value()
   for (i = 0; i <= degH; i++)
   {
     k1    = (i <= myOrder) ? i : i - myOrder - 1;
-    mfact = std::pow(coeff, k1);
+    mfact = OccMath::pow(coeff, k1);
     for (dim = 1; dim <= NbDim; dim++)
     {
       NewCoeff(dim, i) = myCoeff->Value(j0 + i, dim) * mfact;
@@ -173,7 +174,7 @@ void FEmTool_LinearJerk::Hessian(const int Dimension1, const int Dimension2, mat
   int deg  = std::min(RefMatrix.UpperRow(), H.RowNumber() - 1),
       degH = std::min(2 * myOrder + 1, deg);
 
-  double coeff = (myLast - myFirst) / 2., cteh3 = 2. / std::pow(coeff, 5), mfact;
+  double coeff = (myLast - myFirst) / 2., cteh3 = 2. / OccMath::pow(coeff, 5), mfact;
   int    k1, k2, i, j, i0 = H.LowerRow(), j0 = H.LowerCol(), i1, j1;
 
   H.Init(0.);
@@ -182,13 +183,13 @@ void FEmTool_LinearJerk::Hessian(const int Dimension1, const int Dimension2, mat
   for (i = 0; i <= degH; i++)
   {
     k1    = (i <= myOrder) ? i : i - myOrder - 1;
-    mfact = std::pow(coeff, k1) * cteh3;
+    mfact = OccMath::pow(coeff, k1) * cteh3;
     // Hermite*Hermite part of matrix
     j1 = j0 + i;
     for (j = i; j <= degH; j++)
     {
       k2        = (j <= myOrder) ? j : j - myOrder - 1;
-      H(i1, j1) = mfact * std::pow(coeff, k2) * RefMatrix(i, j);
+      H(i1, j1) = mfact * OccMath::pow(coeff, k2) * RefMatrix(i, j);
       if (i != j)
       {
         H(j1, i1) = H(i1, j1);

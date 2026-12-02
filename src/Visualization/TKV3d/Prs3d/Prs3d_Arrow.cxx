@@ -12,6 +12,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <Prs3d_Arrow.hxx>
 
 #include <gp_Ax3.hxx>
@@ -72,11 +73,11 @@ occ::handle<Graphic3d_ArrayOfSegments> Prs3d_Arrow::DrawSegments(const gp_Pnt& t
   const gp_XYZ anXYZj = theDir.XYZ().Crossed(anXYZi.XYZ());
   aSegments->AddVertex(theLocation);
 
-  const double Tg = std::tan(theAngle);
+  const double Tg = OccMath::tan(theAngle);
   for (int aVertIter = 1; aVertIter <= theNbSegments; ++aVertIter)
   {
-    const double aCos = std::cos(2.0 * M_PI / theNbSegments * (aVertIter - 1));
-    const double aSin = std::sin(2.0 * M_PI / theNbSegments * (aVertIter - 1));
+    const double aCos = OccMath::cos(2.0 * M_PI / theNbSegments * (aVertIter - 1));
+    const double aSin = OccMath::sin(2.0 * M_PI / theNbSegments * (aVertIter - 1));
 
     const gp_Pnt pp(aC.X() + (aCos * anXYZi.X() + aSin * anXYZj.X()) * theLength * Tg,
                     aC.Y() + (aCos * anXYZi.Y() + aSin * anXYZj.Y()) * theLength * Tg,

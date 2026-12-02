@@ -14,6 +14,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <gce_MakeCone.hxx>
 #include <gp.hxx>
 #include <gp_Ax1.hxx>
@@ -77,7 +78,7 @@ gce_MakeCone::gce_MakeCone(const gp_Pnt& P1, const gp_Pnt& P2, const gp_Pnt& P3,
   double Dist3  = L1.Distance(P3);
   double Dist4  = L1.Distance(P4);
   double DifRad = Dist3 - Dist4;
-  double angle  = std::abs(std::atan(DifRad / (Dist13 - Dist14)));
+  double angle  = std::abs(OccMath::atan(DifRad / (Dist13 - Dist14)));
   if (std::abs(M_PI / 2. - angle) < gp::Resolution() || std::abs(angle) < gp::Resolution())
   {
     TheError = gce_NullRadius;
@@ -144,8 +145,8 @@ gce_MakeCone::gce_MakeCone(const gp_Cone& Cone, const gp_Pnt& P)
   const gp_XYZ aVecToPoint = P.XYZ() - Cone.Location().XYZ();
   const double aVParam     = aVecToPoint.Dot(Cone.Axis().Direction().XYZ());
   const double aRadius     = gp_Lin(Cone.Axis()).Distance(P);
-  const double aTan        = std::tan(Cone.SemiAngle());
-  const double aCos        = std::cos(Cone.SemiAngle());
+  const double aTan        = OccMath::tan(Cone.SemiAngle());
+  const double aCos        = OccMath::cos(Cone.SemiAngle());
 
   const double aCandidate1 = aRadius - aVParam * aTan;
   const double aCandidate2 = -aRadius - aVParam * aTan;
@@ -194,7 +195,7 @@ gce_MakeCone::gce_MakeCone(const gp_Cone& Cone, const double Dist)
 {
   // gp_Cone keeps |SemiAngle| in ]gp::Resolution(), PI/2 - gp::Resolution()[,
   // thus aCos is expected to be positive and not too small.
-  const double aCos = std::cos(Cone.SemiAngle());
+  const double aCos = OccMath::cos(Cone.SemiAngle());
   if (std::abs(aCos) <= gp::Resolution())
   {
     TheError = gce_NullAngle;
@@ -247,7 +248,7 @@ gce_MakeCone::gce_MakeCone(const gp_Pnt& P1, const gp_Pnt& P2, const double R1, 
     }
     else
     {
-      double Angle = std::abs(atan((R1 - R2) / dist));
+      double Angle = std::abs(OccMath::atan((R1 - R2) / dist));
       if (std::abs(M_PI / 2. - Angle) < gp::Resolution() || std::abs(Angle) < gp::Resolution())
       {
         TheError = gce_NullAngle;

@@ -14,6 +14,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <Adaptor3d_Surface.hxx>
 #include <ChFiDS_SurfData.hxx>
 #include <ChFiKPart_ComputeData.hxx>
@@ -123,7 +124,7 @@ bool ChFiKPart_MakeFillet(TopOpeBRepDS_DataStructure&         DStr,
     ddc.Reverse();
   }
   double Ang    = ddp.Angle(ddc);
-  double Rabio  = Radius / std::tan(Ang / 2);
+  double Rabio  = Radius / OccMath::tan(Ang / 2);
   double Maxrad = cPln.Distance(Pv);
   double Rad;
   bool   dedans = Dx.Dot(Dc) <= 0.;

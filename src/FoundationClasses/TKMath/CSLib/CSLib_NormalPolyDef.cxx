@@ -14,6 +14,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <CSLib_NormalPolyDef.hxx>
 #include <PLib.hxx>
 
@@ -37,8 +38,8 @@ bool CSLib_NormalPolyDef::Value(const double theX, double& theF)
 {
   theF = 0.0;
 
-  const double aCos = std::cos(theX);
-  const double aSin = std::sin(theX);
+  const double aCos = OccMath::cos(theX);
+  const double aSin = OccMath::sin(theX);
 
   // At singular points (cos or sin near zero), return zero to avoid numerical instability.
   if (std::abs(aCos) <= RealSmall() || std::abs(aSin) <= RealSmall())
@@ -49,7 +50,7 @@ bool CSLib_NormalPolyDef::Value(const double theX, double& theF)
   // Evaluate the polynomial: F(X) = Sum_{i=0}^{k0} C(k0,i) * cos^i(X) * sin^(k0-i)(X) * li(i)
   for (int i = 0; i <= myK0; ++i)
   {
-    theF += PLib::Bin(myK0, i) * std::pow(aCos, i) * std::pow(aSin, myK0 - i) * myTABli(i);
+    theF += PLib::Bin(myK0, i) * OccMath::pow(aCos, i) * OccMath::pow(aSin, myK0 - i) * myTABli(i);
   }
 
   return true;
@@ -61,8 +62,8 @@ bool CSLib_NormalPolyDef::Derivative(const double theX, double& theD)
 {
   theD = 0.0;
 
-  const double aCos = std::cos(theX);
-  const double aSin = std::sin(theX);
+  const double aCos = OccMath::cos(theX);
+  const double aSin = OccMath::sin(theX);
 
   // At singular points, return zero derivative.
   if (std::abs(aCos) <= RealSmall() || std::abs(aSin) <= RealSmall())
@@ -74,7 +75,7 @@ bool CSLib_NormalPolyDef::Derivative(const double theX, double& theD)
   // dF/dX = Sum_{i=0}^{k0} C(k0,i) * cos^(i-1)(X) * sin^(k0-i-1)(X) * (k0*cos^2(X) - i) * li(i)
   for (int i = 0; i <= myK0; ++i)
   {
-    theD += PLib::Bin(myK0, i) * std::pow(aCos, i - 1) * std::pow(aSin, myK0 - i - 1)
+    theD += PLib::Bin(myK0, i) * OccMath::pow(aCos, i - 1) * OccMath::pow(aSin, myK0 - i - 1)
             * (myK0 * aCos * aCos - i) * myTABli(i);
   }
 
@@ -88,8 +89,8 @@ bool CSLib_NormalPolyDef::Values(const double theX, double& theF, double& theD)
   theF = 0.0;
   theD = 0.0;
 
-  const double aCos = std::cos(theX);
-  const double aSin = std::sin(theX);
+  const double aCos = OccMath::cos(theX);
+  const double aSin = OccMath::sin(theX);
 
   // At singular points, return zeros.
   if (std::abs(aCos) <= RealSmall() || std::abs(aSin) <= RealSmall())
@@ -103,8 +104,8 @@ bool CSLib_NormalPolyDef::Values(const double theX, double& theF, double& theD)
     const double aBinCoeff = PLib::Bin(myK0, i);
     const double aLiCoeff  = myTABli(i);
 
-    theF += aBinCoeff * std::pow(aCos, i) * std::pow(aSin, myK0 - i) * aLiCoeff;
-    theD += aBinCoeff * std::pow(aCos, i - 1) * std::pow(aSin, myK0 - i - 1)
+    theF += aBinCoeff * OccMath::pow(aCos, i) * OccMath::pow(aSin, myK0 - i) * aLiCoeff;
+    theD += aBinCoeff * OccMath::pow(aCos, i - 1) * OccMath::pow(aSin, myK0 - i - 1)
             * (myK0 * aCos * aCos - i) * aLiCoeff;
   }
 

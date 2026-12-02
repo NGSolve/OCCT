@@ -12,6 +12,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <BndLib.hxx>
 
 #include <Bnd_Box.hxx>
@@ -88,10 +89,10 @@ void Compute(const double     theP1,
 
   // One places already both ends
   double aCn1, aSn1, aCn2, aSn2;
-  aCn1 = std::cos(aTeta1);
-  aSn1 = std::sin(aTeta1);
-  aCn2 = std::cos(aTeta2);
-  aSn2 = std::sin(aTeta2);
+  aCn1 = OccMath::cos(aTeta1);
+  aSn1 = OccMath::sin(aTeta1);
+  aCn2 = OccMath::cos(aTeta2);
+  aSn2 = OccMath::sin(aTeta2);
   theB.Add(PointType(theO.Coord() + theRa * aCn1 * theXd.Coord() + theRb * aSn1 * theYd.Coord()));
   theB.Add(PointType(theO.Coord() + theRa * aCn2 * theXd.Coord() + theRb * aSn2 * theYd.Coord()));
 
@@ -105,7 +106,7 @@ void Compute(const double     theP1,
   else
   {
     // Main radiuses to take into account the arrow
-    double aTc = std::cos(aDelta / 2);
+    double aTc = OccMath::cos(aDelta / 2);
     aRam       = theRa / aTc;
     aRbm       = theRb / aTc;
   }
@@ -502,7 +503,7 @@ void BndLib::Add(const gp_Circ& C, const double U1, const double U2, const doubl
   double xmin, xmax, txmin, txmax;
   if (std::abs(Xd.X()) > gp::Resolution())
   {
-    txmin = std::atan(Yd.X() / Xd.X());
+    txmin = OccMath::atan(Yd.X() / Xd.X());
     txmin = ElCLib::InPeriod(txmin, 0., 2. * M_PI);
   }
   else
@@ -510,8 +511,8 @@ void BndLib::Add(const gp_Circ& C, const double U1, const double U2, const doubl
     txmin = M_PI / 2.;
   }
   txmax = txmin <= M_PI ? txmin + M_PI : txmin - M_PI;
-  xmin  = R * std::cos(txmin) * Xd.X() + R * std::sin(txmin) * Yd.X() + O.X();
-  xmax  = R * std::cos(txmax) * Xd.X() + R * std::sin(txmax) * Yd.X() + O.X();
+  xmin  = R * OccMath::cos(txmin) * Xd.X() + R * OccMath::sin(txmin) * Yd.X() + O.X();
+  xmax  = R * OccMath::cos(txmax) * Xd.X() + R * OccMath::sin(txmax) * Yd.X() + O.X();
   if (xmin > xmax)
   {
     tt    = xmin;
@@ -525,7 +526,7 @@ void BndLib::Add(const gp_Circ& C, const double U1, const double U2, const doubl
   double ymin, ymax, tymin, tymax;
   if (std::abs(Xd.Y()) > gp::Resolution())
   {
-    tymin = std::atan(Yd.Y() / Xd.Y());
+    tymin = OccMath::atan(Yd.Y() / Xd.Y());
     tymin = ElCLib::InPeriod(tymin, 0., 2. * M_PI);
   }
   else
@@ -533,8 +534,8 @@ void BndLib::Add(const gp_Circ& C, const double U1, const double U2, const doubl
     tymin = M_PI / 2.;
   }
   tymax = tymin <= M_PI ? tymin + M_PI : tymin - M_PI;
-  ymin  = R * std::cos(tymin) * Xd.Y() + R * std::sin(tymin) * Yd.Y() + O.Y();
-  ymax  = R * std::cos(tymax) * Xd.Y() + R * std::sin(tymax) * Yd.Y() + O.Y();
+  ymin  = R * OccMath::cos(tymin) * Xd.Y() + R * OccMath::sin(tymin) * Yd.Y() + O.Y();
+  ymax  = R * OccMath::cos(tymax) * Xd.Y() + R * OccMath::sin(tymax) * Yd.Y() + O.Y();
   if (ymin > ymax)
   {
     tt    = ymin;
@@ -548,7 +549,7 @@ void BndLib::Add(const gp_Circ& C, const double U1, const double U2, const doubl
   double zmin, zmax, tzmin, tzmax;
   if (std::abs(Xd.Z()) > gp::Resolution())
   {
-    tzmin = std::atan(Yd.Z() / Xd.Z());
+    tzmin = OccMath::atan(Yd.Z() / Xd.Z());
     tzmin = ElCLib::InPeriod(tzmin, 0., 2. * M_PI);
   }
   else
@@ -556,8 +557,8 @@ void BndLib::Add(const gp_Circ& C, const double U1, const double U2, const doubl
     tzmin = M_PI / 2.;
   }
   tzmax = tzmin <= M_PI ? tzmin + M_PI : tzmin - M_PI;
-  zmin  = R * std::cos(tzmin) * Xd.Z() + R * std::sin(tzmin) * Yd.Z() + O.Z();
-  zmax  = R * std::cos(tzmax) * Xd.Z() + R * std::sin(tzmax) * Yd.Z() + O.Z();
+  zmin  = R * OccMath::cos(tzmin) * Xd.Z() + R * OccMath::sin(tzmin) * Yd.Z() + O.Z();
+  zmax  = R * OccMath::cos(tzmax) * Xd.Z() + R * OccMath::sin(tzmax) * Yd.Z() + O.Z();
   if (zmin > zmax)
   {
     tt    = zmin;
@@ -691,7 +692,7 @@ void BndLib::Add(const gp_Elips& C, const double U1, const double U2, const doub
   double xmin, xmax, txmin, txmax;
   if (std::abs(Xd.X()) > gp::Resolution())
   {
-    txmin = std::atan((MinR * Yd.X()) / (MajR * Xd.X()));
+    txmin = OccMath::atan((MinR * Yd.X()) / (MajR * Xd.X()));
     txmin = ElCLib::InPeriod(txmin, 0., 2. * M_PI);
   }
   else
@@ -699,8 +700,8 @@ void BndLib::Add(const gp_Elips& C, const double U1, const double U2, const doub
     txmin = M_PI / 2.;
   }
   txmax = txmin <= M_PI ? txmin + M_PI : txmin - M_PI;
-  xmin  = MajR * std::cos(txmin) * Xd.X() + MinR * std::sin(txmin) * Yd.X() + O.X();
-  xmax  = MajR * std::cos(txmax) * Xd.X() + MinR * std::sin(txmax) * Yd.X() + O.X();
+  xmin  = MajR * OccMath::cos(txmin) * Xd.X() + MinR * OccMath::sin(txmin) * Yd.X() + O.X();
+  xmax  = MajR * OccMath::cos(txmax) * Xd.X() + MinR * OccMath::sin(txmax) * Yd.X() + O.X();
   if (xmin > xmax)
   {
     tt    = xmin;
@@ -714,7 +715,7 @@ void BndLib::Add(const gp_Elips& C, const double U1, const double U2, const doub
   double ymin, ymax, tymin, tymax;
   if (std::abs(Xd.Y()) > gp::Resolution())
   {
-    tymin = std::atan((MinR * Yd.Y()) / (MajR * Xd.Y()));
+    tymin = OccMath::atan((MinR * Yd.Y()) / (MajR * Xd.Y()));
     tymin = ElCLib::InPeriod(tymin, 0., 2. * M_PI);
   }
   else
@@ -722,8 +723,8 @@ void BndLib::Add(const gp_Elips& C, const double U1, const double U2, const doub
     tymin = M_PI / 2.;
   }
   tymax = tymin <= M_PI ? tymin + M_PI : tymin - M_PI;
-  ymin  = MajR * std::cos(tymin) * Xd.Y() + MinR * std::sin(tymin) * Yd.Y() + O.Y();
-  ymax  = MajR * std::cos(tymax) * Xd.Y() + MinR * std::sin(tymax) * Yd.Y() + O.Y();
+  ymin  = MajR * OccMath::cos(tymin) * Xd.Y() + MinR * OccMath::sin(tymin) * Yd.Y() + O.Y();
+  ymax  = MajR * OccMath::cos(tymax) * Xd.Y() + MinR * OccMath::sin(tymax) * Yd.Y() + O.Y();
   if (ymin > ymax)
   {
     tt    = ymin;
@@ -737,7 +738,7 @@ void BndLib::Add(const gp_Elips& C, const double U1, const double U2, const doub
   double zmin, zmax, tzmin, tzmax;
   if (std::abs(Xd.Z()) > gp::Resolution())
   {
-    tzmin = std::atan((MinR * Yd.Z()) / (MajR * Xd.Z()));
+    tzmin = OccMath::atan((MinR * Yd.Z()) / (MajR * Xd.Z()));
     tzmin = ElCLib::InPeriod(tzmin, 0., 2. * M_PI);
   }
   else
@@ -745,8 +746,8 @@ void BndLib::Add(const gp_Elips& C, const double U1, const double U2, const doub
     tzmin = M_PI / 2.;
   }
   tzmax = tzmin <= M_PI ? tzmin + M_PI : tzmin - M_PI;
-  zmin  = MajR * std::cos(tzmin) * Xd.Z() + MinR * std::sin(tzmin) * Yd.Z() + O.Z();
-  zmax  = MajR * std::cos(tzmax) * Xd.Z() + MinR * std::sin(tzmax) * Yd.Z() + O.Z();
+  zmin  = MajR * OccMath::cos(tzmin) * Xd.Z() + MinR * OccMath::sin(tzmin) * Yd.Z() + O.Z();
+  zmax  = MajR * OccMath::cos(tzmax) * Xd.Z() + MinR * OccMath::sin(tzmax) * Yd.Z() + O.Z();
   if (zmin > zmax)
   {
     tt    = zmin;
@@ -1433,7 +1434,7 @@ static void computeDegeneratedTorus(const gp_Torus& theTorus,
   aZmin  = aP.Z() - aRi;
   aZmax  = aP.Z() + aRi;
 
-  double aPhi = std::acos(-aRa / aRi);
+  double aPhi = OccMath::acos(-aRa / aRi);
 
   constexpr double anUper = 2. * M_PI - Precision::PConfusion();
   double           aVper  = 2. * aPhi - Precision::PConfusion();
@@ -1683,7 +1684,7 @@ int ComputeBox(const gp_Hypr& aHypr, const double aT1, const double aT2, Bnd_Box
     }
     //
     aCf = aBAM / aABP;
-    aT3 = 0.5 * std::log(aCf);
+    aT3 = 0.5 * OccMath::log(aCf);
     //
     if (aT3 < aT1 || aT3 > aT2)
     {

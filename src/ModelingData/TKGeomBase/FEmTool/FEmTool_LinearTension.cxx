@@ -14,6 +14,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <FEmTool_ElementsOfRefMatrix.hxx>
 #include <FEmTool_LinearTension.hxx>
 #include <math.hxx>
@@ -113,7 +114,7 @@ double FEmTool_LinearTension::Value()
   for (i = 0; i <= degH; i++)
   {
     k1    = (i <= myOrder) ? i : i - myOrder - 1;
-    mfact = std::pow(coeff, k1);
+    mfact = OccMath::pow(coeff, k1);
     for (dim = 1; dim <= NbDim; dim++)
     {
       NewCoeff(dim, i) = myCoeff->Value(j0 + i, dim) * mfact;
@@ -176,13 +177,13 @@ void FEmTool_LinearTension::Hessian(const int Dimension1, const int Dimension2, 
   for (i = 0; i <= degH; i++)
   {
     k1    = (i <= myOrder) ? i : i - myOrder - 1;
-    mfact = std::pow(coeff, k1) * cteh3;
+    mfact = OccMath::pow(coeff, k1) * cteh3;
     // Hermite*Hermite part of matrix
     j1 = j0 + i;
     for (j = i; j <= degH; j++)
     {
       k2        = (j <= myOrder) ? j : j - myOrder - 1;
-      H(i1, j1) = mfact * std::pow(coeff, k2) * RefMatrix(i, j);
+      H(i1, j1) = mfact * OccMath::pow(coeff, k2) * RefMatrix(i, j);
       if (i != j)
       {
         H(j1, i1) = H(i1, j1);

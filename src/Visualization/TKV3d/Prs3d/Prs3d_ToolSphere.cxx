@@ -13,6 +13,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <Prs3d_ToolSphere.hxx>
 
 #include <Graphic3d_ArrayOfTriangles.hxx>
@@ -37,9 +38,9 @@ gp_Pnt Prs3d_ToolSphere::Vertex(const double theU, const double theV) const
 {
   const double aU = theU * M_PI * 2.0;
   const double aV = theV * M_PI;
-  return gp_Pnt(myRadius * std::cos(aU) * std::sin(aV),
-                -myRadius * std::sin(aU) * std::sin(aV),
-                myRadius * std::cos(aV));
+  return gp_Pnt(myRadius * OccMath::cos(aU) * OccMath::sin(aV),
+                -myRadius * OccMath::sin(aU) * OccMath::sin(aV),
+                myRadius * OccMath::cos(aV));
 }
 
 //=================================================================================================
@@ -48,7 +49,7 @@ gp_Dir Prs3d_ToolSphere::Normal(const double theU, const double theV) const
 {
   const double aU = theU * M_PI * 2.0;
   const double aV = theV * M_PI;
-  return gp_Dir(std::cos(aU) * std::sin(aV), -std::sin(aU) * std::sin(aV), std::cos(aV));
+  return gp_Dir(OccMath::cos(aU) * OccMath::sin(aV), -OccMath::sin(aU) * OccMath::sin(aV), OccMath::cos(aV));
 }
 
 //=================================================================================================

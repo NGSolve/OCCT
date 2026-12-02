@@ -37,6 +37,7 @@
 //--       be carried out.
 //----------------------------------------------------------------------
 
+#include <OccMath.hxx>
 #include <algorithm>
 
 #include <ElSLib.hxx>
@@ -114,7 +115,7 @@ void IntAna_Curve::SetConeQuadValues(const gp_Cone& Cone,
   RCyl = Cone.RefRadius();
 
   Angle               = Cone.SemiAngle();
-  double UnSurTgAngle = 1.0 / (std::tan(Cone.SemiAngle()));
+  double UnSurTgAngle = 1.0 / (OccMath::tan(Cone.SemiAngle()));
 
   typequadric = GeomAbs_Cone;
 
@@ -319,10 +320,10 @@ void IntAna_Curve::InternalUVValue(const double theta,
     SecondSolution = TakeZPositive;
   }
   //
-  cost                = std::cos(Theta);
-  sint                = std::sin(Theta);
-  const double aSin2t = std::sin(Theta + Theta);
-  const double aCos2t = std::cos(Theta + Theta);
+  cost                = OccMath::cos(Theta);
+  sint                = OccMath::sin(Theta);
+  const double aSin2t = OccMath::sin(Theta + Theta);
+  const double aCos2t = OccMath::cos(Theta + Theta);
 
   A =
     Z2Cte + sint * (Z2Sin + sint * Z2SinSin) + cost * (Z2Cos + cost * Z2CosCos) + Z2CosSin * aSin2t;
@@ -554,7 +555,7 @@ gp_Pnt IntAna_Curve::InternalValue(const double U, const double _V) const
       //--               Z = (V-RCyl) / std::tan(SemiAngle)--
       //------------------------------------------------
       //-- Angle Vaut Cone.SemiAngle()
-      return (ElSLib::ConeValue(U, (V - RCyl) / std::sin(Angle), Ax3, RCyl, Angle));
+      return (ElSLib::ConeValue(U, (V - RCyl) / OccMath::sin(Angle), Ax3, RCyl, Angle));
     }
     break;
 

@@ -14,6 +14,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <DsgPrs_SymmetricPresentation.hxx>
 #include <ElCLib.hxx>
 #include <gce_MakeLin.hxx>
@@ -53,7 +54,7 @@ void DsgPrs_SymmetricPresentation::Add(const occ::handle<Prs3d_Presentation>& aP
   gp_Pnt ProjOffsetPoint = ElCLib::Value(ElCLib::Parameter(aAxis, OffsetPoint), aAxis);
   gp_Pnt PjAttachPnt1    = ElCLib::Value(ElCLib::Parameter(aAxis, AttachmentPoint1), aAxis);
   gp_Dir aDirectionAxis  = aAxis.Direction();
-  double h = fabs(ProjOffsetPoint.Distance(PjAttachPnt1) / cos(aDirectionAxis.Angle(aDirection1)));
+  double h = fabs(ProjOffsetPoint.Distance(PjAttachPnt1) / OccMath::cos(aDirectionAxis.Angle(aDirection1)));
 
   gp_Vec VL1(aDirection1);
   gp_Vec VLa(PjAttachPnt1, ProjOffsetPoint);
@@ -215,7 +216,7 @@ void DsgPrs_SymmetricPresentation::Add(const occ::handle<Prs3d_Presentation>& aP
 
     //==== PROCESSING OF CALL 1 =====
     alpha = aDirectionAxis.Angle(aDirection1);
-    b     = (coeff * D1) / sin(alpha);
+    b     = (coeff * D1) / OccMath::sin(alpha);
     gp_Vec Vpint(AttachmentPoint1, P1Previous);
     pint = AttachmentPoint1.Translated(Vpint.Divided(Vpint.Magnitude()).Multiplied(b));
 
@@ -303,7 +304,7 @@ void DsgPrs_SymmetricPresentation::Add(const occ::handle<Prs3d_Presentation>& aP
 
     //==== PROCESSING OF CALL 1 =====
     alpha = aDirectionAxis.Angle(aDirection1);
-    b     = (coeff * D1) / sin(alpha);
+    b     = (coeff * D1) / OccMath::sin(alpha);
     gp_Vec Vpint(AttachmentPoint1, P1Previous);
     pint = AttachmentPoint1.Translated(Vpint.Divided(Vpint.Magnitude()).Multiplied(b));
 

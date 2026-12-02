@@ -14,6 +14,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <Adaptor2d_Curve2d.hxx>
 #include <Blend_Point.hxx>
 #include <BlendFunc.hxx>
@@ -403,7 +404,7 @@ bool BRepBlend_SurfRstConstRad::IsSolution(const math_Vector& Sol, const double 
       Sina = -Sina; // nplan is changed to -nplan
     }
 
-    Angle = std::acos(Cosa);
+    Angle = OccMath::acos(Cosa);
     if (Sina < 0.)
     {
       Angle = 2. * M_PI - Angle;

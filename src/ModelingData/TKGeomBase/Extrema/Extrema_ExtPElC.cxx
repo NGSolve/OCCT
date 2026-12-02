@@ -12,6 +12,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <ElCLib.hxx>
 #include <Extrema_ExtPElC.hxx>
 #include <Extrema_POnCurv.hxx>
@@ -361,7 +362,7 @@ Method:
     Vs = Sol.Value(NoSol);
     if (Vs > 0.)
     {
-      Us = std::log(Vs);
+      Us = OccMath::log(Vs);
       if ((Us >= Uinf) && (Us <= Usup))
       {
         Cu      = ElCLib::Value(Us, C);

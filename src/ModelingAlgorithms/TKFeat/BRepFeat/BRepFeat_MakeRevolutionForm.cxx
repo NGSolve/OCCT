@@ -14,6 +14,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <BRep_Builder.hxx>
 #include <BRep_Tool.hxx>
 #include <BRepAlgo.hxx>
@@ -191,8 +192,8 @@ void BRepFeat_MakeRevolutionForm::Init(const TopoDS_Shape&            Sbase,
     Rad = height + 0.01 * height;
   }
 
-  myAngle1 = asin(H1 / Rad) + M_PI / 10.;
-  myAngle2 = asin(H2 / Rad) + M_PI / 10.;
+  myAngle1 = OccMath::asin(H1 / Rad) + M_PI / 10.;
+  myAngle2 = OccMath::asin(H2 / Rad) + M_PI / 10.;
 
   if ((myAngle1 - M_PI / 2) > Precision::Confusion())
   {

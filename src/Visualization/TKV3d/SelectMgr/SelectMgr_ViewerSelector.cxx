@@ -14,6 +14,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <SelectMgr_ViewerSelector.hxx>
 
 #include <AIS_InteractiveObject.hxx>
@@ -790,7 +791,7 @@ void SelectMgr_ViewerSelector::TraverseSensitives(const int theViewId)
     {
       myCameraScale = aMgr.Camera()->IsOrthographic()
                         ? aMgr.Camera()->Scale()
-                        : 2.0 * std::tan(aMgr.Camera()->FOVy() * M_PI / 360.0);
+                        : 2.0 * OccMath::tan(aMgr.Camera()->FOVy() * M_PI / 360.0);
       myCameraScale *= aPixelSize;
     }
 

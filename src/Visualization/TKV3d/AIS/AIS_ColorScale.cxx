@@ -12,6 +12,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <AIS_ColorScale.hxx>
 
 #include <AIS_InteractiveContext.hxx>
@@ -398,8 +399,8 @@ double AIS_ColorScale::GetIntervalValue(const int theIndex) const
   if (IsLogarithmic())
   {
     double aMin     = myMin > 0 ? myMin : 1.0;
-    double aDivisor = std::pow(myMax / aMin, 1.0 / myNbIntervals);
-    return aMin * std::pow(aDivisor, theIndex);
+    double aDivisor = OccMath::pow(myMax / aMin, 1.0 / myNbIntervals);
+    return aMin * OccMath::pow(aDivisor, theIndex);
   }
 
   double aNum = 0;

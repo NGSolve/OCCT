@@ -17,6 +17,7 @@
 #ifndef _SelectMgr_SortCriterion_HeaderFile
 #define _SelectMgr_SortCriterion_HeaderFile
 
+#include <OccMath.hxx>
 #include <NCollection_Vec3.hxx>
 #include <Standard_TypeDef.hxx>
 #include <Precision.hxx>
@@ -77,7 +78,7 @@ public:
     {
       gp_Dir aNormal(Normal.x(), Normal.y(), Normal.z());
       gp_Dir anOtherNormal(theOther.Normal.x(), theOther.Normal.y(), theOther.Normal.z());
-      aCos = std::abs(std::cos(aNormal.Angle(anOtherNormal)));
+      aCos = std::abs(OccMath::cos(aNormal.Angle(anOtherNormal)));
     }
 
     double aDepth       = Depth - Tolerance;

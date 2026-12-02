@@ -23,6 +23,7 @@
 #define No_Standard_DimensionError
 // #endif
 
+#include <OccMath.hxx>
 #include <math_TrigonometricFunctionRoots.hxx>
 #include <math_TrigonometricEquationFunction.hxx>
 #include <math_DirectPolynomialRoots.hxx>
@@ -150,7 +151,7 @@ void math_TrigonometricFunctionRoots::Perform(const double A,
           return;
         }
 
-        Zer(1) = std::asin(AA);
+        Zer(1) = OccMath::asin(AA);
         Zer(2) = M_PI - Zer(1);
         NZer   = 2;
         for (i = 1; i <= NZer; i++)
@@ -183,7 +184,7 @@ void math_TrigonometricFunctionRoots::Perform(const double A,
       {
         return;
       }
-      Zer(1) = std::acos(AA);
+      Zer(1) = OccMath::acos(AA);
       Zer(2) = -Zer(1);
       NZer   = 2;
 
@@ -263,7 +264,7 @@ void math_TrigonometricFunctionRoots::Perform(const double A,
           }
           else
           {
-            Zer(3) = std::acos(AA);
+            Zer(3) = OccMath::acos(AA);
             Zer(4) = Depi - Zer(3);
           }
         }
@@ -319,7 +320,7 @@ void math_TrigonometricFunctionRoots::Perform(const double A,
           }
           else
           {
-            Zer(3) = std::asin(AA);
+            Zer(3) = OccMath::asin(AA);
             Zer(4) = M_PI - Zer(3);
           }
         }
@@ -440,7 +441,7 @@ void math_TrigonometricFunctionRoots::Perform(const double A,
   NbSol              = 0;
   for (i = 1; i <= NZer; i++)
   {
-    Teta = atan(Zer(i));
+    Teta = OccMath::atan(Zer(i));
     Teta += Teta;
     if (Zer(i) <= (-Eps))
     {

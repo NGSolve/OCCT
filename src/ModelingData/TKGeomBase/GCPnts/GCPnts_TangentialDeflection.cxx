@@ -14,6 +14,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <GCPnts_TangentialDeflection.hxx>
 
 #include <GCPnts_TCurveTypes.hxx>
@@ -512,7 +513,7 @@ double GCPnts_TangentialDeflection::ArcAngularStep(const double theRadius,
       aMinSizeAng = std::min(theMinLength / theRadius, M_PI_2);
     }
   }
-  Du = 2.0 * std::acos(Du);
+  Du = 2.0 * OccMath::acos(Du);
   Du = std::max(std::min(Du, theAngularDeflection), aMinSizeAng);
   return Du;
 }

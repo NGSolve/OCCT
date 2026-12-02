@@ -14,6 +14,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <GeomFill_CorrectedFrenet.hxx>
 
 #include <Adaptor3d_Curve.hxx>
@@ -528,9 +529,9 @@ bool GeomFill_CorrectedFrenet::InitInterval(const double                  First,
 
       aT += Tangent;
       cross = Tangent.Crossed(Normal);
-      aN.SetLinearForm(std::sin(angleAT),
+      aN.SetLinearForm(OccMath::sin(angleAT),
                        cross,
-                       1 - std::cos(angleAT),
+                       1 - OccMath::cos(angleAT),
                        Tangent.Crossed(cross),
                        Normal + aN);
       prevTangent = Tangent;
@@ -612,8 +613,8 @@ double GeomFill_CorrectedFrenet::CalcAngleAT(const gp_Vec& Tangent,
   if (std::abs(angle) > Precision::Angular() && std::abs(angle) < M_PI - Precision::Angular())
   {
     cross      = Tangent.Crossed(prevTangent).Normalized();
-    Normal_rot = Normal + sin(angle) * cross.Crossed(Normal)
-                 + (1 - cos(angle)) * cross.Crossed(cross.Crossed(Normal));
+    Normal_rot = Normal + OccMath::sin(angle) * cross.Crossed(Normal)
+                 + (1 - OccMath::cos(angle)) * cross.Crossed(cross.Crossed(Normal));
   }
   else
   {
@@ -715,9 +716,9 @@ bool GeomFill_CorrectedFrenet::D0(const double Param,
   // rotation around Tangent
   gp_Vec cross;
   cross = Tangent.Crossed(Normal);
-  Normal.SetLinearForm(std::sin(angleAT),
+  Normal.SetLinearForm(OccMath::sin(angleAT),
                        cross,
-                       (1 - std::cos(angleAT)),
+                       (1 - OccMath::cos(angleAT)),
                        Tangent.Crossed(cross),
                        Normal);
   BiNormal = Tangent.Crossed(Normal);
@@ -748,8 +749,8 @@ bool GeomFill_CorrectedFrenet::D1(const double Param,
   angleAT = GetAngleAT(Param); // OCC78
 
   gp_Vec cross, dcross, tcross, dtcross, aux;
-  sina = std::sin(angleAT);
-  cosa = std::cos(angleAT);
+  sina = OccMath::sin(angleAT);
+  cosa = OccMath::cos(angleAT);
 
   cross = Tangent.Crossed(Normal);
   dcross.SetLinearForm(1, DTangent.Crossed(Normal), Tangent.Crossed(DNormal));
@@ -816,8 +817,8 @@ bool GeomFill_CorrectedFrenet::D2(const double Param,
   angleAT = GetAngleAT(Param); // OCC78
 
   gp_Vec cross, dcross, d2cross, tcross, dtcross, d2tcross, aux;
-  sina  = std::sin(angleAT);
-  cosa  = std::cos(angleAT);
+  sina  = OccMath::sin(angleAT);
+  cosa  = OccMath::cos(angleAT);
   cross = Tangent.Crossed(Normal);
   dcross.SetLinearForm(1, DTangent.Crossed(Normal), Tangent.Crossed(DNormal));
   d2cross.SetLinearForm(1,

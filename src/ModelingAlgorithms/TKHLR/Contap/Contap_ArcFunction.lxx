@@ -18,14 +18,14 @@ inline void Contap_ArcFunction::Set(const gp_Dir& Direction, const double Angle)
 {
   myType   = Contap_DraftStd;
   myDir    = Direction;
-  myCosAng = std::cos(M_PI / 2. + Angle);
+  myCosAng = OccMath::cos(M_PI / 2. + Angle);
 }
 
 inline void Contap_ArcFunction::Set(const gp_Pnt& Eye, const double Angle)
 {
   myType   = Contap_DraftPrs;
   myEye    = Eye;
-  myCosAng = std::cos(M_PI / 2. + Angle);
+  myCosAng = OccMath::cos(M_PI / 2. + Angle);
 }
 
 inline void Contap_ArcFunction::Set(const gp_Dir& Direction)

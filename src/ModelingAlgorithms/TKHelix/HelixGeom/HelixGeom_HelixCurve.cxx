@@ -11,6 +11,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <HelixGeom_HelixCurve.hxx>
 
 #include <Geom_Curve.hxx>
@@ -91,7 +92,7 @@ void HelixGeom_HelixCurve::Load(const double aT1,
   myC1 = myPitch / aTwoPI;
   if (fabs(myTaperAngle) > myTolAngle)
   {
-    myTgBeta = tan(myTaperAngle);
+    myTgBeta = OccMath::tan(myTaperAngle);
   }
 }
 
@@ -165,8 +166,8 @@ gp_Pnt HelixGeom_HelixCurve::EvalD0(const double theT) const
 {
   double aST, aCT, aX, aY, aZ, a1;
   // Calculate trigonometric values and radius
-  aCT = cos(theT);
-  aST = sin(theT);
+  aCT = OccMath::cos(theT);
+  aST = OccMath::sin(theT);
   a1  = myRStart + myC1 * myTgBeta * theT;
   // Calculate Cartesian coordinates
   aX = a1 * aCT;
@@ -185,8 +186,8 @@ Geom_Curve::ResD1 HelixGeom_HelixCurve::EvalD1(const double theT) const
 {
   double aST, aCT, aX, aY, aZ, a1, a2;
   // Calculate point and first derivative
-  aCT = cos(theT);
-  aST = sin(theT);
+  aCT = OccMath::cos(theT);
+  aST = OccMath::sin(theT);
   // Calculate radius at parameter t
   a1 = myRStart + myC1 * myTgBeta * theT;
   // Calculate point coordinates
@@ -219,8 +220,8 @@ Geom_Curve::ResD2 HelixGeom_HelixCurve::EvalD2(const double theT) const
 {
   double aST, aCT, aX, aY, aZ, a1, a2;
   // Calculate point, first and second derivatives
-  aCT = cos(theT);
-  aST = sin(theT);
+  aCT = OccMath::cos(theT);
+  aST = OccMath::sin(theT);
   // Calculate radius at parameter t
   a1 = myRStart + myC1 * myTgBeta * theT;
   // Calculate point coordinates

@@ -14,6 +14,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <GeomFill_FunctionGuide.hxx>
 
 #include <Geom_BSplineCurve.hxx>
@@ -256,9 +257,9 @@ void GeomFill_FunctionGuide::DSDT(const double  U,
   gp_XYZ DVcrossCQ;
   DVcrossCQ.SetLinearForm(DDir.Crossed(Q),
                           Dir.Crossed(DQ)); // Vdir^CQ
-  DVcrossCQ.Multiply(std::sin(U));          //(Vdir^CQ)*Sin(U)
+  DVcrossCQ.Multiply(OccMath::sin(U));          //(Vdir^CQ)*Sin(U)
 
-  double CosU = std::cos(U);
+  double CosU = OccMath::cos(U);
   gp_XYZ DVdotCQ;
   DVdotCQ.SetLinearForm(DDir.Dot(Q) + Dir.Dot(DQ),
                         Dir,

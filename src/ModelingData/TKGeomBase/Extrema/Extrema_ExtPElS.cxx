@@ -12,6 +12,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <ElSLib.hxx>
 #include <Extrema_ExtPElS.hxx>
 #include <Extrema_POnSurf.hxx>
@@ -157,7 +158,7 @@ void Extrema_ExtPElS::Perform(const gp_Pnt& P, const gp_Cone& S, const double To
   gp_Vec MP(M, P);
 
   double L2 = MP.SquareMagnitude();
-  double Vm = -(S.RefRadius() / std::sin(A));
+  double Vm = -(S.RefRadius() / OccMath::sin(A));
 
   // Case when P is mixed with S ...
   if (L2 < Tol * Tol)
@@ -213,13 +214,13 @@ void Extrema_ExtPElS::Perform(const gp_Pnt& P, const gp_Cone& S, const double To
   if (!Same)
   {
     B  = M_PI - B;
-    V1 = -L * cos(B - A);
-    V2 = -L * cos(B + A);
+    V1 = -L * OccMath::cos(B - A);
+    V2 = -L * OccMath::cos(B + A);
   }
   else
   {
-    V1 = L * cos(B - A);
-    V2 = L * cos(B + A);
+    V1 = L * OccMath::cos(B - A);
+    V2 = L * OccMath::cos(B + A);
   }
   double Sense = OZ.Dot(gp_Dir(DirZ));
   V1 *= Sense;

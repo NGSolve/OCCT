@@ -14,6 +14,7 @@
 #ifndef _MathPoly_Cubic_HeaderFile
 #define _MathPoly_Cubic_HeaderFile
 
+#include <OccMath.hxx>
 #include <MathUtils_Types.hxx>
 #include <MathUtils_Core.hxx>
 #include <MathUtils_Poly.hxx>
@@ -107,14 +108,14 @@ inline MathUtils::PolyResult Cubic(double theA, double theB, double theC, double
 
     const double aR_val        = std::sqrt(-aThirdA * aThirdA * aThirdA);
     const double aCosArg       = MathUtils::Clamp(-aHalfB / aR_val, -1.0, 1.0);
-    const double aTheta        = std::acos(aCosArg);
+    const double aTheta        = OccMath::acos(aCosArg);
     const double aTwoSqrtNegA3 = 2.0 * std::sqrt(-aThirdA);
 
     aResult.Status   = MathUtils::Status::OK;
     aResult.NbRoots  = 3;
-    aResult.Roots[0] = aTwoSqrtNegA3 * std::cos(aTheta / 3.0) - aP3;
-    aResult.Roots[1] = aTwoSqrtNegA3 * std::cos((aTheta + 2.0 * MathUtils::THE_PI) / 3.0) - aP3;
-    aResult.Roots[2] = aTwoSqrtNegA3 * std::cos((aTheta + 4.0 * MathUtils::THE_PI) / 3.0) - aP3;
+    aResult.Roots[0] = aTwoSqrtNegA3 * OccMath::cos(aTheta / 3.0) - aP3;
+    aResult.Roots[1] = aTwoSqrtNegA3 * OccMath::cos((aTheta + 2.0 * MathUtils::THE_PI) / 3.0) - aP3;
+    aResult.Roots[2] = aTwoSqrtNegA3 * OccMath::cos((aTheta + 4.0 * MathUtils::THE_PI) / 3.0) - aP3;
 
     // Refine all roots
     for (int i = 0; i < 3; ++i)

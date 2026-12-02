@@ -16,6 +16,7 @@
 
 #define No_Standard_OutOfRange
 
+#include <OccMath.hxx>
 #include <gp_Vec2d.hxx>
 
 #include <gp.hxx>
@@ -69,18 +70,18 @@ double gp_Vec2d::Angle(const gp_Vec2d& theOther) const
   if (aCosinus > -aCOS_45_DEG && aCosinus < aCOS_45_DEG)
   {
     // For angles near +/-90 degrees, use acos for better precision
-    return (aSinus > 0.0) ? acos(aCosinus) : -acos(aCosinus);
+    return (aSinus > 0.0) ? OccMath::acos(aCosinus) : -OccMath::acos(aCosinus);
   }
   else
   {
     // For angles near 0 degrees or +/-180 degrees, use asin for better precision
     if (aCosinus > 0.0)
     {
-      return asin(aSinus);
+      return OccMath::asin(aSinus);
     }
     else
     {
-      return (aSinus > 0.0) ? M_PI - asin(aSinus) : -M_PI - asin(aSinus);
+      return (aSinus > 0.0) ? M_PI - OccMath::asin(aSinus) : -M_PI - OccMath::asin(aSinus);
     }
   }
 }

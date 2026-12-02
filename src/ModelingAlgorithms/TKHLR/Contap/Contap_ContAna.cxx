@@ -14,6 +14,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <Contap_ContAna.hxx>
 #include <gp_Cone.hxx>
 #include <gp_Cylinder.hxx>
@@ -70,8 +71,8 @@ void Contap_ContAna::Perform(const gp_Sphere& S, const gp_Dir& D, const double A
     dir2 = D.Crossed(S.YAxis().Direction());
   }
   double alpha = (S.Direct() ? Angle : -Angle);
-  pt1.SetXYZ(S.Location().XYZ() - S.Radius() * sin(alpha) * D.XYZ());
-  prm   = S.Radius() * cos(alpha);
+  pt1.SetXYZ(S.Location().XYZ() - S.Radius() * OccMath::sin(alpha) * D.XYZ());
+  prm   = S.Radius() * OccMath::cos(alpha);
   nbSol = 1;
   done  = true;
 }
@@ -143,7 +144,7 @@ void Contap_ContAna::Perform(const gp_Cylinder& C, const gp_Dir& D, const double
 
   double Coefcos = D.Dot(C.Position().XDirection());
   double Coefsin = D.Dot(C.Position().YDirection());
-  double Coefcst = cos(M_PI * 0.5 + Angle);
+  double Coefcst = OccMath::cos(M_PI * 0.5 + Angle);
 
   double norm1 = Coefcos * Coefcos + Coefsin * Coefsin;
   double norm2 = sqrt(norm1);
@@ -229,7 +230,7 @@ void Contap_ContAna::Perform(const gp_Cone& C, const gp_Dir& D)
 {
   done = false;
 
-  double Tgtalpha = std::tan(C.SemiAngle());
+  double Tgtalpha = OccMath::tan(C.SemiAngle());
 
   double Coefcos = D.Dot(C.Position().XDirection());
   double Coefsin = D.Dot(C.Position().YDirection());
@@ -292,13 +293,13 @@ void Contap_ContAna::Perform(const gp_Cone& C, const gp_Dir& D, const double Ang
   nbSol = 0;
 
   double Ang  = C.SemiAngle();
-  double Cosa = cos(Ang);
-  double Sina = sin(Ang);
+  double Cosa = OccMath::cos(Ang);
+  double Sina = OccMath::sin(Ang);
 
   double Coefcos = D.Dot(C.Position().XDirection());
   double Coefsin = D.Dot(C.Position().YDirection());
 
-  double Coefcst1 = cos(M_PI * 0.5 + Angle);
+  double Coefcst1 = OccMath::cos(M_PI * 0.5 + Angle);
 
   double norm1 = Coefcos * Coefcos + Coefsin * Coefsin;
   double norm2 = std::sqrt(norm1);
@@ -394,7 +395,7 @@ void Contap_ContAna::Perform(const gp_Cone& C, const gp_Pnt& Eye)
 {
   done = false;
 
-  double Tgtalpha = std::tan(C.SemiAngle());
+  double Tgtalpha = OccMath::tan(C.SemiAngle());
 
   gp_XYZ apexeye(Eye.XYZ());
   apexeye.Subtract(C.Apex().XYZ());

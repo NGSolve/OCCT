@@ -14,6 +14,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <Expr.hxx>
 #include <Expr_Difference.hxx>
 #include <Expr_Exponentiate.hxx>
@@ -58,7 +59,7 @@ occ::handle<Expr_GeneralExpression> Expr_Exponentiate::ShallowSimplified() const
     if (myfirst->IsKind(STANDARD_TYPE(Expr_NumericValue)))
     {
       occ::handle<Expr_NumericValue> myNVf = occ::down_cast<Expr_NumericValue>(myfirst);
-      return new Expr_NumericValue(std::pow(myNVf->GetValue(), myvals));
+      return new Expr_NumericValue(OccMath::pow(myNVf->GetValue(), myvals));
     }
   }
   if (myfirst->IsKind(STANDARD_TYPE(Expr_NumericValue)))
@@ -151,7 +152,7 @@ double Expr_Exponentiate::Evaluate(const NCollection_Array1<occ::handle<Expr_Nam
                                    const NCollection_Array1<double>& vals) const
 {
   double res = FirstOperand()->Evaluate(vars, vals);
-  return std::pow(res, SecondOperand()->Evaluate(vars, vals));
+  return OccMath::pow(res, SecondOperand()->Evaluate(vars, vals));
 }
 
 TCollection_AsciiString Expr_Exponentiate::String() const

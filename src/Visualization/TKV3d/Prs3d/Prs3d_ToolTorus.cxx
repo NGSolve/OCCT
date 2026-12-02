@@ -13,6 +13,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <Prs3d_ToolTorus.hxx>
 
 //=================================================================================================
@@ -40,9 +41,9 @@ gp_Pnt Prs3d_ToolTorus::Vertex(const double theU, const double theV) const
 {
   const double aU = theU * myAngle;
   const double aV = myVMin + theV * (myVMax - myVMin);
-  return gp_Pnt((myMajorRadius + myMinorRadius * std::cos(aV)) * std::cos(aU),
-                (myMajorRadius + myMinorRadius * std::cos(aV)) * std::sin(aU),
-                myMinorRadius * std::sin(aV));
+  return gp_Pnt((myMajorRadius + myMinorRadius * OccMath::cos(aV)) * OccMath::cos(aU),
+                (myMajorRadius + myMinorRadius * OccMath::cos(aV)) * OccMath::sin(aU),
+                myMinorRadius * OccMath::sin(aV));
 }
 
 //=================================================================================================
@@ -51,7 +52,7 @@ gp_Dir Prs3d_ToolTorus::Normal(const double theU, const double theV) const
 {
   const double aU = theU * myAngle;
   const double aV = myVMin + theV * (myVMax - myVMin);
-  return gp_Dir(std::cos(aU) * std::cos(aV), std::sin(aU) * std::cos(aV), std::sin(aV));
+  return gp_Dir(OccMath::cos(aU) * OccMath::cos(aV), OccMath::sin(aU) * OccMath::cos(aV), OccMath::sin(aV));
 }
 
 //=================================================================================================

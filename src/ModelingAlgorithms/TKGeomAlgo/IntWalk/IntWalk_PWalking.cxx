@@ -12,6 +12,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <Adaptor3d_Surface.hxx>
 #include <Adaptor3d_HSurfaceTool.hxx>
 #include <Extrema_GenLocateExtPS.hxx>
@@ -3399,7 +3400,7 @@ void IntWalk_PWalking::RepartirOuDiviser(bool&                      DejaReparti,
 namespace
 {
 // OCC431(apo): modified ->
-static const double CosRef2D = std::cos(M_PI / 9.0), AngRef2D = M_PI / 2.0;
+static const double CosRef2D = OccMath::cos(M_PI / 9.0), AngRef2D = M_PI / 2.0;
 
 static const double d = 7.0;
 } // namespace
@@ -3603,7 +3604,7 @@ IntWalk_StatusDeflection IntWalk_PWalking::TestDeflection(const IntImp_ConstIsop
     d1 = std::abs(ResoUV1 / Duv1);
     d1 = std::min(std::sqrt(d1) * tolArea, d);
   }
-  tolCoeff1 = std::exp(d1);
+  tolCoeff1 = OccMath::exp(d1);
   //
   // modified by NIZNHY-PKV Wed Nov 13 12:34:43 2002 f
   d2 = d;
@@ -3612,7 +3613,7 @@ IntWalk_StatusDeflection IntWalk_PWalking::TestDeflection(const IntImp_ConstIsop
     d2 = std::abs(ResoUV2 / Duv2);
     d2 = std::min(std::sqrt(d2) * tolArea, d);
   }
-  tolCoeff2 = std::exp(d2);
+  tolCoeff2 = OccMath::exp(d2);
   CosRef1   = CosRef2D / tolCoeff1;
   CosRef2   = CosRef2D / tolCoeff2;
   //

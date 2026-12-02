@@ -14,6 +14,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <GeomFill_LocationDraft.hxx>
 
 #include <Adaptor3d_Curve.hxx>
@@ -160,7 +161,7 @@ void GeomFill_LocationDraft::Prepare()
     myLaw->D0(t, T, N, B);
 
     // Generatrice
-    D = std::cos(myAngle) * B + std::sin(myAngle) * N;
+    D = OccMath::cos(myAngle) * B + OccMath::sin(myAngle) * N;
 
     L = new (Geom_Line)(P, D);
 
@@ -259,7 +260,7 @@ bool GeomFill_LocationDraft::D0(const double                  Param,
   {
     // la generatrice intersecte la surface d'arret
     // la generatrice
-    D = std::cos(myAngle) * B + std::sin(myAngle) * N;
+    D = OccMath::cos(myAngle) * B + OccMath::sin(myAngle) * N;
 
     occ::handle<Geom_Line>         L = new (Geom_Line)(P, D);
     occ::handle<GeomAdaptor_Curve> G = new (GeomAdaptor_Curve)(L);
@@ -378,7 +379,7 @@ bool GeomFill_LocationDraft::D1(const double                  Param,
   if (Intersec)
   { // la generatrice intersecte la surface d'arret
     // la generatrice
-    D = std::cos(myAngle) * B + std::sin(myAngle) * N;
+    D = OccMath::cos(myAngle) * B + OccMath::sin(myAngle) * N;
 
     occ::handle<Geom_Line>         L = new (Geom_Line)(P, D);
     occ::handle<GeomAdaptor_Curve> G = new (GeomAdaptor_Curve)(L);
@@ -519,7 +520,7 @@ bool GeomFill_LocationDraft::D2(const double                  Param,
   { // la generatrice intersecte la surface d'arret
 
     // la generatrice
-    D = std::cos(myAngle) * B + std::sin(myAngle) * N;
+    D = OccMath::cos(myAngle) * B + OccMath::sin(myAngle) * N;
 
     occ::handle<Geom_Line>         L = new (Geom_Line)(P, D);
     occ::handle<GeomAdaptor_Curve> G = new (GeomAdaptor_Curve)(L);

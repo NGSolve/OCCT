@@ -11,6 +11,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <GeomConvert_Units.hxx>
 #include <Geom2d_Circle.hxx>
 #include <Geom2d_Conic.hxx>
@@ -73,7 +74,7 @@ occ::handle<Geom2d_Curve> GeomConvert_Units::RadianToDegree(
     occ::handle<Geom_ConicalSurface> conicS = occ::down_cast<Geom_ConicalSurface>(theSurf);
     double                           semAng = conicS->SemiAngle();
     uFact                                   = AngleFact;
-    vFact                                   = LengthFact * std::cos(semAng);
+    vFact                                   = LengthFact * OccMath::cos(semAng);
   }
   else if (theSurf->IsKind(STANDARD_TYPE(Geom_Plane)))
   {
@@ -207,7 +208,7 @@ occ::handle<Geom2d_Curve> GeomConvert_Units::DegreeToRadian(
     occ::handle<Geom_ConicalSurface> conicS = occ::down_cast<Geom_ConicalSurface>(theSurface);
     double                           semAng = conicS->SemiAngle();
     uFact                                   = AngleFact;
-    vFact                                   = LengthFact / std::cos(semAng);
+    vFact                                   = LengthFact / OccMath::cos(semAng);
   }
   else if (theSurface->IsKind(STANDARD_TYPE(Geom_Plane)))
   {

@@ -11,6 +11,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <V3d_CircularGrid.hxx>
 
 #include <Graphic3d_ArrayOfPoints.hxx>
@@ -184,8 +185,8 @@ void V3d_CircularGrid::UpdateDisplay()
 
   if (MakeTransform)
   {
-    const double CosAlpha = std::cos(RotationAngle());
-    const double SinAlpha = std::sin(RotationAngle());
+    const double CosAlpha = OccMath::cos(RotationAngle());
+    const double SinAlpha = OccMath::sin(RotationAngle());
 
     gp_Trsf aTrsf;
     aTrsf.SetValues(xdx, ydx, dx, xl, xdy, ydy, dy, yl, xdz, ydz, dz, zl);
@@ -266,7 +267,7 @@ void V3d_CircularGrid::DefineLines()
   for (int i = 1; i <= nbpnts; i++)
   {
     aPrims1->AddVertex(p0);
-    aPrims1->AddVertex(std::cos(alpha * i) * aRadius, std::sin(alpha * i) * aRadius, -aOffSet);
+    aPrims1->AddVertex(OccMath::cos(alpha * i) * aRadius, OccMath::sin(alpha * i) * aRadius, -aOffSet);
   }
   myGroup->AddPrimitiveArray(aPrims1, false);
 
@@ -282,7 +283,7 @@ void V3d_CircularGrid::DefineLines()
     for (int i = 0; i < nbpnts; i++)
     {
       (isTenth ? aSeqTenth : aSeqLines)
-        .EmplaceAppend(std::cos(alpha * i) * r, std::sin(alpha * i) * r, -aOffSet);
+        .EmplaceAppend(OccMath::cos(alpha * i) * r, OccMath::sin(alpha * i) * r, -aOffSet);
     }
   }
   if (!aSeqTenth.IsEmpty())
@@ -370,7 +371,7 @@ void V3d_CircularGrid::DefinePoints()
   {
     for (int i = 0; i < nbpnts; i++)
     {
-      aSeqPnts.EmplaceAppend(std::cos(alpha * i) * r, std::sin(alpha * i) * r, -aOffSet);
+      aSeqPnts.EmplaceAppend(OccMath::cos(alpha * i) * r, OccMath::sin(alpha * i) * r, -aOffSet);
     }
   }
   myGroup->SetGroupPrimitivesAspect(aMarkerAttrib);

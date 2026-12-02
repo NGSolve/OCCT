@@ -14,6 +14,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <Adaptor3d_CurveOnSurface.hxx>
 #include <GeomAdaptor_SurfaceOfLinearExtrusion.hxx>
 #include <Approx_CurveOnSurface.hxx>
@@ -224,7 +225,7 @@ bool Draft_Modification::InternalAdd(const TopoDS_Face& F,
         else
         {
           gp_Cone Co    = occ::down_cast<Geom_ConicalSurface>(NewS)->Cone();
-          double  Vapex = -Co.RefRadius() / std::sin(Co.SemiAngle());
+          double  Vapex = -Co.RefRadius() / OccMath::sin(Co.SemiAngle());
           if (vmin < Vapex)
           { // vmax should not exceed Vapex
             if (vmax + deltav > Vapex)
@@ -1859,7 +1860,7 @@ occ::handle<Geom_Surface> Draft_Modification::NewSurface(const occ::handle<Geom_
         alpha = -alpha;
       }
       double Z   = ElCLib::LineParameter(Cy.Axis(), Center);
-      double Rad = Cy.Radius() + Z * std::tan(alpha);
+      double Rad = Cy.Radius() + Z * OccMath::tan(alpha);
       if (Rad < 0.)
       {
         Rad = -Rad;
@@ -1925,7 +1926,7 @@ occ::handle<Geom_Surface> Draft_Modification::NewSurface(const occ::handle<Geom_
         alpha = -alpha;
       }
       double Z   = ElCLib::LineParameter(Co1.Axis(), Center);
-      double Rad = i2s.Circle(1).Radius() + Z * std::tan(alpha);
+      double Rad = i2s.Circle(1).Radius() + Z * OccMath::tan(alpha);
       if (Rad < 0.)
       {
         Rad = -Rad;
@@ -2428,13 +2429,13 @@ static bool FindRotation(const gp_Pln&            Pl,
         c = -c;
       }
       double denom = std::sqrt(1 - a * a);
-      double Sina  = std::sin(Angle);
+      double Sina  = OccMath::sin(Angle);
       if (denom > std::abs(Sina))
       {
-        double phi    = std::atan2(b / denom, c / denom);
-        double theta0 = std::acos(Sina / denom);
+        double phi    = OccMath::atan2(b / denom, c / denom);
+        double theta0 = OccMath::acos(Sina / denom);
         theta         = theta0 - phi;
-        if (std::cos(theta) < 0.)
+        if (OccMath::cos(theta) < 0.)
         {
           theta = -theta0 - phi;
         }

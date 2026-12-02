@@ -12,6 +12,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <ElCLib.hxx>
 #include <Extrema_ExtElC.hxx>
 #include <Extrema_ExtElC2d.hxx>
@@ -182,8 +183,8 @@ ExtremaExtElC_TrigonometricRoots::ExtremaExtElC_TrigonometricRoots(const double 
         for (i = 0; i < SvNbRoots; ++i)
         {
           double y;
-          double co = cos(Roots[i]);
-          double si = sin(Roots[i]);
+          double co = OccMath::cos(Roots[i]);
+          double si = OccMath::sin(Roots[i]);
           y         = co * (CC * co + (SC + SC) * si + C) + S * si + Cte;
           // modified by OCC  Tue Oct  3 18:43:00 2006
           if (std::abs(y) > aPrecision)
@@ -844,7 +845,7 @@ Extrema_ExtElC::Extrema_ExtElC(const gp_Lin& C1, const gp_Hypr& C2)
     v = Sol.Value(NoSol);
     if (v > 0.0)
     {
-      U2                  = std::log(v);
+      U2                  = OccMath::log(v);
       P2                  = ElCLib::Value(U2, C2);
       U1                  = (gp_Vec(O1, P2)).Dot(D1);
       P1                  = ElCLib::Value(U1, C1);

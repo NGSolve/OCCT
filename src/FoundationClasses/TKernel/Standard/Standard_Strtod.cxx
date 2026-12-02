@@ -29,6 +29,7 @@
 
 */
 
+#include <OccMath.hxx>
 #include <Standard_CString.hxx>
 
 #define IEEE_8087 1
@@ -957,10 +958,10 @@ extern int strtod_diglim;
 #endif
 
 /* #define P DBL_MANT_DIG */
-/* Ten_pmax = floor(P*log(2)/log(5)) */
+/* Ten_pmax = floor(P*OccMath::log(2)/OccMath::log(5)) */
 /* Bletch = (highest power of 2 < DBL_MAX_10_EXP) / 16 */
-/* Quick_max = floor((P-1)*log(FLT_RADIX)/log(10) - 1) */
-/* Int_max = floor(P*log(FLT_RADIX)/log(10) - 1) */
+/* Quick_max = floor((P-1)*OccMath::log(FLT_RADIX)/OccMath::log(10) - 1) */
+/* Int_max = floor(P*OccMath::log(FLT_RADIX)/OccMath::log(10) - 1) */
 
 #ifdef IEEE_Arith
   #define Exp_shift 20
@@ -5468,7 +5469,7 @@ char* dtoa_r(double dd,
     dval(&d2) /= 1 << j;
     #endif
 
-  /* log(x)	~=~ log(1.5) + (x-1.5)/1.5
+  /* OccMath::log(x)	~=~ OccMath::log(1.5) + (x-1.5)/1.5
    * log10(x)	 =  log(x) / log(10)
    *		~=~ log(1.5)/log(10) + (x-1.5)/(1.5*log(10))
    * log10(d) = (i-Bias)*log(2)/log(10) + log10(d2)

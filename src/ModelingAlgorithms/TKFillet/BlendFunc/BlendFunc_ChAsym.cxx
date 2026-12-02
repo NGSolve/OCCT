@@ -14,6 +14,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <Blend_Point.hxx>
 #include <BlendFunc.hxx>
 #include <BlendFunc_ChAsym.hxx>
@@ -763,6 +764,6 @@ void BlendFunc_ChAsym::Set(const double Dist1, const double Angle, const int Cho
 {
   dist1 = std::abs(Dist1);
   angle = Angle;
-  tgang = std::tan(Angle);
+  tgang = OccMath::tan(Angle);
   choix = Choix;
 }

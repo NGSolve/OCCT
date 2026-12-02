@@ -14,6 +14,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <Adaptor3d_Surface.hxx>
 #include <ChFiDS_Spine.hxx>
 #include <ChFiDS_SurfData.hxx>
@@ -436,7 +437,7 @@ bool ChFiKPart_MakeChamfer(TopOpeBRepDS_DataStructure&         DStr,
   POnPln.SetXYZ((OrSpine.XYZ()).Added(VecTranslPln.XYZ()));
 
   // construction of POnCyl
-  double alpha = (2 * std::asin(dis2 * 0.5 / Cyl.Radius()));
+  double alpha = (2 * OccMath::asin(dis2 * 0.5 / Cyl.Radius()));
   //  gp_Vec VecTranslCyl;
   //  VecTranslCyl = gp_Vec(OrSpine,OrCyl);
 

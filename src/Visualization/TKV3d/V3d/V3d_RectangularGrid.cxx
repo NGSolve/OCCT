@@ -11,6 +11,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <V3d_RectangularGrid.hxx>
 
 #include <Graphic3d_ArrayOfPoints.hxx>
@@ -185,8 +186,8 @@ void V3d_RectangularGrid::UpdateDisplay()
 
   if (MakeTransform)
   {
-    const double CosAlpha = std::cos(RotationAngle());
-    const double SinAlpha = std::sin(RotationAngle());
+    const double CosAlpha = OccMath::cos(RotationAngle());
+    const double SinAlpha = OccMath::sin(RotationAngle());
 
     gp_Trsf aTrsf;
     aTrsf.SetValues(xdx, ydx, dx, xl, xdy, ydy, dy, yl, xdz, ydz, dz, zl);

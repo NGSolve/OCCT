@@ -20,6 +20,7 @@
 
 #define No_Standard_OutOfRange
 
+#include <OccMath.hxx>
 #include <ElCLib.hxx>
 #include <gp.hxx>
 #include <gp_Ax1.hxx>
@@ -164,8 +165,8 @@ gp_Pnt ElCLib::CircleValue(const double U, const gp_Ax2& Pos, const double Radiu
   const gp_XYZ& XDir = Pos.XDirection().XYZ();
   const gp_XYZ& YDir = Pos.YDirection().XYZ();
   const gp_XYZ& PLoc = Pos.Location().XYZ();
-  const double  A1   = Radius * cos(U);
-  const double  A2   = Radius * sin(U);
+  const double  A1   = Radius * OccMath::cos(U);
+  const double  A2   = Radius * OccMath::sin(U);
   return gp_Pnt(A1 * XDir.X() + A2 * YDir.X() + PLoc.X(),
                 A1 * XDir.Y() + A2 * YDir.Y() + PLoc.Y(),
                 A1 * XDir.Z() + A2 * YDir.Z() + PLoc.Z());
@@ -181,8 +182,8 @@ gp_Pnt ElCLib::EllipseValue(const double  U,
   const gp_XYZ& XDir = Pos.XDirection().XYZ();
   const gp_XYZ& YDir = Pos.YDirection().XYZ();
   const gp_XYZ& PLoc = Pos.Location().XYZ();
-  const double  A1   = MajorRadius * cos(U);
-  const double  A2   = MinorRadius * sin(U);
+  const double  A1   = MajorRadius * OccMath::cos(U);
+  const double  A2   = MinorRadius * OccMath::sin(U);
   return gp_Pnt(A1 * XDir.X() + A2 * YDir.X() + PLoc.X(),
                 A1 * XDir.Y() + A2 * YDir.Y() + PLoc.Y(),
                 A1 * XDir.Z() + A2 * YDir.Z() + PLoc.Z());
@@ -198,8 +199,8 @@ gp_Pnt ElCLib::HyperbolaValue(const double  U,
   const gp_XYZ& XDir = Pos.XDirection().XYZ();
   const gp_XYZ& YDir = Pos.YDirection().XYZ();
   const gp_XYZ& PLoc = Pos.Location().XYZ();
-  const double  A1   = MajorRadius * std::cosh(U);
-  const double  A2   = MinorRadius * std::sinh(U);
+  const double  A1   = MajorRadius * OccMath::cosh(U);
+  const double  A2   = MinorRadius * OccMath::sinh(U);
   return gp_Pnt(A1 * XDir.X() + A2 * YDir.X() + PLoc.X(),
                 A1 * XDir.Y() + A2 * YDir.Y() + PLoc.Y(),
                 A1 * XDir.Z() + A2 * YDir.Z() + PLoc.Z());
@@ -238,8 +239,8 @@ void ElCLib::LineD1(const double U, const gp_Ax1& Pos, gp_Pnt& P, gp_Vec& V1)
 
 void ElCLib::CircleD1(const double U, const gp_Ax2& Pos, const double Radius, gp_Pnt& P, gp_Vec& V1)
 {
-  const double  Xc = Radius * std::cos(U);
-  const double  Yc = Radius * std::sin(U);
+  const double  Xc = Radius * OccMath::cos(U);
+  const double  Yc = Radius * OccMath::sin(U);
   const gp_XYZ& Coord1(Pos.XDirection().XYZ());
   const gp_XYZ& Coord2(Pos.YDirection().XYZ());
   gp_XYZ        Coord0;
@@ -260,8 +261,8 @@ void ElCLib::EllipseD1(const double  U,
                        gp_Pnt&       P,
                        gp_Vec&       V1)
 {
-  const double  Xc = std::cos(U);
-  const double  Yc = std::sin(U);
+  const double  Xc = OccMath::cos(U);
+  const double  Yc = OccMath::sin(U);
   const gp_XYZ& Coord1(Pos.XDirection().XYZ());
   const gp_XYZ& Coord2(Pos.YDirection().XYZ());
   gp_XYZ        Coord0;
@@ -282,8 +283,8 @@ void ElCLib::HyperbolaD1(const double  U,
                          gp_Pnt&       P,
                          gp_Vec&       V1)
 {
-  const double  Xc = std::cosh(U);
-  const double  Yc = std::sinh(U);
+  const double  Xc = OccMath::cosh(U);
+  const double  Yc = OccMath::sinh(U);
   const gp_XYZ& Coord1(Pos.XDirection().XYZ());
   const gp_XYZ& Coord2(Pos.YDirection().XYZ());
   gp_XYZ        Coord0;
@@ -331,8 +332,8 @@ void ElCLib::CircleD2(const double  U,
                       gp_Vec&       V1,
                       gp_Vec&       V2)
 {
-  const double  Xc = Radius * cos(U);
-  const double  Yc = Radius * sin(U);
+  const double  Xc = Radius * OccMath::cos(U);
+  const double  Yc = Radius * OccMath::sin(U);
   const gp_XYZ& Coord1(Pos.XDirection().XYZ());
   const gp_XYZ& Coord2(Pos.YDirection().XYZ());
   gp_XYZ        Coord0;
@@ -357,8 +358,8 @@ void ElCLib::EllipseD2(const double  U,
                        gp_Vec&       V1,
                        gp_Vec&       V2)
 {
-  const double  Xc = cos(U);
-  const double  Yc = sin(U);
+  const double  Xc = OccMath::cos(U);
+  const double  Yc = OccMath::sin(U);
   const gp_XYZ& Coord1(Pos.XDirection().XYZ());
   const gp_XYZ& Coord2(Pos.YDirection().XYZ());
   gp_XYZ        Coord0;
@@ -383,8 +384,8 @@ void ElCLib::HyperbolaD2(const double  U,
                          gp_Vec&       V1,
                          gp_Vec&       V2)
 {
-  const double  Xc = std::cosh(U);
-  const double  Yc = std::sinh(U);
+  const double  Xc = OccMath::cosh(U);
+  const double  Yc = OccMath::sinh(U);
   const gp_XYZ& Coord1(Pos.XDirection().XYZ());
   const gp_XYZ& Coord2(Pos.YDirection().XYZ());
   gp_XYZ        Coord0;
@@ -440,8 +441,8 @@ void ElCLib::CircleD3(const double  U,
                       gp_Vec&       V2,
                       gp_Vec&       V3)
 {
-  const double  Xc = Radius * cos(U);
-  const double  Yc = Radius * sin(U);
+  const double  Xc = Radius * OccMath::cos(U);
+  const double  Yc = Radius * OccMath::sin(U);
   const gp_XYZ& Coord1(Pos.XDirection().XYZ());
   const gp_XYZ& Coord2(Pos.YDirection().XYZ());
   gp_XYZ        Coord0;
@@ -470,8 +471,8 @@ void ElCLib::EllipseD3(const double  U,
                        gp_Vec&       V2,
                        gp_Vec&       V3)
 {
-  const double  Xc = cos(U);
-  const double  Yc = sin(U);
+  const double  Xc = OccMath::cos(U);
+  const double  Yc = OccMath::sin(U);
   const gp_XYZ& Coord1(Pos.XDirection().XYZ());
   const gp_XYZ& Coord2(Pos.YDirection().XYZ());
   gp_XYZ        Coord0;
@@ -500,8 +501,8 @@ void ElCLib::HyperbolaD3(const double  U,
                          gp_Vec&       V2,
                          gp_Vec&       V3)
 {
-  const double  Xc = std::cosh(U);
-  const double  Yc = std::sinh(U);
+  const double  Xc = OccMath::cosh(U);
+  const double  Yc = OccMath::sinh(U);
   const gp_XYZ& Coord1(Pos.XDirection().XYZ());
   const gp_XYZ& Coord2(Pos.YDirection().XYZ());
   gp_XYZ        Coord0;
@@ -532,8 +533,8 @@ gp_Pnt2d ElCLib::CircleValue(const double U, const gp_Ax22d& Pos, const double R
   const gp_XY& XDir = Pos.XDirection().XY();
   const gp_XY& YDir = Pos.YDirection().XY();
   const gp_XY& PLoc = Pos.Location().XY();
-  const double A1   = Radius * cos(U);
-  const double A2   = Radius * sin(U);
+  const double A1   = Radius * OccMath::cos(U);
+  const double A2   = Radius * OccMath::sin(U);
   return gp_Pnt2d(A1 * XDir.X() + A2 * YDir.X() + PLoc.X(),
                   A1 * XDir.Y() + A2 * YDir.Y() + PLoc.Y());
 }
@@ -548,8 +549,8 @@ gp_Pnt2d ElCLib::EllipseValue(const double    U,
   const gp_XY& XDir = Pos.XDirection().XY();
   const gp_XY& YDir = Pos.YDirection().XY();
   const gp_XY& PLoc = Pos.Location().XY();
-  const double A1   = MajorRadius * cos(U);
-  const double A2   = MinorRadius * sin(U);
+  const double A1   = MajorRadius * OccMath::cos(U);
+  const double A2   = MinorRadius * OccMath::sin(U);
   return gp_Pnt2d(A1 * XDir.X() + A2 * YDir.X() + PLoc.X(),
                   A1 * XDir.Y() + A2 * YDir.Y() + PLoc.Y());
 }
@@ -564,8 +565,8 @@ gp_Pnt2d ElCLib::HyperbolaValue(const double    U,
   const gp_XY& XDir = Pos.XDirection().XY();
   const gp_XY& YDir = Pos.YDirection().XY();
   const gp_XY& PLoc = Pos.Location().XY();
-  const double A1   = MajorRadius * std::cosh(U);
-  const double A2   = MinorRadius * std::sinh(U);
+  const double A1   = MajorRadius * OccMath::cosh(U);
+  const double A2   = MinorRadius * OccMath::sinh(U);
   return gp_Pnt2d(A1 * XDir.X() + A2 * YDir.X() + PLoc.X(),
                   A1 * XDir.Y() + A2 * YDir.Y() + PLoc.Y());
 }
@@ -605,8 +606,8 @@ void ElCLib::CircleD1(const double    U,
                       gp_Pnt2d&       P,
                       gp_Vec2d&       V1)
 {
-  const double Xc = Radius * cos(U);
-  const double Yc = Radius * sin(U);
+  const double Xc = Radius * OccMath::cos(U);
+  const double Yc = Radius * OccMath::sin(U);
   const gp_XY& Xdir(Pos.XDirection().XY());
   const gp_XY& Ydir(Pos.YDirection().XY());
   gp_XY        Vxy;
@@ -627,8 +628,8 @@ void ElCLib::EllipseD1(const double    U,
                        gp_Pnt2d&       P,
                        gp_Vec2d&       V1)
 {
-  const double Xc = cos(U);
-  const double Yc = sin(U);
+  const double Xc = OccMath::cos(U);
+  const double Yc = OccMath::sin(U);
   const gp_XY& Xdir((Pos.XDirection()).XY());
   const gp_XY& Ydir((Pos.YDirection()).XY());
   gp_XY        Vxy;
@@ -650,8 +651,8 @@ void ElCLib::HyperbolaD1(const double    U,
                          gp_Pnt2d&       P,
                          gp_Vec2d&       V1)
 {
-  const double Xc = std::cosh(U);
-  const double Yc = std::sinh(U);
+  const double Xc = OccMath::cosh(U);
+  const double Yc = OccMath::sinh(U);
   const gp_XY& Xdir((Pos.XDirection()).XY());
   const gp_XY& Ydir((Pos.YDirection()).XY());
   gp_XY        Vxy;
@@ -700,8 +701,8 @@ void ElCLib::CircleD2(const double    U,
 {
   const gp_XY& Xdir(Pos.XDirection().XY());
   const gp_XY& Ydir(Pos.YDirection().XY());
-  const double Xc = Radius * cos(U);
-  const double Yc = Radius * sin(U);
+  const double Xc = Radius * OccMath::cos(U);
+  const double Yc = Radius * OccMath::sin(U);
   gp_XY        Vxy;
   // V2 :
   Vxy.SetLinearForm(Xc, Xdir, Yc, Ydir);
@@ -727,8 +728,8 @@ void ElCLib::EllipseD2(const double    U,
 {
   const gp_XY& Xdir(Pos.XDirection().XY());
   const gp_XY& Ydir(Pos.YDirection().XY());
-  const double Xc = cos(U);
-  const double Yc = sin(U);
+  const double Xc = OccMath::cos(U);
+  const double Yc = OccMath::sin(U);
   gp_XY        Vxy;
 
   // V2 :
@@ -757,8 +758,8 @@ void ElCLib::HyperbolaD2(const double    U,
 {
   const gp_XY& Xdir(Pos.XDirection().XY());
   const gp_XY& Ydir(Pos.YDirection().XY());
-  const double Xc = std::cosh(U);
-  const double Yc = std::sinh(U);
+  const double Xc = OccMath::cosh(U);
+  const double Yc = OccMath::sinh(U);
   gp_XY        Vxy;
 
   // V2 :
@@ -817,8 +818,8 @@ void ElCLib::CircleD3(const double    U,
   gp_XY        Vxy;
   const gp_XY& Xdir(Pos.XDirection().XY());
   const gp_XY& Ydir(Pos.YDirection().XY());
-  const double Xc = Radius * cos(U);
-  const double Yc = Radius * sin(U);
+  const double Xc = Radius * OccMath::cos(U);
+  const double Yc = Radius * OccMath::sin(U);
 
   // V2 :
   Vxy.SetLinearForm(Xc, Xdir, Yc, Ydir);
@@ -851,8 +852,8 @@ void ElCLib::EllipseD3(const double    U,
 {
   const gp_XY& Xdir(Pos.XDirection().XY());
   const gp_XY& Ydir(Pos.YDirection().XY());
-  const double Xc = cos(U);
-  const double Yc = sin(U);
+  const double Xc = OccMath::cos(U);
+  const double Yc = OccMath::sin(U);
   gp_XY        Vxy;
 
   // V2 :
@@ -886,8 +887,8 @@ void ElCLib::HyperbolaD3(const double    U,
 {
   const gp_XY& Xdir(Pos.XDirection().XY());
   const gp_XY& Ydir(Pos.YDirection().XY());
-  const double Xc = std::cosh(U);
-  const double Yc = std::sinh(U);
+  const double Xc = OccMath::cosh(U);
+  const double Yc = OccMath::sinh(U);
   gp_XY        Vxy;
 
   // V2 :
@@ -924,28 +925,28 @@ gp_Vec ElCLib::CircleDN(const double U, const gp_Ax2& Pos, const double Radius, 
   double Xc = 0, Yc = 0;
   if (N == 1)
   {
-    Xc = Radius * -sin(U);
-    Yc = Radius * cos(U);
+    Xc = Radius * -OccMath::sin(U);
+    Yc = Radius * OccMath::cos(U);
   }
   else if ((N + 2) % 4 == 0)
   {
-    Xc = Radius * -cos(U);
-    Yc = Radius * -sin(U);
+    Xc = Radius * -OccMath::cos(U);
+    Yc = Radius * -OccMath::sin(U);
   }
   else if ((N + 1) % 4 == 0)
   {
-    Xc = Radius * sin(U);
-    Yc = Radius * -cos(U);
+    Xc = Radius * OccMath::sin(U);
+    Yc = Radius * -OccMath::cos(U);
   }
   else if (N % 4 == 0)
   {
-    Xc = Radius * cos(U);
-    Yc = Radius * sin(U);
+    Xc = Radius * OccMath::cos(U);
+    Yc = Radius * OccMath::sin(U);
   }
   else if ((N - 1) % 4 == 0)
   {
-    Xc = Radius * -sin(U);
-    Yc = Radius * cos(U);
+    Xc = Radius * -OccMath::sin(U);
+    Yc = Radius * OccMath::cos(U);
   }
   gp_XYZ Coord1(Pos.XDirection().XYZ());
   Coord1.SetLinearForm(Xc, Coord1, Yc, Pos.YDirection().XYZ());
@@ -963,28 +964,28 @@ gp_Vec ElCLib::EllipseDN(const double  U,
   double Xc = 0, Yc = 0;
   if (N == 1)
   {
-    Xc = MajorRadius * -sin(U);
-    Yc = MinorRadius * cos(U);
+    Xc = MajorRadius * -OccMath::sin(U);
+    Yc = MinorRadius * OccMath::cos(U);
   }
   else if ((N + 2) % 4 == 0)
   {
-    Xc = MajorRadius * -cos(U);
-    Yc = MinorRadius * -sin(U);
+    Xc = MajorRadius * -OccMath::cos(U);
+    Yc = MinorRadius * -OccMath::sin(U);
   }
   else if ((N + 1) % 4 == 0)
   {
-    Xc = MajorRadius * sin(U);
-    Yc = MinorRadius * -cos(U);
+    Xc = MajorRadius * OccMath::sin(U);
+    Yc = MinorRadius * -OccMath::cos(U);
   }
   else if (N % 4 == 0)
   {
-    Xc = MajorRadius * cos(U);
-    Yc = MinorRadius * sin(U);
+    Xc = MajorRadius * OccMath::cos(U);
+    Yc = MinorRadius * OccMath::sin(U);
   }
   else if ((N - 1) % 4 == 0)
   {
-    Xc = MajorRadius * -sin(U);
-    Yc = MinorRadius * cos(U);
+    Xc = MajorRadius * -OccMath::sin(U);
+    Yc = MinorRadius * OccMath::cos(U);
   }
   gp_XYZ Coord1(Pos.XDirection().XYZ());
   Coord1.SetLinearForm(Xc, Coord1, Yc, Pos.YDirection().XYZ());
@@ -1002,13 +1003,13 @@ gp_Vec ElCLib::HyperbolaDN(const double  U,
   double Xc = 0, Yc = 0;
   if (IsOdd(N))
   {
-    Xc = MajorRadius * std::sinh(U);
-    Yc = MinorRadius * std::cosh(U);
+    Xc = MajorRadius * OccMath::sinh(U);
+    Yc = MinorRadius * OccMath::cosh(U);
   }
   else if (IsEven(N))
   {
-    Xc = MajorRadius * std::cosh(U);
-    Yc = MinorRadius * std::sinh(U);
+    Xc = MajorRadius * OccMath::cosh(U);
+    Yc = MinorRadius * OccMath::sinh(U);
   }
   gp_XYZ Coord1(Pos.XDirection().XYZ());
   Coord1.SetLinearForm(Xc, Coord1, Yc, Pos.YDirection().XYZ());
@@ -1062,28 +1063,28 @@ gp_Vec2d ElCLib::CircleDN(const double U, const gp_Ax22d& Pos, const double Radi
   double Xc = 0, Yc = 0;
   if (N == 1)
   {
-    Xc = Radius * -sin(U);
-    Yc = Radius * cos(U);
+    Xc = Radius * -OccMath::sin(U);
+    Yc = Radius * OccMath::cos(U);
   }
   else if ((N + 2) % 4 == 0)
   {
-    Xc = Radius * -cos(U);
-    Yc = Radius * -sin(U);
+    Xc = Radius * -OccMath::cos(U);
+    Yc = Radius * -OccMath::sin(U);
   }
   else if ((N + 1) % 4 == 0)
   {
-    Xc = Radius * sin(U);
-    Yc = Radius * -cos(U);
+    Xc = Radius * OccMath::sin(U);
+    Yc = Radius * -OccMath::cos(U);
   }
   else if (N % 4 == 0)
   {
-    Xc = Radius * cos(U);
-    Yc = Radius * sin(U);
+    Xc = Radius * OccMath::cos(U);
+    Yc = Radius * OccMath::sin(U);
   }
   else if ((N - 1) % 4 == 0)
   {
-    Xc = Radius * -sin(U);
-    Yc = Radius * cos(U);
+    Xc = Radius * -OccMath::sin(U);
+    Yc = Radius * OccMath::cos(U);
   }
   gp_XY        Xdir(Pos.XDirection().XY());
   const gp_XY& Ydir(Pos.YDirection().XY());
@@ -1102,28 +1103,28 @@ gp_Vec2d ElCLib::EllipseDN(const double    U,
   double Xc = 0, Yc = 0;
   if (N == 1)
   {
-    Xc = MajorRadius * -sin(U);
-    Yc = MinorRadius * cos(U);
+    Xc = MajorRadius * -OccMath::sin(U);
+    Yc = MinorRadius * OccMath::cos(U);
   }
   else if ((N + 2) % 4 == 0)
   {
-    Xc = MajorRadius * -cos(U);
-    Yc = MinorRadius * -sin(U);
+    Xc = MajorRadius * -OccMath::cos(U);
+    Yc = MinorRadius * -OccMath::sin(U);
   }
   else if ((N + 1) % 4 == 0)
   {
-    Xc = MajorRadius * sin(U);
-    Yc = MinorRadius * -cos(U);
+    Xc = MajorRadius * OccMath::sin(U);
+    Yc = MinorRadius * -OccMath::cos(U);
   }
   else if (N % 4 == 0)
   {
-    Xc = MajorRadius * cos(U);
-    Yc = MinorRadius * sin(U);
+    Xc = MajorRadius * OccMath::cos(U);
+    Yc = MinorRadius * OccMath::sin(U);
   }
   else if ((N - 1) % 4 == 0)
   {
-    Xc = MajorRadius * -sin(U);
-    Yc = MinorRadius * cos(U);
+    Xc = MajorRadius * -OccMath::sin(U);
+    Yc = MinorRadius * OccMath::cos(U);
   }
   gp_XY        Xdir(Pos.XDirection().XY());
   const gp_XY& Ydir(Pos.YDirection().XY());
@@ -1142,13 +1143,13 @@ gp_Vec2d ElCLib::HyperbolaDN(const double    U,
   double Xc = 0, Yc = 0;
   if (IsOdd(N))
   {
-    Xc = MajorRadius * std::sinh(U);
-    Yc = MinorRadius * std::cosh(U);
+    Xc = MajorRadius * OccMath::sinh(U);
+    Yc = MinorRadius * OccMath::cosh(U);
   }
   else if (IsEven(N))
   {
-    Xc = MajorRadius * std::cosh(U);
-    Yc = MinorRadius * std::sinh(U);
+    Xc = MajorRadius * OccMath::cosh(U);
+    Yc = MinorRadius * OccMath::sinh(U);
   }
   gp_XY        Xdir(Pos.XDirection().XY());
   const gp_XY& Ydir(Pos.YDirection().XY());
@@ -1258,9 +1259,9 @@ double ElCLib::HyperbolaParameter(const gp_Ax2& Pos,
   const double sht = gp_Vec(Pos.Location(), P).Dot(gp_Vec(Pos.YDirection())) / MinorRadius;
 
 #if defined(__QNX__)
-  return std::asinh(sht);
+  return OccMath::asinh(sht);
 #else
-  return asinh(sht);
+  return OccMath::asinh(sht);
 #endif
 }
 
@@ -1320,9 +1321,9 @@ double ElCLib::HyperbolaParameter(const gp_Ax22d& Pos,
   const gp_Vec2d& V(Pos.YDirection().XY());
   const double    sht = gp_Vec2d(Pos.Location(), P).Dot(V) / MinorRadius;
 #if defined(__QNX__)
-  return std::asinh(sht);
+  return OccMath::asinh(sht);
 #else
-  return asinh(sht);
+  return OccMath::asinh(sht);
 #endif
 }
 

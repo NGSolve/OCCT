@@ -17,6 +17,7 @@
 // abv 17.11.99: renamed from StepPDR_MakeUnitAndToleranceContext and merged with STEPControl_Unit
 // abv 30.02.00: ability to write file in units other than MM
 
+#include <OccMath.hxx>
 #include <StepBasic_ConversionBasedUnitAndAreaUnit.hxx>
 #include <StepBasic_ConversionBasedUnitAndLengthUnit.hxx>
 #include <StepBasic_ConversionBasedUnitAndPlaneAngleUnit.hxx>
@@ -458,7 +459,7 @@ int STEPConstruct_UnitContext::ComputeFactors(const occ::handle<StepBasic_NamedU
     af = parameter * 1000. / aCascadeUnit;
 #endif
     areaDone   = true;
-    areaFactor = pow(af, 2);
+    areaFactor = OccMath::pow(af, 2);
   }
   else if (aUnit->IsKind(STANDARD_TYPE(StepBasic_ConversionBasedUnitAndVolumeUnit))
            || aUnit->IsKind(STANDARD_TYPE(StepBasic_SiUnitAndVolumeUnit)))
@@ -470,7 +471,7 @@ int STEPConstruct_UnitContext::ComputeFactors(const occ::handle<StepBasic_NamedU
     af = parameter * 1000. / aCascadeUnit;
 #endif
     volumeDone   = true;
-    volumeFactor = pow(af, 3);
+    volumeFactor = OccMath::pow(af, 3);
   }
   return status;
 }

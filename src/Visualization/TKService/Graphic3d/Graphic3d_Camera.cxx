@@ -13,6 +13,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <Graphic3d_Camera.hxx>
 
 #include <gp_Pln.hxx>
@@ -55,9 +56,9 @@ static double zEpsilon(const double theValue)
   {
     return FLT_MIN;
   }
-  double aLogRadix = std::log10(anAbsValue) / std::log10(FLT_RADIX);
+  double aLogRadix = OccMath::log10(anAbsValue) / OccMath::log10(FLT_RADIX);
   double aExp      = std::floor(aLogRadix);
-  return FLT_EPSILON * std::pow(FLT_RADIX, aExp);
+  return FLT_EPSILON * OccMath::pow(FLT_RADIX, aExp);
 }
 
 //! Convert camera definition to Ax3
@@ -83,7 +84,7 @@ Graphic3d_Camera::Graphic3d_Camera()
       myFOVy(45.0),
       myFOVx(45.0),
       myFOV2d(180.0),
-      myFOVyTan(std::tan(DTR_HALF * 45.0)),
+      myFOVyTan(OccMath::tan(DTR_HALF * 45.0)),
       myZNear(DEFAULT_ZNEAR),
       myZFar(DEFAULT_ZFAR),
       myAspect(1.0),
@@ -112,7 +113,7 @@ Graphic3d_Camera::Graphic3d_Camera(const occ::handle<Graphic3d_Camera>& theOther
       myFOVy(45.0),
       myFOVx(45.0),
       myFOV2d(180.0),
-      myFOVyTan(std::tan(DTR_HALF * 45.0)),
+      myFOVyTan(OccMath::tan(DTR_HALF * 45.0)),
       myZNear(DEFAULT_ZNEAR),
       myZFar(DEFAULT_ZFAR),
       myAspect(1.0),
@@ -422,7 +423,7 @@ void Graphic3d_Camera::SetFOVy(const double theFOVy)
 
   myFOVy    = theFOVy;
   myFOVx    = theFOVy * myAspect;
-  myFOVyTan = std::tan(DTR_HALF * myFOVy);
+  myFOVyTan = OccMath::tan(DTR_HALF * myFOVy);
 
   InvalidateProjection();
 }
@@ -769,7 +770,7 @@ void Graphic3d_Camera::Frustum(gp_Pln& theLeft,
   gp_Vec aDirTop    = -anUp;
   if (!IsOrthographic())
   {
-    double aHFOVHor = std::atan(std::tan(DTR_HALF * FOVy()) * Aspect());
+    double aHFOVHor = OccMath::atan(OccMath::tan(DTR_HALF * FOVy()) * Aspect());
     double aHFOVVer = DTR_HALF * FOVy();
     aDirLeft.Rotate(gp_Ax1(gp::Origin(), anUp), aHFOVHor);
     aDirRight.Rotate(gp_Ax1(gp::Origin(), anUp), -aHFOVHor);
@@ -1352,10 +1353,10 @@ bool Graphic3d_Camera::FitMinMax(const Bnd_Box& theBox,
   // 4) Determine new zooming in view space.
 
   // 1. Determine normalized projection asymmetry (if any).
-  double anAssymX = std::tan((aCamSide).Angle(aFrustumPlane[1].Axis().Direction()))
-                    - std::tan((-aCamSide).Angle(aFrustumPlane[2].Axis().Direction()));
-  double anAssymY = std::tan((aCamUp).Angle(aFrustumPlane[3].Axis().Direction()))
-                    - std::tan((-aCamUp).Angle(aFrustumPlane[4].Axis().Direction()));
+  double anAssymX = OccMath::tan((aCamSide).Angle(aFrustumPlane[1].Axis().Direction()))
+                    - OccMath::tan((-aCamSide).Angle(aFrustumPlane[2].Axis().Direction()));
+  double anAssymY = OccMath::tan((aCamUp).Angle(aFrustumPlane[3].Axis().Direction()))
+                    - OccMath::tan((-aCamUp).Angle(aFrustumPlane[4].Axis().Direction()));
 
   // 2. Determine how far should be the frustum planes placed from center
   //    of bounding box, in order to match the bounding box closely.
@@ -1390,17 +1391,17 @@ bool Graphic3d_Camera::FitMinMax(const Bnd_Box& theBox,
   //                            //
   //                      (frustum plane)
   aFitDistance[1] *=
-    std::sqrt(1 + std::pow(std::tan(aCamSide.Angle(aFrustumPlane[1].Axis().Direction())), 2.0));
+    std::sqrt(1 + OccMath::pow(OccMath::tan(aCamSide.Angle(aFrustumPlane[1].Axis().Direction())), 2.0));
   aFitDistance[2] *=
-    std::sqrt(1 + std::pow(std::tan((-aCamSide).Angle(aFrustumPlane[2].Axis().Direction())), 2.0));
+    std::sqrt(1 + OccMath::pow(OccMath::tan((-aCamSide).Angle(aFrustumPlane[2].Axis().Direction())), 2.0));
   aFitDistance[3] *=
-    std::sqrt(1 + std::pow(std::tan(aCamUp.Angle(aFrustumPlane[3].Axis().Direction())), 2.0));
+    std::sqrt(1 + OccMath::pow(OccMath::tan(aCamUp.Angle(aFrustumPlane[3].Axis().Direction())), 2.0));
   aFitDistance[4] *=
-    std::sqrt(1 + std::pow(std::tan((-aCamUp).Angle(aFrustumPlane[4].Axis().Direction())), 2.0));
+    std::sqrt(1 + OccMath::pow(OccMath::tan((-aCamUp).Angle(aFrustumPlane[4].Axis().Direction())), 2.0));
   aFitDistance[5] *=
-    std::sqrt(1 + std::pow(std::tan(aCamDir.Angle(aFrustumPlane[5].Axis().Direction())), 2.0));
+    std::sqrt(1 + OccMath::pow(OccMath::tan(aCamDir.Angle(aFrustumPlane[5].Axis().Direction())), 2.0));
   aFitDistance[6] *=
-    std::sqrt(1 + std::pow(std::tan((-aCamDir).Angle(aFrustumPlane[6].Axis().Direction())), 2.0));
+    std::sqrt(1 + OccMath::pow(OccMath::tan((-aCamDir).Angle(aFrustumPlane[6].Axis().Direction())), 2.0));
 
   double aViewSizeXv = aFitDistance[1] + aFitDistance[2];
   double aViewSizeYv = aFitDistance[3] + aFitDistance[4];

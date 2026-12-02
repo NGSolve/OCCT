@@ -14,6 +14,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <Prs3d_ToolCylinder.hxx>
 
 #include <Graphic3d_ArrayOfTriangles.hxx>
@@ -42,7 +43,7 @@ gp_Pnt Prs3d_ToolCylinder::Vertex(const double theU, const double theV) const
 {
   const double aU      = theU * M_PI * 2.0;
   const double aRadius = myBottomRadius + (myTopRadius - myBottomRadius) * theV;
-  return gp_Pnt(std::cos(aU) * aRadius, std::sin(aU) * aRadius, theV * myHeight);
+  return gp_Pnt(OccMath::cos(aU) * aRadius, OccMath::sin(aU) * aRadius, theV * myHeight);
 }
 
 //=================================================================================================
@@ -50,7 +51,7 @@ gp_Pnt Prs3d_ToolCylinder::Vertex(const double theU, const double theV) const
 gp_Dir Prs3d_ToolCylinder::Normal(const double theU, const double) const
 {
   const double aU = theU * M_PI * 2.0;
-  return gp_Dir(std::cos(aU) * myHeight, std::sin(aU) * myHeight, myBottomRadius - myTopRadius);
+  return gp_Dir(OccMath::cos(aU) * myHeight, OccMath::sin(aU) * myHeight, myBottomRadius - myTopRadius);
 }
 
 //=================================================================================================

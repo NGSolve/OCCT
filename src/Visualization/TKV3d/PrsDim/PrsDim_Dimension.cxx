@@ -13,6 +13,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <PrsDim_Dimension.hxx>
 
 #include <PrsDim.hxx>
@@ -1413,7 +1414,7 @@ void PrsDim_Dimension::PointsForArrow(const gp_Pnt& thePeakPnt,
   gp_Pnt anArrowEnd = ElCLib::Value(theArrowLength, anArrowLin);
   gp_Lin anEdgeLin(anArrowEnd, theDirection.Crossed(thePlane));
 
-  double anEdgeLength = std::tan(theArrowAngle) * theArrowLength;
+  double anEdgeLength = OccMath::tan(theArrowAngle) * theArrowLength;
 
   theSidePnt1 = ElCLib::Value(anEdgeLength, anEdgeLin);
   theSidePnt2 = ElCLib::Value(-anEdgeLength, anEdgeLin);

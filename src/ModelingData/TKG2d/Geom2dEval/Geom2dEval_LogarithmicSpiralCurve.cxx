@@ -11,6 +11,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <Geom2dEval_LogarithmicSpiralCurve.hxx>
 
 #include <gp_Trsf2d.hxx>
@@ -165,9 +166,9 @@ gp_Pnt2d Geom2dEval_LogarithmicSpiralCurve::EvalD0(const double U) const
   const gp_XY& aXD = myPosition.Direction().XY();
   const gp_XY  aYD(-aXD.Y(), aXD.X());
 
-  const double aExp  = myScale * std::exp(myGrowthExponent * U);
-  const double aCosU = std::cos(U);
-  const double aSinU = std::sin(U);
+  const double aExp  = myScale * OccMath::exp(myGrowthExponent * U);
+  const double aCosU = OccMath::cos(U);
+  const double aSinU = OccMath::sin(U);
 
   return gp_Pnt2d(anO + aExp * aCosU * aXD + aExp * aSinU * aYD);
 }
@@ -180,10 +181,10 @@ Geom2d_Curve::ResD1 Geom2dEval_LogarithmicSpiralCurve::EvalD1(const double U) co
   const gp_XY& aXD = myPosition.Direction().XY();
   const gp_XY  aYD(-aXD.Y(), aXD.X());
 
-  const double aExp  = myScale * std::exp(myGrowthExponent * U);
+  const double aExp  = myScale * OccMath::exp(myGrowthExponent * U);
   const double aB    = myGrowthExponent;
-  const double aCosU = std::cos(U);
-  const double aSinU = std::sin(U);
+  const double aCosU = OccMath::cos(U);
+  const double aSinU = OccMath::sin(U);
 
   Geom2d_Curve::ResD1 aResult;
   aResult.Point = gp_Pnt2d(anO + aExp * aCosU * aXD + aExp * aSinU * aYD);
@@ -202,11 +203,11 @@ Geom2d_Curve::ResD2 Geom2dEval_LogarithmicSpiralCurve::EvalD2(const double U) co
   const gp_XY& aXD = myPosition.Direction().XY();
   const gp_XY  aYD(-aXD.Y(), aXD.X());
 
-  const double aExp  = myScale * std::exp(myGrowthExponent * U);
+  const double aExp  = myScale * OccMath::exp(myGrowthExponent * U);
   const double aB    = myGrowthExponent;
   const double aB2   = aB * aB;
-  const double aCosU = std::cos(U);
-  const double aSinU = std::sin(U);
+  const double aCosU = OccMath::cos(U);
+  const double aSinU = OccMath::sin(U);
 
   Geom2d_Curve::ResD2 aResult;
   aResult.Point = gp_Pnt2d(anO + aExp * aCosU * aXD + aExp * aSinU * aYD);
@@ -228,12 +229,12 @@ Geom2d_Curve::ResD3 Geom2dEval_LogarithmicSpiralCurve::EvalD3(const double U) co
   const gp_XY& aXD = myPosition.Direction().XY();
   const gp_XY  aYD(-aXD.Y(), aXD.X());
 
-  const double aExp  = myScale * std::exp(myGrowthExponent * U);
+  const double aExp  = myScale * OccMath::exp(myGrowthExponent * U);
   const double aB    = myGrowthExponent;
   const double aB2   = aB * aB;
   const double aB3   = aB2 * aB;
-  const double aCosU = std::cos(U);
-  const double aSinU = std::sin(U);
+  const double aCosU = OccMath::cos(U);
+  const double aSinU = OccMath::sin(U);
 
   Geom2d_Curve::ResD3 aResult;
   aResult.Point = gp_Pnt2d(anO + aExp * aCosU * aXD + aExp * aSinU * aYD);
@@ -276,9 +277,9 @@ gp_Vec2d Geom2dEval_LogarithmicSpiralCurve::EvalDN(const double U, const int N) 
   const gp_XY  aYD(-aXD.Y(), aXD.X());
 
   const double aB     = myGrowthExponent;
-  const double aScale = myScale * std::exp(aB * U);
-  const double aCosU  = std::cos(U);
-  const double aSinU  = std::sin(U);
+  const double aScale = myScale * OccMath::exp(aB * U);
+  const double aCosU  = OccMath::cos(U);
+  const double aSinU  = OccMath::sin(U);
 
   // d^N/dt^N [a*e^(b*t)*(cos(t) + i*sin(t))]
   // = a*e^(b*t) * (b+i)^N * (cos(t) + i*sin(t))

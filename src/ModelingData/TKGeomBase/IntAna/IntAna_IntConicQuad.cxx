@@ -22,6 +22,7 @@
 #define CREATE IntAna_IntConicQuad::IntAna_IntConicQuad
 #define PERFORM void IntAna_IntConicQuad::Perform
 
+#include <OccMath.hxx>
 #include <ElCLib.hxx>
 #include <gp_Circ.hxx>
 #include <gp_Circ2d.hxx>
@@ -385,7 +386,7 @@ PERFORM(const gp_Hypr& H, const IntAna_Quadric& Quad)
         double t = HyperQuadPol.Value(i);
         if (t >= RealEpsilon())
         {
-          double Lnt                = std::log(t);
+          double Lnt                = OccMath::log(t);
           paramonc[bonnessolutions] = Lnt;
           pnts[bonnessolutions]     = ElCLib::HyperbolaValue(Lnt, H.Position(), R, r);
           bonnessolutions++;

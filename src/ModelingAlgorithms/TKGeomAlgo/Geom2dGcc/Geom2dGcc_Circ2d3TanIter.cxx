@@ -24,6 +24,7 @@
 //                                                  Courbes.              +
 //=========================================================================
 
+#include <OccMath.hxx>
 #include <GccAna_Circ2d3Tan.hxx>
 #include <GccEnt_BadQualifier.hxx>
 #include <GccEnt_QualifiedCirc.hxx>
@@ -246,8 +247,8 @@ Geom2dGcc_Circ2d3TanIter::Geom2dGcc_Circ2d3TanIter(const GccEnt_QualifiedCirc& Q
     Func.Value(Ufirst, Umin);
     gp_Pnt2d centre1(C1.Location());
     double   R1 = C1.Radius();
-    gp_Pnt2d point1(centre1.XY() + R1 * gp_XY(std::cos(Ufirst(1)), std::sin(Ufirst(1))));
-    gp_Vec2d Tan1(gp_XY(-std::sin(Ufirst(1)), std::cos(Ufirst(1))));
+    gp_Pnt2d point1(centre1.XY() + R1 * gp_XY(OccMath::cos(Ufirst(1)), OccMath::sin(Ufirst(1))));
+    gp_Vec2d Tan1(gp_XY(-OccMath::sin(Ufirst(1)), OccMath::cos(Ufirst(1))));
     gp_Pnt2d point2, point3;
     //     gp_Vec2d Tan2,Tan3,Nor2,Nor3;
     gp_Vec2d Tan2, Tan3;
@@ -394,12 +395,12 @@ Geom2dGcc_Circ2d3TanIter::Geom2dGcc_Circ2d3TanIter(const GccEnt_QualifiedCirc& Q
     Func.Value(Ufirst, Umin);
     gp_Pnt2d centre1(C1.Location());
     double   R1 = C1.Radius();
-    gp_Pnt2d point1(centre1.XY() + R1 * gp_XY(std::cos(Ufirst(1)), std::sin(Ufirst(1))));
-    gp_Vec2d Tan1(gp_XY(-std::sin(Ufirst(1)), std::cos(Ufirst(1))));
+    gp_Pnt2d point1(centre1.XY() + R1 * gp_XY(OccMath::cos(Ufirst(1)), OccMath::sin(Ufirst(1))));
+    gp_Vec2d Tan1(gp_XY(-OccMath::sin(Ufirst(1)), OccMath::cos(Ufirst(1))));
     gp_Pnt2d centre2(C2.Location());
     double   R2 = C2.Radius();
-    gp_Pnt2d point2(centre2.XY() + R2 * gp_XY(std::cos(Ufirst(2)), std::sin(Ufirst(2))));
-    gp_Vec2d Tan2(gp_XY(-std::sin(Ufirst(2)), std::cos(Ufirst(2))));
+    gp_Pnt2d point2(centre2.XY() + R2 * gp_XY(OccMath::cos(Ufirst(2)), OccMath::sin(Ufirst(2))));
+    gp_Vec2d Tan2(gp_XY(-OccMath::sin(Ufirst(2)), OccMath::cos(Ufirst(2))));
     gp_Pnt2d point3;
     gp_Vec2d Tan3;
     Geom2dGcc_CurveTool::D1(Cu3, Ufirst(3), point3, Tan3);
@@ -842,7 +843,7 @@ Geom2dGcc_Circ2d3TanIter::Geom2dGcc_Circ2d3TanIter(const Geom2dGcc_QCurve& Quali
     {
       cirsol = circ.ThisSolution(1);
       gp_Pnt2d centre(cirsol.Location());
-      gp_Vec2d Tan3(-std::sin(Ufirst(1)), std::cos(Ufirst(1)));
+      gp_Vec2d Tan3(-OccMath::sin(Ufirst(1)), OccMath::cos(Ufirst(1)));
       double   normetan1 = Tan1.Magnitude();
       double   normetan2 = Tan2.Magnitude();
       double   normetan3 = Tan3.Magnitude();
@@ -972,8 +973,8 @@ Geom2dGcc_Circ2d3TanIter::Geom2dGcc_Circ2d3TanIter(const Geom2dGcc_QCurve& Quali
     {
       cirsol = circ.ThisSolution(1);
       gp_Pnt2d centre(cirsol.Location());
-      gp_Vec2d Tan2(-std::sin(Ufirst(2)), std::cos(Ufirst(2)));
-      gp_Vec2d Tan1(-std::sin(Ufirst(1)), std::cos(Ufirst(1)));
+      gp_Vec2d Tan2(-OccMath::sin(Ufirst(2)), OccMath::cos(Ufirst(2)));
+      gp_Vec2d Tan1(-OccMath::sin(Ufirst(1)), OccMath::cos(Ufirst(1)));
       double   normetan1 = Tan1.Magnitude();
       double   normetan2 = Tan2.Magnitude();
       double   normetan3 = Tan3.Magnitude();
@@ -1102,7 +1103,7 @@ Geom2dGcc_Circ2d3TanIter::Geom2dGcc_Circ2d3TanIter(const GccEnt_QualifiedLin& Qu
       gp_Pnt2d centre(cirsol.Location());
       double   pscal = centre.XY().Dot(gp_XY(-L1.Direction().Y(), L1.Direction().X()));
       gp_Vec2d Tan1(L1.Direction().XY());
-      gp_Vec2d Tan3(-std::sin(Ufirst(1)), std::cos(Ufirst(1)));
+      gp_Vec2d Tan3(-OccMath::sin(Ufirst(1)), OccMath::cos(Ufirst(1)));
       double   normetan1 = Tan1.Magnitude();
       double   normetan2 = Tan2.Magnitude();
       double   normetan3 = Tan3.Magnitude();
@@ -1229,7 +1230,7 @@ Geom2dGcc_Circ2d3TanIter::Geom2dGcc_Circ2d3TanIter(const GccEnt_QualifiedCirc& Q
     Root.Root(Ufirst);
     gp_Pnt2d centre1(C1.Location());
     double   R1 = C1.Radius();
-    gp_Pnt2d point1(centre1.XY() + R1 * gp_XY(std::cos(Ufirst(1)), std::sin(Ufirst(1))));
+    gp_Pnt2d point1(centre1.XY() + R1 * gp_XY(OccMath::cos(Ufirst(1)), OccMath::sin(Ufirst(1))));
     gp_Pnt2d centre2(L2.Location());
     gp_Pnt2d point2(centre2.XY() + Ufirst(2) * L2.Direction().XY());
     gp_Pnt2d point3;
@@ -1240,7 +1241,7 @@ Geom2dGcc_Circ2d3TanIter::Geom2dGcc_Circ2d3TanIter(const GccEnt_QualifiedCirc& Q
     {
       cirsol = circ.ThisSolution(1);
       gp_Pnt2d centre(cirsol.Location());
-      gp_Vec2d Tan1(-std::sin(Ufirst(1)), std::cos(Ufirst(1)));
+      gp_Vec2d Tan1(-OccMath::sin(Ufirst(1)), OccMath::cos(Ufirst(1)));
       gp_Vec2d Tan2(L2.Direction().XY());
       double   normetan1 = Tan1.Magnitude();
       double   normetan2 = Tan2.Magnitude();
@@ -1374,7 +1375,7 @@ Geom2dGcc_Circ2d3TanIter::Geom2dGcc_Circ2d3TanIter(const GccEnt_QualifiedCirc& Q
     Func.Value(Ufirst, Umin);
     gp_Pnt2d centre1(C1.Location());
     double   R1 = C1.Radius();
-    gp_Pnt2d point1(centre1.XY() + R1 * gp_XY(std::cos(Ufirst(1)), std::sin(Ufirst(1))));
+    gp_Pnt2d point1(centre1.XY() + R1 * gp_XY(OccMath::cos(Ufirst(1)), OccMath::sin(Ufirst(1))));
     gp_Pnt2d point2;
     //     gp_Vec2d Tan2,Nor2;
     gp_Vec2d Tan2;
@@ -1384,8 +1385,8 @@ Geom2dGcc_Circ2d3TanIter::Geom2dGcc_Circ2d3TanIter(const GccEnt_QualifiedCirc& Q
     {
       cirsol = circ.ThisSolution(1);
       gp_Pnt2d centre(cirsol.Location());
-      gp_Vec2d Tan1(-std::sin(Ufirst(1)), std::cos(Ufirst(1)));
-      gp_Vec2d Tan3(-std::sin(Ufirst(3)), std::cos(Ufirst(3)));
+      gp_Vec2d Tan1(-OccMath::sin(Ufirst(1)), OccMath::cos(Ufirst(1)));
+      gp_Vec2d Tan3(-OccMath::sin(Ufirst(3)), OccMath::cos(Ufirst(3)));
       double   normetan2 = Tan2.Magnitude();
       gp_Vec2d Vec1(point1, centre);
       gp_Vec2d Vec2(point2, centre);

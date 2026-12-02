@@ -12,6 +12,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <gp_Circ2d.hxx>
 #include <gp_Vec2d.hxx>
 #include <IntAna2d_AnaIntersection.hxx>
@@ -111,11 +112,11 @@ void IntAna2d_AnaIntersection::Perform(const gp_Circ2d& C1, const gp_Circ2d& C2)
 
     if (std::abs(cost1) <= 0.707)
     {
-      ang1 = std::acos(cost1);
+      ang1 = OccMath::acos(cost1);
     }
     else
     {
-      ang1 = std::asin(sint1);
+      ang1 = OccMath::asin(sint1);
       if (cost1 < 0.0)
       {
         ang1 = M_PI - ang1;
@@ -123,11 +124,11 @@ void IntAna2d_AnaIntersection::Perform(const gp_Circ2d& C1, const gp_Circ2d& C2)
     }
     if (std::abs(cost2) <= 0.707)
     {
-      ang2 = std::acos(cost2);
+      ang2 = OccMath::acos(cost2);
     }
     else
     {
-      ang2 = std::asin(sint2);
+      ang2 = OccMath::asin(sint2);
       if (cost2 < 0.0)
       {
         ang2 = M_PI - ang2;

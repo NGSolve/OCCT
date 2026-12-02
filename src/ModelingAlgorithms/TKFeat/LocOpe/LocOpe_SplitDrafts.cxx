@@ -14,6 +14,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <LocOpe_SplitDrafts.hxx>
 
 #include <BRep_Builder.hxx>
@@ -1517,13 +1518,13 @@ static bool NewPlane(const TopoDS_Face& F,
         NormalF.Reverse();
       }
       double denom = std::sqrt(1 - a * a);
-      double Sina  = std::sin(Ang);
+      double Sina  = OccMath::sin(Ang);
       if (denom > std::abs(Sina))
       {
-        double phi    = std::atan2(b / denom, c / denom);
-        double theta0 = std::acos(Sina / denom);
+        double phi    = OccMath::atan2(b / denom, c / denom);
+        double theta0 = OccMath::acos(Sina / denom);
         Theta         = theta0 - phi;
-        if (std::cos(Theta) < 0.)
+        if (OccMath::cos(Theta) < 0.)
         {
           Theta = -theta0 - phi;
         }

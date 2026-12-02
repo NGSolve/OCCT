@@ -14,6 +14,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <BRepOffset.hxx>
 #include <BRep_Tool.hxx>
 #include <Geom_ConicalSurface.hxx>
@@ -92,19 +93,19 @@ occ::handle<Geom_Surface> BRepOffset::Surface(const occ::handle<Geom_Surface>& S
   {
     occ::handle<Geom_ConicalSurface> C      = occ::down_cast<Geom_ConicalSurface>(Surface);
     double                           Alpha  = C->SemiAngle();
-    double                           Radius = C->RefRadius() + Offset * std::cos(Alpha);
+    double                           Radius = C->RefRadius() + Offset * OccMath::cos(Alpha);
     gp_Ax3                           Axis   = C->Position();
     if (Radius >= 0.)
     {
       gp_Vec Z(Axis.Direction());
-      Z *= -Offset * std::sin(Alpha);
+      Z *= -Offset * OccMath::sin(Alpha);
       Axis.Translate(Z);
     }
     else
     {
       Radius = -Radius;
       gp_Vec Z(Axis.Direction());
-      Z *= -Offset * std::sin(Alpha);
+      Z *= -Offset * OccMath::sin(Alpha);
       Axis.Translate(Z);
       Axis.Rotate(gp_Ax1(Axis.Location(), Axis.Direction()), M_PI);
       Alpha = -Alpha;

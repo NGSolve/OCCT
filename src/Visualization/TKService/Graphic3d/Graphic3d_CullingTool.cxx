@@ -13,6 +13,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <Graphic3d_CullingTool.hxx>
 
 #include <Precision.hxx>
@@ -59,7 +60,7 @@ void Graphic3d_CullingTool::SetViewVolume(const occ::handle<Graphic3d_Camera>& t
   myCamScale = theCamera->IsOrthographic()
                  ? theCamera->Scale()
                  : 2.0
-                     * std::tan(theCamera->FOVy() * M_PI
+                     * OccMath::tan(theCamera->FOVy() * M_PI
                                 / 360.0); // same as theCamera->Scale()/theCamera->Distance()
 
   // Compute frustum points

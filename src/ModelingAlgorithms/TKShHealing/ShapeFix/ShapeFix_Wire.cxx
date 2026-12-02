@@ -44,6 +44,7 @@
 //                 one pcurve we make replace pcurve)
 //  PTV 26.06.2002  Remove regressions after fix OCC450
 
+#include <OccMath.hxx>
 #include <ShapeFix_Wire.hxx>
 
 #include <BRep_Builder.hxx>
@@ -151,7 +152,7 @@ void ShapeFix_Wire::SetPrecision(const double prec)
 
 void ShapeFix_Wire::SetMaxTailAngle(const double theMaxTailAngle)
 {
-  myMaxTailAngleSine = std::sin(theMaxTailAngle);
+  myMaxTailAngleSine = OccMath::sin(theMaxTailAngle);
   myMaxTailAngleSine = (myMaxTailAngleSine >= 0) ? myMaxTailAngleSine : 0;
 }
 

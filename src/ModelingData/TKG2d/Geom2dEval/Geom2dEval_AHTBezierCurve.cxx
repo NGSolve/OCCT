@@ -11,6 +11,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <Geom2dEval_AHTBezierCurve.hxx>
 
 #include <NCollection_LocalArray.hxx>
@@ -218,8 +219,8 @@ void evalMixedAHT(const NCollection_Array1<gp_Pnt2d>& thePoles,
   if (theAlpha > 0.0)
   {
     const double aAlphaU = theAlpha * theU;
-    const double aSinh   = std::sinh(aAlphaU);
-    const double aCosh   = std::cosh(aAlphaU);
+    const double aSinh   = OccMath::sinh(aAlphaU);
+    const double aCosh   = OccMath::cosh(aAlphaU);
     const double aAlpha2 = theAlpha * theAlpha;
     const double aAlpha3 = aAlpha2 * theAlpha;
 
@@ -291,8 +292,8 @@ void evalMixedAHT(const NCollection_Array1<gp_Pnt2d>& thePoles,
   if (theBeta > 0.0)
   {
     const double aBetaU = theBeta * theU;
-    const double aSin   = std::sin(aBetaU);
-    const double aCos   = std::cos(aBetaU);
+    const double aSin   = OccMath::sin(aBetaU);
+    const double aCos   = OccMath::cos(aBetaU);
     const double aBeta2 = theBeta * theBeta;
     const double aBeta3 = aBeta2 * theBeta;
 
@@ -588,16 +589,16 @@ void Geom2dEval_AHTBezierCurve::evalBasis(double theT, NCollection_Array1<double
   if (myAlpha > 0.0)
   {
     const double aAlphaT          = myAlpha * theT;
-    theBasis.ChangeValue(anIdx++) = std::sinh(aAlphaT);
-    theBasis.ChangeValue(anIdx++) = std::cosh(aAlphaT);
+    theBasis.ChangeValue(anIdx++) = OccMath::sinh(aAlphaT);
+    theBasis.ChangeValue(anIdx++) = OccMath::cosh(aAlphaT);
   }
 
   // Trigonometric part: sin(beta*t), cos(beta*t)
   if (myBeta > 0.0)
   {
     const double aBetaT           = myBeta * theT;
-    theBasis.ChangeValue(anIdx++) = std::sin(aBetaT);
-    theBasis.ChangeValue(anIdx++) = std::cos(aBetaT);
+    theBasis.ChangeValue(anIdx++) = OccMath::sin(aBetaT);
+    theBasis.ChangeValue(anIdx++) = OccMath::cos(aBetaT);
   }
 }
 
@@ -625,7 +626,7 @@ void Geom2dEval_AHTBezierCurve::evalBasisDeriv(double                      theT,
       {
         aCoeff *= (k - j);
       }
-      theBasisDeriv.ChangeValue(anIdx++) = aCoeff * std::pow(theT, k - theDerivOrder);
+      theBasisDeriv.ChangeValue(anIdx++) = aCoeff * OccMath::pow(theT, k - theDerivOrder);
     }
   }
 
@@ -636,8 +637,8 @@ void Geom2dEval_AHTBezierCurve::evalBasisDeriv(double                      theT,
   {
     const double aAlphaT     = myAlpha * theT;
     const double aAlphaPow   = powInt(myAlpha, theDerivOrder);
-    const double aSinh       = std::sinh(aAlphaT);
-    const double aCosh       = std::cosh(aAlphaT);
+    const double aSinh       = OccMath::sinh(aAlphaT);
+    const double aCosh       = OccMath::cosh(aAlphaT);
     const bool   isEvenDeriv = (theDerivOrder % 2 == 0);
 
     theBasisDeriv.ChangeValue(anIdx++) = aAlphaPow * (isEvenDeriv ? aSinh : aCosh);
@@ -653,8 +654,8 @@ void Geom2dEval_AHTBezierCurve::evalBasisDeriv(double                      theT,
     const double aBetaPow = powInt(myBeta, theDerivOrder);
     const double aPhase   = theDerivOrder * M_PI / 2.0;
 
-    theBasisDeriv.ChangeValue(anIdx++) = aBetaPow * std::sin(aBetaT + aPhase);
-    theBasisDeriv.ChangeValue(anIdx++) = aBetaPow * std::cos(aBetaT + aPhase);
+    theBasisDeriv.ChangeValue(anIdx++) = aBetaPow * OccMath::sin(aBetaT + aPhase);
+    theBasisDeriv.ChangeValue(anIdx++) = aBetaPow * OccMath::cos(aBetaT + aPhase);
   }
 }
 
@@ -886,8 +887,8 @@ gp_Vec2d Geom2dEval_AHTBezierCurve::EvalDN(const double U, const int N) const
     {
       const double aAlphaU   = myAlpha * U;
       const double aAlphaPow = powInt(myAlpha, N);
-      const double aSinh     = std::sinh(aAlphaU);
-      const double aCosh     = std::cosh(aAlphaU);
+      const double aSinh     = OccMath::sinh(aAlphaU);
+      const double aCosh     = OccMath::cosh(aAlphaU);
       const bool   isEvenN   = (N % 2 == 0);
       const double aSinhN    = aAlphaPow * (isEvenN ? aSinh : aCosh);
       const double aCoshN    = aAlphaPow * (isEvenN ? aCosh : aSinh);
@@ -899,8 +900,8 @@ gp_Vec2d Geom2dEval_AHTBezierCurve::EvalDN(const double U, const int N) const
     {
       const double aBetaU   = myBeta * U;
       const double aBetaPow = powInt(myBeta, N);
-      const double aSin     = std::sin(aBetaU);
-      const double aCos     = std::cos(aBetaU);
+      const double aSin     = OccMath::sin(aBetaU);
+      const double aCos     = OccMath::cos(aBetaU);
       double       aSinN    = 0.0;
       double       aCosN    = 0.0;
       switch (N & 3)
@@ -964,11 +965,11 @@ gp_Vec2d Geom2dEval_AHTBezierCurve::EvalDN(const double U, const int N) const
   }
 
   const double aAlphaU = myAlpha * U;
-  const double aSinh   = (myAlpha > 0.0) ? std::sinh(aAlphaU) : 0.0;
-  const double aCosh   = (myAlpha > 0.0) ? std::cosh(aAlphaU) : 0.0;
+  const double aSinh   = (myAlpha > 0.0) ? OccMath::sinh(aAlphaU) : 0.0;
+  const double aCosh   = (myAlpha > 0.0) ? OccMath::cosh(aAlphaU) : 0.0;
   const double aBetaU  = myBeta * U;
-  const double aSin    = (myBeta > 0.0) ? std::sin(aBetaU) : 0.0;
-  const double aCos    = (myBeta > 0.0) ? std::cos(aBetaU) : 0.0;
+  const double aSin    = (myBeta > 0.0) ? OccMath::sin(aBetaU) : 0.0;
+  const double aCos    = (myBeta > 0.0) ? OccMath::cos(aBetaU) : 0.0;
 
   double aAlphaPow = 1.0;
   double aBetaPow  = 1.0;

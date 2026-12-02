@@ -14,6 +14,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <GeomAdaptor_Curve.hxx>
 #include <GeomAdaptor_Surface.hxx>
 #include <GeomFill_FunctionDraft.hxx>
@@ -137,9 +138,9 @@ bool GeomFill_FunctionDraft::DerivT(const occ::handle<Adaptor3d_Curve>& C,
 
   C->D1(Param, P, DP); // derivee de la section
 
-  F(1) = DP.Coord(1) + W * dN.Coord(1) * std::sin(teta);
-  F(2) = DP.Coord(2) + W * dN.Coord(2) * std::sin(teta);
-  F(3) = DP.Coord(3) + W * dN.Coord(3) * std::sin(teta);
+  F(1) = DP.Coord(1) + W * dN.Coord(1) * OccMath::sin(teta);
+  F(2) = DP.Coord(2) + W * dN.Coord(2) * OccMath::sin(teta);
+  F(3) = DP.Coord(3) + W * dN.Coord(3) * OccMath::sin(teta);
 
   return true;
 }
@@ -160,9 +161,9 @@ bool GeomFill_FunctionDraft::Deriv2T(const occ::handle<Adaptor3d_Curve>& C,
 
   C->D2(Param, P, DP, D2P); // derivee de la section
 
-  F(1) = D2P.Coord(1) + W * d2N.Coord(1) * std::sin(teta);
-  F(2) = D2P.Coord(2) + W * d2N.Coord(2) * std::sin(teta);
-  F(3) = D2P.Coord(3) + W * d2N.Coord(3) * std::sin(teta);
+  F(1) = D2P.Coord(1) + W * d2N.Coord(1) * OccMath::sin(teta);
+  F(2) = D2P.Coord(2) + W * d2N.Coord(2) * OccMath::sin(teta);
+  F(3) = D2P.Coord(3) + W * d2N.Coord(3) * OccMath::sin(teta);
 
   return true;
 }
@@ -179,7 +180,7 @@ bool GeomFill_FunctionDraft::DerivTX(const gp_Vec& dN, const double teta, math_M
   int i;
   for (i = 1; i <= 3; i++)
   {
-    D(i, 1) = dN.Coord(i) * std::sin(teta); // derivee / W
+    D(i, 1) = dN.Coord(i) * OccMath::sin(teta); // derivee / W
     D(i, 2) = 0.;                           // derivee / U
     D(i, 3) = 0.;                           // derivee / V
   }

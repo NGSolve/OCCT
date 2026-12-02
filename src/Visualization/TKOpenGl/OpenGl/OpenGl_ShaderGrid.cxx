@@ -11,6 +11,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <OpenGl_ShaderGrid.hxx>
 
 #include <Precision.hxx>
@@ -138,8 +139,8 @@ void OpenGl_ShaderGrid::Erase()
 
 void OpenGl_ShaderGrid::frame(gp_Pnt& theOrigin, gp_XYZ& theX, gp_XYZ& theY, gp_XYZ& theN) const
 {
-  const double aCosA = std::cos(myParams.RotationAngle());
-  const double aSinA = std::sin(myParams.RotationAngle());
+  const double aCosA = OccMath::cos(myParams.RotationAngle());
+  const double aSinA = OccMath::sin(myParams.RotationAngle());
   const gp_XYZ aRawX = myPlane.XDirection().XYZ();
   const gp_XYZ aRawY = myPlane.YDirection().XYZ();
   theX               = aRawX * aCosA - aRawY * aSinA;
@@ -204,7 +205,7 @@ bool OpenGl_ShaderGrid::isPointInBounds(const double theLocalX, const double the
     }
     if (myParams.IsArc())
     {
-      if (!angleInArc(myParams.AngleStart(), myParams.AngleEnd(), std::atan2(theLocalY, theLocalX)))
+      if (!angleInArc(myParams.AngleStart(), myParams.AngleEnd(), OccMath::atan2(theLocalY, theLocalX)))
       {
         return false;
       }
@@ -263,8 +264,8 @@ void OpenGl_ShaderGrid::addFiniteBounds(Bnd_Box& theBox) const
                     anOrigin,
                     aGridX,
                     aGridY,
-                    aRadius * std::cos(theAngle),
-                    aRadius * std::sin(theAngle));
+                    aRadius * OccMath::cos(theAngle),
+                    aRadius * OccMath::sin(theAngle));
     };
 
     addArcPoint(myParams.AngleStart());
@@ -640,7 +641,7 @@ bool OpenGl_ShaderGrid::Echo(const occ::handle<Graphic3d_Camera>& theCamera,
   if (myParams.IsCircular())
   {
     const double aRadius      = std::sqrt(aLocalX * aLocalX + aLocalY * aLocalY);
-    const double anAngle      = std::atan2(aLocalY, aLocalX);
+    const double anAngle      = OccMath::atan2(aLocalY, aLocalX);
     const double aRadiusStep  = 1.0 / aScaleX;
     const int    aNbDivisions = myParams.AngularDivisions();
     const double anAngleStep  = aNbDivisions > 0 ? M_PI / double(aNbDivisions) : M_PI;
@@ -655,8 +656,8 @@ bool OpenGl_ShaderGrid::Echo(const occ::handle<Graphic3d_Camera>& theCamera,
       {
         for (double aCandidateAngle : anAngles)
         {
-          addCandidate(aCandidateRadius * std::cos(aCandidateAngle),
-                       aCandidateRadius * std::sin(aCandidateAngle));
+          addCandidate(aCandidateRadius * OccMath::cos(aCandidateAngle),
+                       aCandidateRadius * OccMath::sin(aCandidateAngle));
         }
       }
       if (!hasBestPoint)
@@ -676,8 +677,8 @@ bool OpenGl_ShaderGrid::Echo(const occ::handle<Graphic3d_Camera>& theCamera,
                                aGridOrigin,
                                aGridX,
                                aGridY,
-                               aSnapRadius * std::cos(aSnapAngle),
-                               aSnapRadius * std::sin(aSnapAngle),
+                               aSnapRadius * OccMath::cos(aSnapAngle),
+                               aSnapRadius * OccMath::sin(aSnapAngle),
                                aSnapped,
                                aBestDist2,
                                hasBestPoint))
@@ -778,14 +779,14 @@ bool OpenGl_ShaderGrid::SnapPoint(const occ::handle<Graphic3d_Camera>& theCamera
   if (myParams.IsCircular())
   {
     const double aRadius      = std::sqrt(aLocalX * aLocalX + aLocalY * aLocalY);
-    const double anAngle      = std::atan2(aLocalY, aLocalX);
+    const double anAngle      = OccMath::atan2(aLocalY, aLocalX);
     const double aRadiusStep  = 1.0 / aScaleX;
     const int    aNbDivisions = myParams.AngularDivisions();
     const double anAngleStep  = aNbDivisions > 0 ? M_PI / double(aNbDivisions) : M_PI;
     const double aSnapRadius  = std::round(aRadius / aRadiusStep) * aRadiusStep;
     const double aSnapAngle   = std::round(anAngle / anAngleStep) * anAngleStep;
-    aLocalX                   = aSnapRadius * std::cos(aSnapAngle);
-    aLocalY                   = aSnapRadius * std::sin(aSnapAngle);
+    aLocalX                   = aSnapRadius * OccMath::cos(aSnapAngle);
+    aLocalY                   = aSnapRadius * OccMath::sin(aSnapAngle);
     if (!isPointInBounds(aLocalX, aLocalY))
     {
       return false;

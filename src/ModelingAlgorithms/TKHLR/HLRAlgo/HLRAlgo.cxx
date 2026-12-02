@@ -14,22 +14,23 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <HLRAlgo.hxx>
 
-static const double cosu0 = cos(0. * M_PI / 14.);
-static const double sinu0 = sin(0. * M_PI / 14.);
-static const double cosu1 = cos(1. * M_PI / 14.);
-static const double sinu1 = sin(1. * M_PI / 14.);
-static const double cosu2 = cos(2. * M_PI / 14.);
-static const double sinu2 = sin(2. * M_PI / 14.);
-static const double cosu3 = cos(3. * M_PI / 14.);
-static const double sinu3 = sin(3. * M_PI / 14.);
-static const double cosu4 = cos(4. * M_PI / 14.);
-static const double sinu4 = sin(4. * M_PI / 14.);
-static const double cosu5 = cos(5. * M_PI / 14.);
-static const double sinu5 = sin(5. * M_PI / 14.);
-static const double cosu6 = cos(6. * M_PI / 14.);
-static const double sinu6 = sin(6. * M_PI / 14.);
+static const double cosu0 = OccMath::cos(0. * M_PI / 14.);
+static const double sinu0 = OccMath::sin(0. * M_PI / 14.);
+static const double cosu1 = OccMath::cos(1. * M_PI / 14.);
+static const double sinu1 = OccMath::sin(1. * M_PI / 14.);
+static const double cosu2 = OccMath::cos(2. * M_PI / 14.);
+static const double sinu2 = OccMath::sin(2. * M_PI / 14.);
+static const double cosu3 = OccMath::cos(3. * M_PI / 14.);
+static const double sinu3 = OccMath::sin(3. * M_PI / 14.);
+static const double cosu4 = OccMath::cos(4. * M_PI / 14.);
+static const double sinu4 = OccMath::sin(4. * M_PI / 14.);
+static const double cosu5 = OccMath::cos(5. * M_PI / 14.);
+static const double sinu5 = OccMath::sin(5. * M_PI / 14.);
+static const double cosu6 = OccMath::cos(6. * M_PI / 14.);
+static const double sinu6 = OccMath::sin(6. * M_PI / 14.);
 
 //=================================================================================================
 

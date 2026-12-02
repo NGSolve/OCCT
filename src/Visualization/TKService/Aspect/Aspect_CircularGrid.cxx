@@ -11,6 +11,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <Aspect_CircularGrid.hxx>
 
 #include <Standard_NegativeValue.hxx>
@@ -86,7 +87,7 @@ void Aspect_CircularGrid::Compute(const double X,
   int    n       = (int)(d / myRadiusStep + 0.5);
   double radius  = double(n) * myRadiusStep;
   double cosinus = (X - xo) / d;
-  double a       = std::acos(cosinus);
+  double a       = OccMath::acos(cosinus);
   double ra      = RotationAngle();
   if (Y < yo)
   {
@@ -155,8 +156,8 @@ void Aspect_CircularGrid::Compute(const double X,
   if (!done)
   {
     double ang = ra + double(n) * myAlpha;
-    cs         = std::cos(ang);
-    sn         = std::sin(ang);
+    cs         = OccMath::cos(ang);
+    sn         = OccMath::sin(ang);
   }
   gridX = xo + cs * radius;
   gridY = yo + sn * radius;
@@ -175,8 +176,8 @@ int Aspect_CircularGrid::DivisionNumber() const
 void Aspect_CircularGrid::Init()
 {
   myAlpha = M_PI / double(myDivisionNumber);
-  myA1    = std::cos(myAlpha);
-  myB1    = std::sin(myAlpha);
+  myA1    = OccMath::cos(myAlpha);
+  myB1    = OccMath::sin(myAlpha);
 }
 
 void Aspect_CircularGrid::SetRadius(const double theRadius)

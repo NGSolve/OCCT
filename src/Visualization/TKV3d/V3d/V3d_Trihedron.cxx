@@ -13,6 +13,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <V3d_Trihedron.hxx>
 
 #include <Graphic3d_ArrayOfPolylines.hxx>
@@ -304,12 +305,12 @@ void V3d_Trihedron::compute()
         new Graphic3d_ArrayOfPolylines(THE_CIRCLE_SERMENTS_NB + 2);
       for (int anIt = THE_CIRCLE_SERMENTS_NB; anIt >= 0; --anIt)
       {
-        anCircleArray->AddVertex(aRayon * std::sin(anIt * THE_CIRCLE_SEGMENT_ANGLE),
-                                 aRayon * std::cos(anIt * THE_CIRCLE_SEGMENT_ANGLE),
+        anCircleArray->AddVertex(aRayon * OccMath::sin(anIt * THE_CIRCLE_SEGMENT_ANGLE),
+                                 aRayon * OccMath::cos(anIt * THE_CIRCLE_SEGMENT_ANGLE),
                                  0.0);
       }
-      anCircleArray->AddVertex(aRayon * std::sin(THE_CIRCLE_SERMENTS_NB * THE_CIRCLE_SEGMENT_ANGLE),
-                               aRayon * std::cos(THE_CIRCLE_SERMENTS_NB * THE_CIRCLE_SEGMENT_ANGLE),
+      anCircleArray->AddVertex(aRayon * OccMath::sin(THE_CIRCLE_SERMENTS_NB * THE_CIRCLE_SEGMENT_ANGLE),
+                               aRayon * OccMath::cos(THE_CIRCLE_SERMENTS_NB * THE_CIRCLE_SEGMENT_ANGLE),
                                0.0);
 
       aSphereGroup->SetGroupPrimitivesAspect(mySphereShadingAspect->Aspect());

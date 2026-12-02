@@ -14,6 +14,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <Expr.hxx>
 #include <Expr_ArgCosh.hxx>
 #include <Expr_Cosh.hxx>
@@ -38,7 +39,7 @@ occ::handle<Expr_GeneralExpression> Expr_ArgCosh::ShallowSimplified() const
   if (op->IsKind(STANDARD_TYPE(Expr_NumericValue)))
   {
     occ::handle<Expr_NumericValue> valop = occ::down_cast<Expr_NumericValue>(op);
-    return new Expr_NumericValue(std::acosh(valop->GetValue()));
+    return new Expr_NumericValue(OccMath::acosh(valop->GetValue()));
   }
   if (op->IsKind(STANDARD_TYPE(Expr_Cosh)))
   {
@@ -95,7 +96,7 @@ double Expr_ArgCosh::Evaluate(const NCollection_Array1<occ::handle<Expr_NamedUnk
                               const NCollection_Array1<double>&                         vals) const
 {
   double val = Operand()->Evaluate(vars, vals);
-  return std::log(val + std::sqrt(::Square(val) - 1.0));
+  return OccMath::log(val + std::sqrt(::Square(val) - 1.0));
 }
 
 TCollection_AsciiString Expr_ArgCosh::String() const

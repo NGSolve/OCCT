@@ -16,6 +16,7 @@
 
 #define No_Standard_OutOfRange
 
+#include <OccMath.hxx>
 #include <gp_Trsf2d.hxx>
 
 #include <gp.hxx>
@@ -215,7 +216,7 @@ gp_Mat2d gp_Trsf2d::VectorialPart() const
 
 double gp_Trsf2d::RotationPart() const
 {
-  return std::atan2(matrix.Value(2, 1), matrix.Value(1, 1));
+  return OccMath::atan2(matrix.Value(2, 1), matrix.Value(1, 1));
 }
 
 void gp_Trsf2d::Invert()

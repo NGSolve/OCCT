@@ -14,6 +14,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <GeomFill_Frenet.hxx>
 
 #include <Adaptor3d_Curve.hxx>
@@ -404,7 +405,7 @@ bool GeomFill_Frenet::RotateTrihedron(gp_Vec&       Tangent,
                                       gp_Vec&       BiNormal,
                                       const gp_Vec& NewTangent) const
 {
-  const double anInfCOS = cos(Precision::Angular()); // 0.99999995
+  const double anInfCOS = OccMath::cos(Precision::Angular()); // 0.99999995
   const double aTol     = gp::Resolution();
 
   gp_Vec       anAxis = Tangent.Crossed(NewTangent);

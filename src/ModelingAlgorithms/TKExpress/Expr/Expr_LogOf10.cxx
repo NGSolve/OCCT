@@ -14,6 +14,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <Expr.hxx>
 #include <Expr_Division.hxx>
 #include <Expr_GeneralExpression.hxx>
@@ -37,7 +38,7 @@ occ::handle<Expr_GeneralExpression> Expr_LogOf10::ShallowSimplified() const
   if (myexp->IsKind(STANDARD_TYPE(Expr_NumericValue)))
   {
     occ::handle<Expr_NumericValue> myNVexp = occ::down_cast<Expr_NumericValue>(myexp);
-    return new Expr_NumericValue(std::log10(myNVexp->GetValue()));
+    return new Expr_NumericValue(OccMath::log10(myNVexp->GetValue()));
   }
   occ::handle<Expr_LogOf10> me = this;
   return me;
@@ -72,7 +73,7 @@ occ::handle<Expr_GeneralExpression> Expr_LogOf10::Derivative(
   }
   occ::handle<Expr_GeneralExpression> myexp   = Operand();
   occ::handle<Expr_GeneralExpression> myder   = myexp->Derivative(X);
-  double                              vlog    = std::log(10.0);
+  double                              vlog    = OccMath::log(10.0);
   occ::handle<Expr_NumericValue>      vallog  = new Expr_NumericValue(vlog);
   occ::handle<Expr_Product>           theprod = Expr::CopyShare(myexp) * vallog;
   occ::handle<Expr_Division>          thediv  = myder / theprod->ShallowSimplified();
@@ -82,12 +83,12 @@ occ::handle<Expr_GeneralExpression> Expr_LogOf10::Derivative(
 double Expr_LogOf10::Evaluate(const NCollection_Array1<occ::handle<Expr_NamedUnknown>>& vars,
                               const NCollection_Array1<double>&                         vals) const
 {
-  return std::log10(Operand()->Evaluate(vars, vals));
+  return OccMath::log10(Operand()->Evaluate(vars, vals));
 }
 
 TCollection_AsciiString Expr_LogOf10::String() const
 {
-  TCollection_AsciiString str("log(");
+  TCollection_AsciiString str("OccMath::log(");
   str += Operand()->String();
   str += ")";
   return str;

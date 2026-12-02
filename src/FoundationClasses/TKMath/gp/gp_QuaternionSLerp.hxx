@@ -14,6 +14,7 @@
 #ifndef _gp_QuaternionSLerp_HeaderFile
 #define _gp_QuaternionSLerp_HeaderFile
 
+#include <OccMath.hxx>
 #include <gp_Quaternion.hxx>
 
 //! Perform Spherical Linear Interpolation of the quaternions,
@@ -67,8 +68,8 @@ public:
     {
       cosOmega = 0.9999;
     }
-    myOmega            = std::acos(cosOmega);
-    double invSinOmega = (1.0 / std::sin(myOmega));
+    myOmega            = OccMath::acos(cosOmega);
+    double invSinOmega = (1.0 / OccMath::sin(myOmega));
     myQStart.Scale(invSinOmega);
     myQEnd.Scale(invSinOmega);
   }
@@ -76,7 +77,7 @@ public:
   //! Set interpolated quaternion for theT position (from 0.0 to 1.0)
   void Interpolate(double theT, gp_Quaternion& theResultQ) const
   {
-    theResultQ = myQStart * std::sin((1.0 - theT) * myOmega) + myQEnd * std::sin(theT * myOmega);
+    theResultQ = myQStart * OccMath::sin((1.0 - theT) * myOmega) + myQEnd * OccMath::sin(theT * myOmega);
   }
 
 private:

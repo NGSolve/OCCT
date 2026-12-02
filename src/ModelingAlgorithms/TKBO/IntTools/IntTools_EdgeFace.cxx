@@ -13,6 +13,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <IntTools_EdgeFace.hxx>
 
 #include <BRep_Tool.hxx>
@@ -273,7 +274,7 @@ bool IntTools_EdgeFace::IsEqDistance(const gp_Pnt&              aP,
       aSemiAngle    = aCone.SemiAngle();
       aDS           = aP.Distance(anApex);
 
-      aRadius = aDS * tan(aSemiAngle);
+      aRadius = aDS * OccMath::tan(aSemiAngle);
       aD      = aRadius;
       return bRetFlag;
     }

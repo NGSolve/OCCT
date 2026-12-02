@@ -18,6 +18,7 @@
 //  Modified by skv - Fri Oct 24 14:24:47 2003 OCC4077
 //  Modified by skv - Mon Jun 16 15:50:44 2003 OCC615
 
+#include <OccMath.hxx>
 #include <ChFi3d_Builder_0.hxx>
 
 #include <AppParCurves_MultiBSpCurve.hxx>
@@ -892,7 +893,7 @@ occ::handle<Geom_BezierCurve> ChFi3d_Spine(const gp_Pnt& pd,
                                            const double  R)
 {
   NCollection_Array1<gp_Pnt> pol(1, 4);
-  const double               fac = 0.5 * tan((M_PI - vd.Angle(vf)) * 0.5);
+  const double               fac = 0.5 * OccMath::tan((M_PI - vd.Angle(vf)) * 0.5);
   pol(1)                         = pd;
   vd.Multiply(fac * R);
   pol(2).SetCoord(pd.X() + vd.X(), pd.Y() + vd.Y(), pd.Z() + vd.Z());

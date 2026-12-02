@@ -15,6 +15,7 @@
 #define _MathInteg_Kronrod_HeaderFile
 
 // Include wrapper for Gauss-Kronrod weights BEFORE namespace MathInteg is defined
+#include <OccMath.hxx>
 #include <MathUtils_GaussKronrodWeights.hxx>
 
 #include <MathUtils_Types.hxx>
@@ -164,7 +165,7 @@ IntegResult KronrodRule(Function& theFunc, double theLower, double theUpper, int
   // the actual error may be even smaller
   if (aAsc != 0.0 && aAbsError != 0.0)
   {
-    const double aScale = std::pow(200.0 * aAbsError / aAsc, 1.5);
+    const double aScale = OccMath::pow(200.0 * aAbsError / aAsc, 1.5);
     if (aScale < 1.0)
     {
       aAbsError = std::min(aAbsError, aAsc * aScale);

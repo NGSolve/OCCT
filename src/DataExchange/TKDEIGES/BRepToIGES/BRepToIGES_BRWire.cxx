@@ -18,6 +18,7 @@
 // szv#4 S4163
 // S4181 pdn implementing of writing IGES elementary surfaces.
 
+#include <OccMath.hxx>
 #include <BRep_Tool.hxx>
 #include <BRepToIGES_BRWire.hxx>
 #include <BRepTools.hxx>
@@ -496,7 +497,7 @@ occ::handle<IGESData_IGESEntity> BRepToIGES_BRWire ::TransferEdge(
       occ::handle<Geom_ConicalSurface> con = occ::down_cast<Geom_ConicalSurface>(Surf);
       if (con->SemiAngle() < 0)
       {
-        double vApex = 2 * con->RefRadius() / std::sin(con->SemiAngle());
+        double vApex = 2 * con->RefRadius() / OccMath::sin(con->SemiAngle());
         Curve2d->Translate(gp_Vec2d(0, vApex));
       }
     }

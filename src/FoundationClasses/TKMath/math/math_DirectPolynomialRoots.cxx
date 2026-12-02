@@ -16,6 +16,7 @@
 #define No_Standard_OutOfRange
 #define No_Standard_DimensionError
 
+#include <OccMath.hxx>
 #include <math_DirectPolynomialRoots.hxx>
 #include <StdFail_InfiniteSolutions.hxx>
 
@@ -51,7 +52,7 @@ const double MACHINE_EPSILON = RealEpsilon();
 const double FLOATING_RADIX = 2.0;
 
 /// Inverse of natural logarithm of radix for exponent calculations
-const double INV_LOG_RADIX = 1.0 / std::log(2.0);
+const double INV_LOG_RADIX = 1.0 / OccMath::log(2.0);
 
 /// Maximum number of Newton-Raphson refinement iterations
 constexpr int MAX_NEWTON_ITERATIONS = 10;
@@ -148,11 +149,11 @@ int ComputeBaseExponent(const double theValue)
 {
   if (theValue > 1.0)
   {
-    return static_cast<int>(std::log(theValue) * INV_LOG_RADIX);
+    return static_cast<int>(OccMath::log(theValue) * INV_LOG_RADIX);
   }
   else if (theValue < -1.0)
   {
-    return static_cast<int>(-std::log(-theValue) * INV_LOG_RADIX);
+    return static_cast<int>(-OccMath::log(-theValue) * INV_LOG_RADIX);
   }
   return 0;
 }
@@ -169,7 +170,7 @@ struct ScaledCoefficients
   void ScaleQuartic(double theA, double theB, double theC, double theD, double theE)
   {
     const int aExp             = ComputeBaseExponent(theE) / 4;
-    ScaleFactor                = std::pow(FLOATING_RADIX, aExp);
+    ScaleFactor                = OccMath::pow(FLOATING_RADIX, aExp);
     const double aScaleFactor2 = ScaleFactor * ScaleFactor;
 
     A = theA / ScaleFactor;
@@ -182,7 +183,7 @@ struct ScaledCoefficients
   void ScaleCubic(double theA, double theB, double theC, double theD)
   {
     const int aExp             = ComputeBaseExponent(theD) / 3;
-    ScaleFactor                = std::pow(FLOATING_RADIX, aExp);
+    ScaleFactor                = OccMath::pow(FLOATING_RADIX, aExp);
     const double aScaleFactor2 = ScaleFactor * ScaleFactor;
 
     A = theA / ScaleFactor;
@@ -241,15 +242,15 @@ void SolveCubicThreeRealRoots(const double theBeta,
   else
   {
     const double aSb    = (theBeta >= 0.0) ? 1.0 : -1.0;
-    const double aOmega = std::atan(0.5 * theQ / std::sqrt(-theDiscr));
+    const double aOmega = OccMath::atan(0.5 * theQ / std::sqrt(-theDiscr));
     const double aSp3   = std::sqrt(-theP / 3.0);
-    const double aY1    = -2.0 * aSb * aSp3 * std::cos(M_PI / 6.0 - aSb * aOmega / 3.0);
+    const double aY1    = -2.0 * aSb * aSp3 * OccMath::cos(M_PI / 6.0 - aSb * aOmega / 3.0);
 
     theRoots[0] = -theBeta / 3.0 + aY1;
 
     if (theBeta * theQ <= 0.0)
     {
-      theRoots[1] = -theBeta / 3.0 + 2.0 * aSp3 * std::sin(aOmega / 3.0);
+      theRoots[1] = -theBeta / 3.0 + 2.0 * aSp3 * OccMath::sin(aOmega / 3.0);
     }
     else
     {
@@ -276,7 +277,7 @@ void SolveCubicOneRealRoot(const double theBeta,
                            double*      theRoots)
 {
   double aU = std::sqrt(theDiscr) + std::abs(theQ / 2.0);
-  aU        = (aU >= 0.0) ? std::pow(aU, 1.0 / 3.0) : -std::pow(std::abs(aU), 1.0 / 3.0);
+  aU        = (aU >= 0.0) ? OccMath::pow(aU, 1.0 / 3.0) : -OccMath::pow(std::abs(aU), 1.0 / 3.0);
 
   double aH;
   if (theP >= 0.0)

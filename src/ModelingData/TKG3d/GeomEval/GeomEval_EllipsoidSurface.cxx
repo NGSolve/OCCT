@@ -11,6 +11,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <GeomEval_EllipsoidSurface.hxx>
 #include <gp_Ax3.hxx>
 #include <gp_Pnt.hxx>
@@ -179,10 +180,10 @@ occ::handle<Geom_Curve> GeomEval_EllipsoidSurface::VIso(const double /*V*/) cons
 
 gp_Pnt GeomEval_EllipsoidSurface::EvalD0(const double U, const double V) const
 {
-  const double aCosU = std::cos(U);
-  const double aSinU = std::sin(U);
-  const double aCosV = std::cos(V);
-  const double aSinV = std::sin(V);
+  const double aCosU = OccMath::cos(U);
+  const double aSinU = OccMath::sin(U);
+  const double aCosV = OccMath::cos(V);
+  const double aSinV = OccMath::sin(V);
 
   const gp_XYZ& anO = pos.Location().XYZ();
   const gp_XYZ& aXD = pos.XDirection().XYZ();
@@ -196,10 +197,10 @@ gp_Pnt GeomEval_EllipsoidSurface::EvalD0(const double U, const double V) const
 
 Geom_Surface::ResD1 GeomEval_EllipsoidSurface::EvalD1(const double U, const double V) const
 {
-  const double aCosU = std::cos(U);
-  const double aSinU = std::sin(U);
-  const double aCosV = std::cos(V);
-  const double aSinV = std::sin(V);
+  const double aCosU = OccMath::cos(U);
+  const double aSinU = OccMath::sin(U);
+  const double aCosV = OccMath::cos(V);
+  const double aSinV = OccMath::sin(V);
 
   const gp_XYZ& anO = pos.Location().XYZ();
   const gp_XYZ& aXD = pos.XDirection().XYZ();
@@ -224,10 +225,10 @@ Geom_Surface::ResD1 GeomEval_EllipsoidSurface::EvalD1(const double U, const doub
 
 Geom_Surface::ResD2 GeomEval_EllipsoidSurface::EvalD2(const double U, const double V) const
 {
-  const double aCosU = std::cos(U);
-  const double aSinU = std::sin(U);
-  const double aCosV = std::cos(V);
-  const double aSinV = std::sin(V);
+  const double aCosU = OccMath::cos(U);
+  const double aSinU = OccMath::sin(U);
+  const double aCosV = OccMath::cos(V);
+  const double aSinV = OccMath::sin(V);
 
   const gp_XYZ& anO = pos.Location().XYZ();
   const gp_XYZ& aXD = pos.XDirection().XYZ();
@@ -262,10 +263,10 @@ Geom_Surface::ResD2 GeomEval_EllipsoidSurface::EvalD2(const double U, const doub
 
 Geom_Surface::ResD3 GeomEval_EllipsoidSurface::EvalD3(const double U, const double V) const
 {
-  const double aCosU = std::cos(U);
-  const double aSinU = std::sin(U);
-  const double aCosV = std::cos(V);
-  const double aSinV = std::sin(V);
+  const double aCosU = OccMath::cos(U);
+  const double aSinU = OccMath::sin(U);
+  const double aCosV = OccMath::cos(V);
+  const double aSinV = OccMath::sin(V);
 
   const gp_XYZ& anO = pos.Location().XYZ();
   const gp_XYZ& aXD = pos.XDirection().XYZ();
@@ -334,13 +335,13 @@ gp_Vec GeomEval_EllipsoidSurface::EvalDN(const double U,
   const double aPhaseV = Nv * M_PI / 2.0;
 
   // XD coefficient: A * d^Nv[cos(v)] * d^Nu[cos(u)]
-  const double aCoeffX = myA * std::cos(V + aPhaseV) * std::cos(U + aPhaseU);
+  const double aCoeffX = myA * OccMath::cos(V + aPhaseV) * OccMath::cos(U + aPhaseU);
 
   // YD coefficient: B * d^Nv[cos(v)] * d^Nu[sin(u)]
-  const double aCoeffY = myB * std::cos(V + aPhaseV) * std::sin(U + aPhaseU);
+  const double aCoeffY = myB * OccMath::cos(V + aPhaseV) * OccMath::sin(U + aPhaseU);
 
   // ZD coefficient: C * d^Nv[sin(v)] * (Nu == 0 ? 1 : 0)
-  const double aCoeffZ = myC * std::sin(V + aPhaseV) * (Nu == 0 ? 1.0 : 0.0);
+  const double aCoeffZ = myC * OccMath::sin(V + aPhaseV) * (Nu == 0 ? 1.0 : 0.0);
 
   return gp_Vec(aCoeffX * aXD + aCoeffY * aYD + aCoeffZ * aZD);
 }

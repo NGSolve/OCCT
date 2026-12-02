@@ -17,6 +17,7 @@
 // pmn 26/09/97 Add parameters of approximation in BuildCurve3d
 //   Modified by skv - Thu Jun  3 12:39:19 2004 OCC5898
 
+#include <OccMath.hxx>
 #include <BRepLib.hxx>
 
 #include <AdvApprox_ApproxAFunction.hxx>
@@ -2598,7 +2599,7 @@ bool BRepLib::EnsureNormalConsistency(const TopoDS_Shape& theShape,
                                       const double        theAngTol,
                                       const bool          theForceComputeNormals)
 {
-  const double aThresDot = cos(theAngTol);
+  const double aThresDot = OccMath::cos(theAngTol);
 
   bool aRetVal = false, isNormalsFound = false;
 

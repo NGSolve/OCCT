@@ -21,6 +21,7 @@
   #define No_Standard_OutOfRange
 #endif
 
+#include <OccMath.hxx>
 #include <BSplCLib.hxx>
 #include <FairCurve_DistributionOfJerk.hxx>
 #include <gp_Pnt2d.hxx>
@@ -87,7 +88,7 @@ bool FairCurve_DistributionOfJerk::Value(const math_Vector& TParam, math_Vector&
   double Hauteur, WVal, Mesure;
   double NumRho       = CPrim ^ CSecn;
   double Numerateur   = (CPrim ^ CTroi) - 3 * NumRho * DeriveNormeCPrim;
-  double Denominateur = pow(NormeCPrim, 2.5);
+  double Denominateur = OccMath::pow(NormeCPrim, 2.5);
 
   Ok = MyLaw.Value(TParam(TParam.Lower()), Hauteur);
   if (!Ok)
@@ -95,9 +96,9 @@ bool FairCurve_DistributionOfJerk::Value(const math_Vector& TParam, math_Vector&
     return Ok;
   }
 
-  Mesure             = pow(Hauteur, 3) / 12;
+  Mesure             = OccMath::pow(Hauteur, 3) / 12;
   WVal               = Numerateur / Denominateur;
-  Jerk(Jerk.Lower()) = Mesure * pow(WVal, 2);
+  Jerk(Jerk.Lower()) = Mesure * OccMath::pow(WVal, 2);
 
   if (MyDerivativeOrder >= 1)
   {
@@ -174,8 +175,8 @@ bool FairCurve_DistributionOfJerk::Value(const math_Vector& TParam, math_Vector&
 
       // (3) Evaluation du Hessien de la tension locale ----------------------
 
-      double FacteurX  = (1 - std::pow(XPrim * InvNormeCPrim, 2)) * InvNormeCPrim;
-      double FacteurY  = (1 - std::pow(YPrim * InvNormeCPrim, 2)) * InvNormeCPrim;
+      double FacteurX  = (1 - OccMath::pow(XPrim * InvNormeCPrim, 2)) * InvNormeCPrim;
+      double FacteurY  = (1 - OccMath::pow(YPrim * InvNormeCPrim, 2)) * InvNormeCPrim;
       double FacteurXY = -(XPrim * InvNormeCPrim) * (YPrim * InvNormeCPrim) * InvNormeCPrim;
       double FacteurW  = WVal * InvNormeCPrim;
 
@@ -286,7 +287,7 @@ bool FairCurve_DistributionOfJerk::Value(const math_Vector& TParam, math_Vector&
         }
 
         // case where jj = ii: triangular fill
-        Produit  = pow(Base(2, II), 2);
+        Produit  = OccMath::pow(Base(2, II), 2);
         Produit2 = 2 * Base(2, II) * Base(3, II);
         //           ProduitV2 = Base
 

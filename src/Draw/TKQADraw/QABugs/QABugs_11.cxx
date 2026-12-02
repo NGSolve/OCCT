@@ -13,6 +13,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <cstdio>
 
 #include <QABugs.hxx>
@@ -1741,7 +1742,7 @@ static int OCC1487(Draw_Interpretor& di, int argc, const char** argv)
   {
     // BRepPrimAPI_MakeCylinder o_mc2 (gp_Ax2 (gp_Pnt(21.65064, -50.0, 127.5),gp_Dir(-sin(M_PI/3),
     // 0.0, 0.5)), 5, 150);
-    gp_Dir                   myDir_mc2(-sin(M_PI / 3), 0.0, 0.5);
+    gp_Dir                   myDir_mc2(-OccMath::sin(M_PI / 3), 0.0, 0.5);
     gp_Pnt                   myPnt_mc2(21.65064, -50.0, 127.5);
     gp_Ax2                   myAx2_mc2(myPnt_mc2, myDir_mc2);
     BRepPrimAPI_MakeCylinder o_mc2(myAx2_mc2, 5, 150);
@@ -1754,7 +1755,7 @@ static int OCC1487(Draw_Interpretor& di, int argc, const char** argv)
   {
     // BRepPrimAPI_MakeCylinder o_mc2 (gp_Ax2 (gp_Pnt(978.34936, -50.0, 127.5),gp_Dir(sin(M_PI/3),
     // 0.0, 0.5)), 5, 150);
-    gp_Dir                   myDir_mc2(sin(M_PI / 3), 0.0, 0.5);
+    gp_Dir                   myDir_mc2(OccMath::sin(M_PI / 3), 0.0, 0.5);
     gp_Pnt                   myPnt_mc2(978.34936, -50.0, 127.5);
     gp_Ax2                   myAx2_mc2(myPnt_mc2, myDir_mc2);
     BRepPrimAPI_MakeCylinder o_mc2(myAx2_mc2, 5, 150);
@@ -2013,7 +2014,7 @@ static int OCC6143(Draw_Interpretor& di, int argc, const char** argv)
       constexpr double r   = RealLast();
       double           res = r * r;
 
-      (void)sin(1.); // this function tests FPU flags and raises signal (tested on LINUX).
+      (void)OccMath::sin(1.); // this function tests FPU flags and raises signal (tested on LINUX).
 
       di << "Error: " << r << "*" << r << " = " << res << " - no exception is raised!\n";
       Succes = false;

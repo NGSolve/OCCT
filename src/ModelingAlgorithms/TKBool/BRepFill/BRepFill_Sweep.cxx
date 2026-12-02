@@ -14,6 +14,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <Adaptor3d_CurveOnSurface.hxx>
 #include <Approx_CurveOnSurface.hxx>
 #include <Approx_SameParameter.hxx>
@@ -3972,7 +3973,7 @@ double BRepFill_Sweep::EvalExtrapol(const int                      Index,
     double coef = 2.;
     R *= coef;
     Extrap = std::max(std::abs(Zmin), std::abs(Zmax)) + 100 * myTol3d;
-    Extrap += R * std::tan(alpha / 2);
+    Extrap += R * OccMath::tan(alpha / 2);
   }
   return Extrap;
 }

@@ -12,6 +12,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <Bnd_Box.hxx>
 #include <BOPTools_AlgoTools2D.hxx>
 #include <BOPTools_AlgoTools3D.hxx>
@@ -589,7 +590,7 @@ int BOPTools_AlgoTools3D::PointNearEdge(const TopoDS_Edge& aE,
         dT               = 1. - transVal / aR;
         if (dT >= -1 && dT <= 1)
         {
-          dT       = acos(dT);
+          dT       = OccMath::acos(dT);
           transVal = dT;
         }
       }

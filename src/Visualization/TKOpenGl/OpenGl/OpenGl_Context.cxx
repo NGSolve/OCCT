@@ -20,6 +20,7 @@
   #define GL_SILENCE_DEPRECATION
 #endif
 
+#include <OccMath.hxx>
 #include <OpenGl_Context.hxx>
 
 #include <OpenGl_ArbTBO.hxx>
@@ -2543,8 +2544,8 @@ void OpenGl_Context::SetTextureMatrix(const occ::handle<Graphic3d_TextureParams>
     // pack transformation parameters
     NCollection_Vec4<float> aTrsf[2] = {
       NCollection_Vec4<float>(-aTrans.x(), -aTrans.y(), aScale.x(), aScale.y()),
-      NCollection_Vec4<float>(static_cast<float>(std::sin(-theParams->Rotation() * M_PI / 180.0)),
-                              static_cast<float>(std::cos(-theParams->Rotation() * M_PI / 180.0)),
+      NCollection_Vec4<float>(static_cast<float>(OccMath::sin(-theParams->Rotation() * M_PI / 180.0)),
+                              static_cast<float>(OccMath::cos(-theParams->Rotation() * M_PI / 180.0)),
                               0.0f,
                               0.0f)};
     if (caps->isTopDownTextureUV != theIsTopDown)

@@ -12,6 +12,7 @@
 // commercial license or contractual agreement.
 
 // AdvApp2Var_SysBase.cxx
+#include <OccMath.hxx>
 #include <cassert>
 #include <algorithm>
 #include <cmath>
@@ -1671,7 +1672,7 @@ int maoverf_(int* nbentr, double* dtable)
     /* Loop. The upper limit is the int value of the logarithm of base 2
      */
     /* of NBENTR/NLONGR. */
-    i__1 = (int)(std::log((float)(*nbentr) / (float)63.) / std::log((float)2.));
+    i__1 = (int)(OccMath::log((float)(*nbentr) / (float)63.) / OccMath::log((float)2.));
     for (ibid = 1; ibid <= i__1; ++ibid)
     {
 

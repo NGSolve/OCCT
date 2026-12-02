@@ -12,6 +12,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <GCPnts_UniformDeflection.hxx>
 
 #include <CPnts_UniformDeflection.hxx>
@@ -190,7 +191,7 @@ static bool PerformCircular(const TheCurve&               theC,
 {
   gp_Pnt aPoint;
   double anAngle = std::max(1.0 - (theDeflection / theC.Circle().Radius()), 0.0);
-  anAngle        = 2.0e0 * std::acos(anAngle);
+  anAngle        = 2.0e0 * OccMath::acos(anAngle);
   int aNbPoints  = (int)((theU2 - theU1) / anAngle);
   aNbPoints += 2;
   anAngle   = (theU2 - theU1) / (double)(aNbPoints - 1);

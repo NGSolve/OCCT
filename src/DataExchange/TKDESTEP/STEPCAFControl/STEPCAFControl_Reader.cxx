@@ -13,6 +13,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <STEPCAFControl_Reader.hxx>
 
 #include <BRep_Builder.hxx>
@@ -7096,11 +7097,11 @@ bool STEPCAFControl_Reader::fillAttributes(
                     anUnitCtx.ComputeFactors(aNUnit, theLocalFactors);
                     if (aValType == "VOLUME_MEASURE")
                     {
-                      aParam = pow(theLocalFactors.LengthFactor(), anExp);
+                      aParam = OccMath::pow(theLocalFactors.LengthFactor(), anExp);
                     }
                     else
                     {
-                      aParam = aParam / pow(theLocalFactors.LengthFactor(), anExp);
+                      aParam = aParam / OccMath::pow(theLocalFactors.LengthFactor(), anExp);
                     }
                   }
                   else if (aNUnit->IsKind(STANDARD_TYPE(StepBasic_ConversionBasedUnitAndMassUnit)))
@@ -7122,7 +7123,7 @@ bool STEPCAFControl_Reader::fillAttributes(
                     if (anUnitCtx.LengthDone())
                     {
                       double aLengthFactor = anUnitCtx.LengthFactor();
-                      aParam *= pow(aLengthFactor, anExp);
+                      aParam *= OccMath::pow(aLengthFactor, anExp);
                     }
                   }
                 }

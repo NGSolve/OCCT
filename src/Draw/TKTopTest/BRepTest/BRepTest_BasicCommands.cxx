@@ -14,6 +14,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <Standard_Macro.hxx>
 
 #include <iostream>
@@ -1485,7 +1486,7 @@ static int nproject(Draw_Interpretor& di, int n, const char** a)
     MaxSeg = Draw::Atoi(a[arg]);
   }
 
-  Tol2d = std::pow(Tol, 2. / 3);
+  Tol2d = OccMath::pow(Tol, 2. / 3);
 
   OrtProj.SetParams(Tol, Tol2d, Continuity, MaxDeg, MaxSeg);
   OrtProj.Build();

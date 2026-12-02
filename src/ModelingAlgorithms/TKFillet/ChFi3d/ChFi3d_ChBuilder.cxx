@@ -14,6 +14,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <Adaptor3d_TopolTool.hxx>
 #include <BRepBlend_Chamfer.hxx>
 #include <BRepBlend_ChamfInv.hxx>
@@ -1085,7 +1086,7 @@ bool ChFi3d_ChBuilder::SimulSurf(occ::handle<ChFiDS_SurfData>&           Data,
   { // distance and angle
     double dis, angle;
     chsp->GetDistAngle(dis, angle);
-    radius    = std::max(dis, dis * tan(angle));
+    radius    = std::max(dis, dis * OccMath::tan(angle));
     radius    = std::max(radius, radiusspine);
     locfleche = radius * 1.e-2; // graphic criterion
 
@@ -1589,7 +1590,7 @@ bool ChFi3d_ChBuilder::PerformFirstSection(const occ::handle<ChFiDS_Spine>&     
     tmpcos = TgF.Dot(TgL);
     tmpsin = sqrt(1. - tmpcos * tmpcos);
 
-    dis2 = dis1 / (tmpcos + tmpsin / tan(angle));
+    dis2 = dis1 / (tmpcos + tmpsin / OccMath::tan(angle));
 
     temp = (TgL.XYZ()).Multiplied(dis2);
     pt2.SetXYZ((ptgui.XYZ()).Added(temp));
@@ -2039,7 +2040,7 @@ void ChFi3d_ChBuilder::ExtentTwoCorner(const TopoDS_Vertex&                     
       chsp[i]->GetDistAngle(tmd, tmpang);
       // an approximate calculation of distance 2 is done
       d[j]     = tmd;
-      d[j + 1] = tmd * tan(tmpang);
+      d[j + 1] = tmd * OccMath::tan(tmpang);
     }
   }
 
@@ -2171,7 +2172,7 @@ void ChFi3d_ChBuilder::ExtentThreeCorner(const TopoDS_Vertex&                   
       // an approximate calculation of distance 2 is done
 
       d[i][0] = tmd;
-      d[i][1] = tmd * tan(tmpangle);
+      d[i][1] = tmd * OccMath::tan(tmpangle);
     }
   }
 

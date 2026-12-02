@@ -11,6 +11,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <GeomEval_TBezierCurve.hxx>
 
 #include <gp_Trsf.hxx>
@@ -111,8 +112,8 @@ void evalCurveBasis(const NCollection_Array1<gp_Pnt>& thePoles,
   }
 
   const double aTheta = theAlpha * theU;
-  const double aSin1  = std::sin(aTheta);
-  const double aCos1  = std::cos(aTheta);
+  const double aSin1  = OccMath::sin(aTheta);
+  const double aCos1  = OccMath::cos(aTheta);
   double       aSinK  = aSin1;
   double       aCosK  = aCos1;
   double       aFreq  = theAlpha;
@@ -382,8 +383,8 @@ void GeomEval_TBezierCurve::evalBasis(double theT, NCollection_Array1<double>& t
   }
 
   const double aTheta = myAlpha * theT;
-  const double aSin1  = std::sin(aTheta);
-  const double aCos1  = std::cos(aTheta);
+  const double aSin1  = OccMath::sin(aTheta);
+  const double aCos1  = OccMath::cos(aTheta);
   double       aSinK  = aSin1;
   double       aCosK  = aCos1;
   for (int k = 1; k <= anOrder; ++k)
@@ -419,8 +420,8 @@ void GeomEval_TBezierCurve::evalBasisDeriv(double                      theT,
 
   const int    anOrderMod4 = theDerivOrder & 3;
   const double aTheta      = myAlpha * theT;
-  const double aSin1       = std::sin(aTheta);
-  const double aCos1       = std::cos(aTheta);
+  const double aSin1       = OccMath::sin(aTheta);
+  const double aCos1       = OccMath::cos(aTheta);
   double       aSinK       = aSin1;
   double       aCosK       = aCos1;
   double       aFreq       = myAlpha;
@@ -592,8 +593,8 @@ gp_Vec GeomEval_TBezierCurve::EvalDN(const double U, const int N) const
 
     const gp_Pnt* aPolesData = &myPoles.Value(myPoles.Lower());
     const double  aTheta     = myAlpha * U;
-    const double  aSin1      = std::sin(aTheta);
-    const double  aCos1      = std::cos(aTheta);
+    const double  aSin1      = OccMath::sin(aTheta);
+    const double  aCos1      = OccMath::cos(aTheta);
     double        aSinK      = aSin1;
     double        aCosK      = aCos1;
     double        aFreq      = myAlpha;

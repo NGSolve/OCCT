@@ -14,6 +14,7 @@
 
 #define No_Standard_OutOfRange
 
+#include <OccMath.hxx>
 #include <gp_GTrsf.hxx>
 
 #include <gp_Ax1.hxx>
@@ -163,11 +164,11 @@ void gp_GTrsf::SetForm()
 
   if (s > 0)
   {
-    s = std::pow(s, 1. / 3.);
+    s = OccMath::pow(s, 1. / 3.);
   }
   else
   {
-    s = -std::pow(-s, 1. / 3.);
+    s = -OccMath::pow(-s, 1. / 3.);
   }
   M.Divide(s);
 

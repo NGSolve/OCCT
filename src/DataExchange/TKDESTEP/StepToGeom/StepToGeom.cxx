@@ -14,6 +14,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <StepToGeom.hxx>
 
 #include <BRep_Tool.hxx>
@@ -220,18 +221,18 @@ occ::handle<Geom_Axis2Placement> StepToGeom::MakeAxis2Placement(
   const occ::handle<StepGeom_SuParameters>& theSP)
 {
   double aLocX =
-    theSP->A() * cos(theSP->Gamma()) + theSP->B() * sin(theSP->Gamma()) * sin(theSP->Alpha());
+    theSP->A() * OccMath::cos(theSP->Gamma()) + theSP->B() * OccMath::sin(theSP->Gamma()) * OccMath::sin(theSP->Alpha());
   double aLocY =
-    theSP->A() * sin(theSP->Gamma()) - theSP->B() * cos(theSP->Gamma()) * sin(theSP->Alpha());
-  double aLocZ   = theSP->C() + theSP->B() * cos(theSP->Alpha());
-  double anAsisX = sin(theSP->Gamma()) * sin(theSP->Alpha());
-  double anAxisY = -cos(theSP->Gamma()) * sin(theSP->Alpha());
-  double anAxisZ = cos(theSP->Alpha());
-  double aDirX   = cos(theSP->Gamma()) * cos(theSP->Beta())
-                 - sin(theSP->Gamma()) * cos(theSP->Alpha()) * sin(theSP->Beta());
-  double aDirY = sin(theSP->Gamma()) * cos(theSP->Beta())
-                 + cos(theSP->Gamma()) * cos(theSP->Alpha()) * sin(theSP->Beta());
-  double       aDirZ = sin(theSP->Alpha()) * sin(theSP->Beta());
+    theSP->A() * OccMath::sin(theSP->Gamma()) - theSP->B() * OccMath::cos(theSP->Gamma()) * OccMath::sin(theSP->Alpha());
+  double aLocZ   = theSP->C() + theSP->B() * OccMath::cos(theSP->Alpha());
+  double anAsisX = OccMath::sin(theSP->Gamma()) * OccMath::sin(theSP->Alpha());
+  double anAxisY = -OccMath::cos(theSP->Gamma()) * OccMath::sin(theSP->Alpha());
+  double anAxisZ = OccMath::cos(theSP->Alpha());
+  double aDirX   = OccMath::cos(theSP->Gamma()) * OccMath::cos(theSP->Beta())
+                 - OccMath::sin(theSP->Gamma()) * OccMath::cos(theSP->Alpha()) * OccMath::sin(theSP->Beta());
+  double aDirY = OccMath::sin(theSP->Gamma()) * OccMath::cos(theSP->Beta())
+                 + OccMath::cos(theSP->Gamma()) * OccMath::cos(theSP->Alpha()) * OccMath::sin(theSP->Beta());
+  double       aDirZ = OccMath::sin(theSP->Alpha()) * OccMath::sin(theSP->Beta());
   const gp_Pnt Pgp(aLocX, aLocY, aLocZ);
   const gp_Dir Ngp(anAsisX, anAxisY, anAxisZ);
   const gp_Dir Vxgp(aDirX, aDirY, aDirZ);
@@ -1867,7 +1868,7 @@ occ::handle<Geom_RectangularTrimmedSurface> StepToGeom::MakeRectangularTrimmedSu
     {
       const occ::handle<Geom_ConicalSurface> conicS = occ::down_cast<Geom_ConicalSurface>(theBasis);
       uFact                                         = AngleFact;
-      vFact                                         = LengthFact / std::cos(conicS->SemiAngle());
+      vFact                                         = LengthFact / OccMath::cos(conicS->SemiAngle());
     }
     else if (theBasis->IsKind(STANDARD_TYPE(Geom_Plane)))
     {
@@ -2687,8 +2688,8 @@ occ::handle<NCollection_HArray1<double>> StepToGeom::MakeYprRotation(
     (!aSiUnit->HasPrefix() ? 1. : STEPConstruct_UnitContext::ConvertSiPrefix(aSiUnit->Prefix()))
     * anAngle;
   double anUcf = SR.RotationAboutDirection()->RotationAngle() / anAngle;
-  double aSA   = std::sin(anAngle);
-  double aCA   = std::cos(anAngle);
+  double aSA   = OccMath::sin(anAngle);
+  double aCA   = OccMath::cos(anAngle);
   double aYaw = 0, aPitch = 0, aRoll = 0;
 
   // axis parallel either to x-axis or to z-axis?
@@ -2755,7 +2756,7 @@ occ::handle<NCollection_HArray1<double>> StepToGeom::MakeYprRotation(
       aYaw  = anUcf * M_PI;
       aRoll = aYaw;
     }
-    aPitch = anUcf * std::atan2(aSA, std::abs(aCA));
+    aPitch = anUcf * OccMath::atan2(aSA, std::abs(aCA));
     if (dy < 0.)
     {
       aPitch = -aPitch;
@@ -2792,7 +2793,7 @@ occ::handle<NCollection_HArray1<double>> StepToGeom::MakeYprRotation(
     // According to IP `rectangular pitch angle' for ypr_rotation,
     // the roll angle is set to zero.
     aRoll = 0.;
-    aYaw  = std::atan2(aRotMat[1][0], aRotMat[1][1]);
+    aYaw  = OccMath::atan2(aRotMat[1][0], aRotMat[1][1]);
     // result of ATAN is in the range[-PI / 2, PI / 2].
     // Here all four quadrants are needed.
 
@@ -2811,7 +2812,7 @@ occ::handle<NCollection_HArray1<double>> StepToGeom::MakeYprRotation(
   else
   {
     // COS (pitch_angle) not equal to zero
-    aYaw = std::atan2(-aRotMat[0][1], aRotMat[0][0]);
+    aYaw = OccMath::atan2(-aRotMat[0][1], aRotMat[0][0]);
 
     if (aRotMat[0][0] < 0.)
     {
@@ -2824,10 +2825,10 @@ occ::handle<NCollection_HArray1<double>> StepToGeom::MakeYprRotation(
         aYaw = aYaw - M_PI;
       }
     }
-    double aSY = std::sin(aYaw);
-    double aCY = std::cos(aYaw);
-    double aSR = std::sin(aRoll);
-    double aCR = std::cos(aRoll);
+    double aSY = OccMath::sin(aYaw);
+    double aCY = OccMath::cos(aYaw);
+    double aSR = OccMath::sin(aRoll);
+    double aCR = OccMath::cos(aRoll);
 
     if (std::abs(aSY) > std::abs(aCY) && std::abs(aSY) > std::abs(aSR)
         && std::abs(aSY) > std::abs(aCR))
@@ -2849,7 +2850,7 @@ occ::handle<NCollection_HArray1<double>> StepToGeom::MakeYprRotation(
         aCm1 = aRotMat[2][2] / aCR;
       }
     }
-    aPitch = std::atan2(aRotMat[0][2], aCm1);
+    aPitch = OccMath::atan2(aRotMat[0][2], aCm1);
   }
   aYaw          = aYaw * anUcf;
   aPitch        = aPitch * anUcf;

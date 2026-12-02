@@ -14,6 +14,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <GeomPlate_BuildPlateSurface.hxx>
 
 #include <Adaptor2d_Curve2d.hxx>
@@ -2209,7 +2210,7 @@ void GeomPlate_BuildPlateSurface::Discretise(
       tabP2d(Nbint + 1).SetX(Length2d);
       for (ii = 2; ii <= Nbint; ii++)
       {
-        U = Uinit + (Ufinal - Uinit) * ((1 - std::cos((ii - 1) * M_PI / (Nbint))) / 2);
+        U = Uinit + (Ufinal - Uinit) * ((1 - OccMath::cos((ii - 1) * M_PI / (Nbint))) / 2);
         tabP2d(ii).SetY(U);
         /*        if (!HC2d.IsNull()) {
                      double L = GCPnts_AbscissaPoint::Length(HC2d->Curve2d(), Uinit, U);
@@ -2244,12 +2245,12 @@ void GeomPlate_BuildPlateSurface::Discretise(
       }
       else if (ACR)
       {
-        CurLength = Length2d * (1 - std::cos((j - 1) * M_PI / (NbPnt_i - 1))) / 2;
+        CurLength = Length2d * (1 - OccMath::cos((j - 1) * M_PI / (NbPnt_i - 1))) / 2;
         Inter     = acrlaw->Value(CurLength);
       }
       else
       {
-        Inter = Uinit + (Ufinal - Uinit) * ((1 - std::cos((j - 1) * M_PI / (NbPnt_i - 1))) / 2);
+        Inter = Uinit + (Ufinal - Uinit) * ((1 - OccMath::cos((j - 1) * M_PI / (NbPnt_i - 1))) / 2);
       }
       myParCont->ChangeValue(i).Append(Inter); // add a point
       if (NbPtInter != 0)
@@ -2681,12 +2682,12 @@ bool GeomPlate_BuildPlateSurface::VerifSurface(const int NbBoucle)
         double Coef;
         if (LinCont->Order() == 0)
         {
-          Coef = 0.6 * std::log(diffDistMax + 7.4);
+          Coef = 0.6 * OccMath::log(diffDistMax + 7.4);
           // 7.4 corresponds to the calculation of min. coefficient = 1.2 is e^1.2/0.6
         }
         else
         {
-          Coef = std::log(diffDistMax + 3.3);
+          Coef = OccMath::log(diffDistMax + 3.3);
         }
         // 3.3 corresponds to calculation of min. coefficient = 1.2 donc e^1.2
         if (Coef > 3)

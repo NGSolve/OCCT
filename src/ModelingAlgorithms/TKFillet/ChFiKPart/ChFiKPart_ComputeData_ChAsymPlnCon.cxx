@@ -14,6 +14,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <Adaptor3d_Surface.hxx>
 #include <ChFiDS_SurfData.hxx>
 #include <ChFiKPart_ComputeData.hxx>
@@ -121,8 +122,8 @@ bool ChFiKPart_MakeChAsym(TopOpeBRepDS_DataStructure&         DStr,
 
   if ((plandab && DisOnP) || (!plandab && !DisOnP))
   {
-    double tgang = std::tan(Angle), Dis11;
-    double tgCon = std::abs(std::tan(angCon));
+    double tgang = OccMath::tan(Angle), Dis11;
+    double tgCon = std::abs(OccMath::tan(angCon));
     if (ouvert)
     {
       move  = Dis * tgang / (1. - tgCon * tgang);
@@ -173,7 +174,7 @@ bool ChFiKPart_MakeChAsym(TopOpeBRepDS_DataStructure&         DStr,
   else
   {
     double Dis1;
-    move = Dis * std::cos(angCon);
+    move = Dis * OccMath::cos(angCon);
     if (ouvert)
     {
       SemiAngl = std::abs(angCon) + Angle;
@@ -185,7 +186,7 @@ bool ChFiKPart_MakeChAsym(TopOpeBRepDS_DataStructure&         DStr,
 #endif
         return false;
       }
-      Dis1 = move * std::tan(SemiAngl) - Dis * std::abs(std::sin(angCon));
+      Dis1 = move * OccMath::tan(SemiAngl) - Dis * std::abs(OccMath::sin(angCon));
 
       if (!dedans)
       {
@@ -199,11 +200,11 @@ bool ChFiKPart_MakeChAsym(TopOpeBRepDS_DataStructure&         DStr,
       if (std::abs(SemiAngl) < Precision::Confusion())
       {
         iscylinder = true;
-        Dis1       = Dis * std::abs(std::sin(angCon));
+        Dis1       = Dis * std::abs(OccMath::sin(angCon));
       }
       else
       {
-        Dis1 = Dis * std::abs(std::sin(angCon)) - move * std::tan(SemiAngl);
+        Dis1 = Dis * std::abs(OccMath::sin(angCon)) - move * OccMath::tan(SemiAngl);
       }
 
       if (SemiAngl > Precision::Confusion())
@@ -242,11 +243,11 @@ bool ChFiKPart_MakeChAsym(TopOpeBRepDS_DataStructure&         DStr,
 
     if (ouvert)
     {
-      dis = Dis1 + Dis * std::abs(std::sin(angCon));
+      dis = Dis1 + Dis * std::abs(OccMath::sin(angCon));
     }
     else
     {
-      dis = Dis1 - Dis * std::abs(std::sin(angCon));
+      dis = Dis1 - Dis * std::abs(OccMath::sin(angCon));
     }
   }
 

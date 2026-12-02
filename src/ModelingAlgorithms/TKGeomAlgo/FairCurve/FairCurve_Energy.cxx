@@ -19,6 +19,7 @@
   #define No_Standard_OutOfRange
 #endif
 
+#include <OccMath.hxx>
 #include <FairCurve_Energy.hxx>
 #include <gp_Pnt2d.hxx>
 #include <gp_Vec2d.hxx>
@@ -48,10 +49,10 @@ FairCurve_Energy::FairCurve_Energy(const occ::handle<NCollection_HArray1<gp_Pnt2
       MyHessian(0, MyNbValues + MyNbValues * (MyNbValues + 1) / 2)
 {
   // chesk angles in reference (Ox,Oy)
-  gp_XY L0(std::cos(Angle1), std::sin(Angle1)), L1(-std::cos(Angle2), std::sin(Angle2));
+  gp_XY L0(OccMath::cos(Angle1), OccMath::sin(Angle1)), L1(-OccMath::cos(Angle2), OccMath::sin(Angle2));
   MyLinearForm.SetValue(0, L0);
   MyLinearForm.SetValue(1, L1);
-  gp_XY Q0(-std::sin(Angle1), std::cos(Angle1)), Q1(std::sin(Angle2), std::cos(Angle2));
+  gp_XY Q0(-OccMath::sin(Angle1), OccMath::cos(Angle1)), Q1(OccMath::sin(Angle2), OccMath::cos(Angle2));
   MyQuadForm.SetValue(0, ((double)Degree) / (Degree - 1) * Curvature1 * Q0);
   MyQuadForm.SetValue(1, ((double)Degree) / (Degree - 1) * Curvature2 * Q1);
 }
@@ -174,9 +175,9 @@ void FairCurve_Energy::Hessian1(const math_Vector& Vect, math_Matrix& H)
   int Vdeb = 3 + 2 * MyContrOrder1, Vfin = 2 * MyPoles->Length() - 2 * (MyContrOrder2 + 1),
       Vup     = 2 * MyPoles->Length() + MyWithAuxValue;
   int    DebH = 1 + MyContrOrder1, FinH = MyNbVar - MyWithAuxValue - MyContrOrder2;
-  double Cos0 = pow(MyLinearForm(0).X(), 2), Sin0 = pow(MyLinearForm(0).Y(), 2),
+  double Cos0 = OccMath::pow(MyLinearForm(0).X(), 2), Sin0 = OccMath::pow(MyLinearForm(0).Y(), 2),
          CosSin0 = 2 * MyLinearForm(0).X() * MyLinearForm(0).Y(),
-         Cos1 = pow(MyLinearForm(1).X(), 2), Sin1 = pow(MyLinearForm(1).Y(), 2),
+         Cos1 = OccMath::pow(MyLinearForm(1).X(), 2), Sin1 = OccMath::pow(MyLinearForm(1).Y(), 2),
          CosSin1 = 2 * MyLinearForm(1).X() * MyLinearForm(1).Y();
   double Lambda0 = 0, Lambda1 = 0;
 
@@ -214,7 +215,7 @@ void FairCurve_Energy::Hessian1(const math_Vector& Vect, math_Matrix& H)
              + (Laux.X() * (MyLinearForm(0).X() * Vect(kk) + MyLinearForm(0).Y() * Vect(kk + 1))
                 + Laux.Y() * (MyLinearForm(0).X() * Vect(ii) + MyLinearForm(0).Y() * Vect(ii + 1)))
              + Laux.X() * Laux.Y() * Vect(ii + 2))
-        + (std::pow(Laux.X(), 2) * Vect(kk + 2) + std::pow(Laux.Y(), 2) * Vect(ii + 3));
+        + (OccMath::pow(Laux.X(), 2) * Vect(kk + 2) + OccMath::pow(Laux.Y(), 2) * Vect(ii + 3));
 
       H(2, 1) = (Cos0 * Vect(kk) + CosSin0 * (Vect(ii) + Vect(kk + 1)) / 2 + Sin0 * Vect(ii + 1))
                 + Laux * MyLinearForm(0).Multiplied(Aux)
@@ -317,7 +318,7 @@ void FairCurve_Energy::Hessian1(const math_Vector& Vect, math_Matrix& H)
                 + Laux.Y()
                     * (MyLinearForm(1).X() * Vect(kk + 1) + MyLinearForm(1).Y() * Vect(ii + 1)))
              + Laux.X() * Laux.Y() * Vect(ll + jj))
-        + (std::pow(Laux.X(), 2) * Vect(ll) + std::pow(Laux.Y(), 2) * Vect(ll + jj + 1));
+        + (OccMath::pow(Laux.X(), 2) * Vect(ll) + OccMath::pow(Laux.Y(), 2) * Vect(ll + jj + 1));
 
       H(FinH + 2, FinH + 1) =
         Cos1 * Vect(kk) + CosSin1 * (Vect(ii) + Vect(kk + 1)) / 2 + Sin1 * Vect(ii + 1);

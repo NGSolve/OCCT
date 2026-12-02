@@ -11,6 +11,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <Aspect_RectangularGrid.hxx>
 
 #include <Standard_NegativeValue.hxx>
@@ -172,8 +173,8 @@ void Aspect_RectangularGrid::Init()
   double angle2 = mySecondAngle + RotationAngle();
   if (angle1 != 0.)
   {
-    a1 = -std::sin(angle1);
-    b1 = std::cos(angle1);
+    a1 = -OccMath::sin(angle1);
+    b1 = OccMath::cos(angle1);
     c1 = XOrigin() * b1 - YOrigin() * a1;
   }
   else
@@ -186,8 +187,8 @@ void Aspect_RectangularGrid::Init()
   if (angle2 != 0.)
   {
     angle2 += M_PI / 2.;
-    a2 = -std::sin(angle2);
-    b2 = std::cos(angle2);
+    a2 = -OccMath::sin(angle2);
+    b2 = OccMath::cos(angle2);
     c2 = XOrigin() * b2 - YOrigin() * a2;
   }
   else
@@ -201,8 +202,8 @@ void Aspect_RectangularGrid::Init()
 
 bool Aspect_RectangularGrid::CheckAngle(const double alpha, const double beta) const
 {
-  return (std::abs(std::sin(alpha) * std::cos(beta + M_PI / 2.)
-                   - std::cos(alpha) * std::sin(beta + M_PI / 2.))
+  return (std::abs(OccMath::sin(alpha) * OccMath::cos(beta + M_PI / 2.)
+                   - OccMath::cos(alpha) * OccMath::sin(beta + M_PI / 2.))
           != 0);
 }
 

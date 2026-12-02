@@ -11,6 +11,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <GeomBndLib_Ellipse2d.hxx>
 
 #include <ElCLib.hxx>
@@ -64,7 +65,7 @@ Bnd_Box2d GeomBndLib_Ellipse2d::Box(const gp_Elips2d& theElips,
 
   // Add arc endpoints.
   auto aEval = [&](double theT) -> gp_Pnt2d {
-    return gp_Pnt2d(aO + aMajR * std::cos(theT) * aXd + aMinR * std::sin(theT) * aYd);
+    return gp_Pnt2d(aO + aMajR * OccMath::cos(theT) * aXd + aMinR * OccMath::sin(theT) * aYd);
   };
   aBox.Add(aEval(theU1));
   aBox.Add(aEval(theU2));
@@ -78,7 +79,7 @@ Bnd_Box2d GeomBndLib_Ellipse2d::Box(const gp_Elips2d& theElips,
     double aTExtrMin;
     if (std::abs(aXk) > gp::Resolution())
     {
-      aTExtrMin = std::atan((aMinR * aYk) / (aMajR * aXk));
+      aTExtrMin = OccMath::atan((aMinR * aYk) / (aMajR * aXk));
       aTExtrMin = ElCLib::InPeriod(aTExtrMin, 0., 2. * M_PI);
     }
     else

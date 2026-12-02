@@ -13,6 +13,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <IntTools_CurveRangeSample.hxx>
 #include <IntTools_Range.hxx>
 
@@ -40,7 +41,7 @@ IntTools_Range IntTools_CurveRangeSample::GetRange(const double theFirst,
   }
   else
   {
-    double tmp        = pow(double(theNbSample), double(GetDepth()));
+    double tmp        = OccMath::pow(double(theNbSample), double(GetDepth()));
     double localdiffC = diffC / double(tmp);
     double aFirstC    = theFirst + double(myIndex) * localdiffC;
     double aLastC     = aFirstC + localdiffC;

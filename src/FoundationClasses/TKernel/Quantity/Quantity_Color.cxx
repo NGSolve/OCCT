@@ -13,6 +13,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <Quantity_Color.hxx>
 
 #include <Quantity_ColorRGBA.hxx>
@@ -399,7 +400,7 @@ double Quantity_Color::DeltaE2000(const Quantity_Color& theOther) const
   double aC1          = std::sqrt(aa1 * aa1 + ab1 * ab1);
   double aC2          = std::sqrt(aa2 * aa2 + ab2 * ab2);
   double aC_mean      = 0.5 * (aC1 + aC2);
-  double aC_mean_pow7 = std::pow(aC_mean, 7);
+  double aC_mean_pow7 = OccMath::pow(aC_mean, 7);
   double aG           = 0.5 * (1. - std::sqrt(aC_mean_pow7 / (aC_mean_pow7 + POW_25_7)));
   double aa1x         = aa1 * (1. + aG);
   double aa2x         = aa2 * (1. + aG);
@@ -408,8 +409,8 @@ double Quantity_Color::DeltaE2000(const Quantity_Color& theOther) const
   double aCx_mean     = 0.5 * (aC1x + aC2x);
 
   // mean H
-  double ah1x = (aC1x > Epsilon() ? std::atan2(ab1, aa1x) * RAD_TO_DEG : 270.);
-  double ah2x = (aC2x > Epsilon() ? std::atan2(ab2, aa2x) * RAD_TO_DEG : 270.);
+  double ah1x = (aC1x > Epsilon() ? OccMath::atan2(ab1, aa1x) * RAD_TO_DEG : 270.);
+  double ah2x = (aC2x > Epsilon() ? OccMath::atan2(ab2, aa2x) * RAD_TO_DEG : 270.);
   if (ah1x < 0.)
   {
     ah1x += 360.;
@@ -429,23 +430,23 @@ double Quantity_Color::DeltaE2000(const Quantity_Color& theOther) const
   // deltas
   double aDeltaLx = aL2 - aL1;
   double aDeltaCx = aC2x - aC1x;
-  double aDeltaHx = 2. * std::sqrt(aC1x * aC2x) * std::sin(0.5 * aDeltahx * DEG_TO_RAD);
+  double aDeltaHx = 2. * std::sqrt(aC1x * aC2x) * OccMath::sin(0.5 * aDeltahx * DEG_TO_RAD);
 
   // factors
-  double aT = 1. - 0.17 * std::cos((aHx_mean - 30.) * DEG_TO_RAD)
-              + 0.24 * std::cos((2. * aHx_mean) * DEG_TO_RAD)
-              + 0.32 * std::cos((3. * aHx_mean + 6.) * DEG_TO_RAD)
-              - 0.20 * std::cos((4. * aHx_mean - 63.) * DEG_TO_RAD);
+  double aT = 1. - 0.17 * OccMath::cos((aHx_mean - 30.) * DEG_TO_RAD)
+              + 0.24 * OccMath::cos((2. * aHx_mean) * DEG_TO_RAD)
+              + 0.32 * OccMath::cos((3. * aHx_mean + 6.) * DEG_TO_RAD)
+              - 0.20 * OccMath::cos((4. * aHx_mean - 63.) * DEG_TO_RAD);
 
   double aLx_mean50_2 = (aLx_mean - 50.) * (aLx_mean - 50.);
   double aS_L         = 1. + 0.015 * aLx_mean50_2 / std::sqrt(20. + aLx_mean50_2);
   double aS_C         = 1. + 0.045 * aCx_mean;
   double aS_H         = 1. + 0.015 * aCx_mean * aT;
 
-  double aDelta_theta  = 30. * std::exp(-(aHx_mean - 275.) * (aHx_mean - 275.) / 625.);
-  double aCx_mean_pow7 = std::pow(aCx_mean, 7);
+  double aDelta_theta  = 30. * OccMath::exp(-(aHx_mean - 275.) * (aHx_mean - 275.) / 625.);
+  double aCx_mean_pow7 = OccMath::pow(aCx_mean, 7);
   double aR_C          = 2. * std::sqrt(aCx_mean_pow7 / (aCx_mean_pow7 + POW_25_7));
-  double aR_T          = -aR_C * std::sin(2. * aDelta_theta * DEG_TO_RAD);
+  double aR_T          = -aR_C * OccMath::sin(2. * aDelta_theta * DEG_TO_RAD);
 
   // finally, the difference
   double aDL         = aDeltaLx / aS_L;
@@ -636,7 +637,7 @@ NCollection_Vec3<float> Quantity_Color::Convert_sRGB_To_HLS(
 // =======================================================================
 static inline double CIELab_f(double theValue) noexcept
 {
-  return theValue > CIELAB_EPSILON ? std::pow(theValue, 1. / 3.)
+  return theValue > CIELAB_EPSILON ? OccMath::pow(theValue, 1. / 3.)
                                    : (CIELAB_KAPPA * theValue) + CIELAB_OFFSET;
 }
 
@@ -738,7 +739,7 @@ NCollection_Vec3<float> Quantity_Color::Convert_Lab_To_Lch(
   double ab = theLab[2];
 
   double aC = std::sqrt(aa * aa + ab * ab);
-  double aH = (aC > Epsilon() ? std::atan2(ab, aa) * RAD_TO_DEG : 0.);
+  double aH = (aC > Epsilon() ? OccMath::atan2(ab, aa) * RAD_TO_DEG : 0.);
 
   if (aH < 0.)
   {
@@ -761,8 +762,8 @@ NCollection_Vec3<float> Quantity_Color::Convert_Lch_To_Lab(
 
   aH *= DEG_TO_RAD;
 
-  double aa = aC * std::cos(aH);
-  double ab = aC * std::sin(aH);
+  double aa = aC * OccMath::cos(aH);
+  double ab = aC * OccMath::sin(aH);
 
   return NCollection_Vec3<float>(theLch[0], (float)aa, (float)ab);
 }

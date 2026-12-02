@@ -15,6 +15,7 @@
 #ifndef _Graphic3d_TransformUtils_HeaderFile
 #define _Graphic3d_TransformUtils_HeaderFile
 
+#include <OccMath.hxx>
 #include <gp_Trsf.hxx>
 #include <NCollection_Vec2.hxx>
 #include <Standard_TypeDef.hxx>
@@ -131,7 +132,7 @@ static double ScaleFactor(const NCollection_Mat4<T>& theMatrix)
 {
   // The determinant of the matrix should give the scale factor (cubed).
   const T aDeterminant = theMatrix.DeterminantMat3();
-  return std::pow(static_cast<double>(aDeterminant), 1.0 / 3.0);
+  return OccMath::pow(static_cast<double>(aDeterminant), 1.0 / 3.0);
 }
 } // namespace Graphic3d_TransformUtils
 
@@ -233,8 +234,8 @@ void Graphic3d_TransformUtils::ConstructRotate(typename MatrixType<T>::Mat4& the
                                                T                             theY,
                                                T                             theZ)
 {
-  const T aSin = std::sin(theA * static_cast<T>(M_PI / 180.0));
-  const T aCos = std::cos(theA * static_cast<T>(M_PI / 180.0));
+  const T aSin = OccMath::sin(theA * static_cast<T>(M_PI / 180.0));
+  const T aCos = OccMath::cos(theA * static_cast<T>(M_PI / 180.0));
 
   const bool isOnlyX =
     (theX != static_cast<T>(0.0)) && (theY == static_cast<T>(0.0)) && (theZ == static_cast<T>(0.0));

@@ -14,6 +14,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <BRep_Builder.hxx>
 #include <BRep_Tool.hxx>
 #include <BRepFill_Generator.hxx>
@@ -502,9 +503,9 @@ bool CreateKPart(const TopoDS_Edge&         Edge1,
       Ak1.ZReverse();
       V = -V;
     }
-    double                           Ang  = std::atan(Rad / V);
+    double                           Ang  = OccMath::atan(Rad / V);
     occ::handle<Geom_ConicalSurface> Cone = new Geom_ConicalSurface(Ak1, Ang, k1.Radius());
-    V /= std::cos(Ang);
+    V /= OccMath::cos(Ang);
     surface = new Geom_RectangularTrimmedSurface(Cone, aa, bb, std::min(0., V), std::max(0., V));
   }
   else if (IType == -2)
@@ -520,9 +521,9 @@ bool CreateKPart(const TopoDS_Edge&         Edge1,
       Ak2.ZReverse();
       V = -V;
     }
-    double                           Ang  = std::atan(Rad / V);
+    double                           Ang  = OccMath::atan(Rad / V);
     occ::handle<Geom_ConicalSurface> Cone = new Geom_ConicalSurface(Ak2, Ang, 0.);
-    V /= std::cos(Ang);
+    V /= OccMath::cos(Ang);
     surface = new Geom_RectangularTrimmedSurface(Cone, aa, bb, std::min(0., V), std::max(0., V));
   }
   else if (IType == 3)

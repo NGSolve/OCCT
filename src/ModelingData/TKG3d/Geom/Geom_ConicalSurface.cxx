@@ -14,6 +14,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <ElSLib.hxx>
 #include <Geom_Circle.hxx>
 #include <Geom_ConicalSurface.hxx>
@@ -197,7 +198,7 @@ Pnt Geom_ConicalSurface::Apex() const
 {
 
   XYZ Coord = Position().Direction().XYZ();
-  Coord.Multiply(-radius / std::tan(semiAngle));
+  Coord.Multiply(-radius / OccMath::tan(semiAngle));
   Coord.Add(Position().Location().XYZ());
   return Pnt(Coord);
 }
@@ -231,7 +232,7 @@ void Geom_ConicalSurface::Coefficients(double& A1,
 
   Trsf T;
   T.SetTransformation(pos);
-  double KAng = std::tan(semiAngle);
+  double KAng = OccMath::tan(semiAngle);
   double T11  = T.Value(1, 1);
   double T12  = T.Value(1, 2);
   double T13  = T.Value(1, 3);

@@ -14,6 +14,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <Adaptor3d_Curve.hxx>
 #include <GCPnts_QuasiUniformDeflection.hxx>
 #include <GeomFill.hxx>
@@ -204,7 +205,7 @@ void GeomFill_CircularBlendFunc::Discret()
       {
         Cosa = 1.;
       }
-      Angle = std::abs(std::acos(Cosa));
+      Angle = std::abs(OccMath::acos(Cosa));
       if (Angle > maxang)
       {
         maxang = Angle;
@@ -236,7 +237,7 @@ void GeomFill_CircularBlendFunc::Discret()
       {
         Cosa = 1.;
       }
-      Angle = std::abs(std::acos(Cosa));
+      Angle = std::abs(OccMath::acos(Cosa));
 
       if (Angle > maxang)
       {

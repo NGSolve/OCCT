@@ -17,6 +17,7 @@
 #define No_Standard_RangeError
 #define No_Standard_OutOfRange
 
+#include <OccMath.hxx>
 #include <FEmTool_Curve.hxx>
 #include <PLib.hxx>
 #include <PLib_HermitJacobi.hxx>
@@ -89,7 +90,7 @@ void FEmTool_Curve::SetElement(const int IndexOfElement, const NCollection_Array
   {
     i1 += myDimension;
     i2 += myDimension;
-    mfact = std::pow(stenor, i);
+    mfact = OccMath::pow(stenor, i);
     for (j = 1; j <= myDimension; j++)
     {
       myCoeff(i1 + j) *= mfact;
@@ -131,7 +132,7 @@ void FEmTool_Curve::GetElement(const int IndexOfElement, NCollection_Array2<doub
 
   for (i = 1; i <= myBase.NivConstr(); i++)
   {
-    mfact = std::pow(stenor, i);
+    mfact = OccMath::pow(stenor, i);
     for (j = j1 + 1; j <= myDimension; j++)
     {
       Coeffs(i2 + i, j) *= mfact;

@@ -24,6 +24,7 @@
 //                                                  Courbes.              +
 //=========================================================================
 
+#include <OccMath.hxx>
 #include <ElCLib.hxx>
 #include <GccEnt_BadQualifier.hxx>
 #include <GccEnt_QualifiedCirc.hxx>
@@ -546,7 +547,7 @@ Geom2dGcc_Circ2d2TanOnIter::Geom2dGcc_Circ2d2TanOnIter(const GccEnt_QualifiedCir
     ElCLib::D1(Ufirst(1), C1, point1, Tan1);
     Geom2dGcc_CurveTool::D1(Cu2, Ufirst(2), point2, Tan2);
 #ifdef OCCT_DEBUG
-    gp_Vec2d Tan3(-std::sin(Ufirst(3)), std::cos(Ufirst(3)));
+    gp_Vec2d Tan3(-OccMath::sin(Ufirst(3)), OccMath::cos(Ufirst(3)));
 #endif
     point3       = ElCLib::Value(Ufirst(3), OnCirc);
     double dist1 = point3.Distance(point1);
@@ -658,7 +659,7 @@ Geom2dGcc_Circ2d2TanOnIter::Geom2dGcc_Circ2d2TanOnIter(const GccEnt_QualifiedLin
     ElCLib::D1(Ufirst(1), L1, point1new, Tan1);
     Geom2dGcc_CurveTool::D1(Cu2, Ufirst(2), point2new, Tan2);
 #ifdef OCCT_DEBUG
-    gp_Vec2d Tan3(-std::sin(Ufirst(3)), std::cos(Ufirst(3)));
+    gp_Vec2d Tan3(-OccMath::sin(Ufirst(3)), OccMath::cos(Ufirst(3)));
 #endif
     point3       = ElCLib::Value(Ufirst(3), OnCirc);
     double dist1 = point3.Distance(point1new);
@@ -756,7 +757,7 @@ Geom2dGcc_Circ2d2TanOnIter::Geom2dGcc_Circ2d2TanOnIter(const Geom2dGcc_QCurve& Q
   gp_Pnt2d point1 = Geom2dGcc_CurveTool::Value(Cu1, Param1);
   gp_Pnt2d point2 = Geom2dGcc_CurveTool::Value(Cu2, Param2);
   double   R1     = OnCirc.Radius();
-  gp_Pnt2d point3(OnCirc.Location().XY() + R1 * gp_XY(std::cos(Param3), std::sin(Param3)));
+  gp_Pnt2d point3(OnCirc.Location().XY() + R1 * gp_XY(OccMath::cos(Param3), OccMath::sin(Param3)));
   Ufirst(4) = (point3.Distance(point2) + point3.Distance(point1)) / 2.;
   Geom2dGcc_FunctionTanCuCuOnCu Func(Cu1, Cu2, OnCirc, std::max(Ufirst(4), Tol));
   math_FunctionSetRoot          Root(Func, tol);
@@ -770,10 +771,10 @@ Geom2dGcc_Circ2d2TanOnIter::Geom2dGcc_Circ2d2TanOnIter(const Geom2dGcc_QCurve& Q
     Geom2dGcc_CurveTool::D1(Cu1, Ufirst(1), point1, Tan1);
     Geom2dGcc_CurveTool::D1(Cu2, Ufirst(2), point2, Tan2);
 #ifdef OCCT_DEBUG
-    gp_Vec2d Tan3(-std::sin(Ufirst(3)), std::cos(Ufirst(3)));
+    gp_Vec2d Tan3(-OccMath::sin(Ufirst(3)), OccMath::cos(Ufirst(3)));
 #endif
     point3 =
-      gp_Pnt2d(OnCirc.Location().XY() + R1 * gp_XY(std::cos(Ufirst(3)), std::sin(Ufirst(3))));
+      gp_Pnt2d(OnCirc.Location().XY() + R1 * gp_XY(OccMath::cos(Ufirst(3)), OccMath::sin(Ufirst(3))));
     double dist1 = point3.Distance(point1);
     double dist2 = point3.Distance(point2);
     if (std::abs(dist1 - dist2) / 2. <= Tol)

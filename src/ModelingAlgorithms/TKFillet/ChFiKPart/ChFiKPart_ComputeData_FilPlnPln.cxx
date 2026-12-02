@@ -14,6 +14,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <Adaptor3d_Surface.hxx>
 #include <ChFiDS_SurfData.hxx>
 #include <ChFiKPart_ComputeData.hxx>
@@ -81,7 +82,7 @@ bool ChFiKPart_MakeFillet(TopOpeBRepDS_DataStructure&         DStr,
   gp_Vec V            = gp_Vec(D1) + gp_Vec(D2);
   gp_Dir S(V);
   gp_Pnt C;
-  double Fac = Radius / std::cos(Ang / 2.);
+  double Fac = Radius / OccMath::cos(Ang / 2.);
   C.SetCoord(Pv.X() + Fac * S.X(), Pv.Y() + Fac * S.Y(), Pv.Z() + Fac * S.Z());
   gp_Dir xdir = D1.Reversed();
   gp_Ax3 CylAx3(C, AxisCylinder, xdir);

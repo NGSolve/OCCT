@@ -24,6 +24,7 @@
   #define No_Standard_OutOfRange
 #endif
 
+#include <OccMath.hxx>
 #include <ElCLib.hxx>
 #include <ElSLib.hxx>
 #include <gp_Circ.hxx>
@@ -577,7 +578,7 @@ void IntAna_QuadQuadGeo::Perform(const gp_Pln&      P,
     double dangle = std::abs(dang);
     if (dangle > Tolang)
     {
-      double sinda = std::abs(std::sin(dangle));
+      double sinda = std::abs(OccMath::sin(dangle));
       double dif   = std::abs(sinda - Tol);
       // When the cylinder face height H is known and small, use the deviation
       // of the axis over this height (sinda * H) as an additional criterion.
@@ -782,8 +783,8 @@ void IntAna_QuadQuadGeo::Perform(const gp_Pln&  P,
 
   angl = Co.SemiAngle();
 
-  cosa = std::cos(angl);
-  sina = std::abs(std::sin(angl));
+  cosa = OccMath::cos(angl);
+  sina = std::abs(OccMath::sin(angl));
 
   // Angle between the plane normal and the cone axis, brought between 0 and PI/2.
 
@@ -847,7 +848,7 @@ void IntAna_QuadQuadGeo::Perform(const gp_Pln&  P,
       pt2  = pt1;
       dir1 = normp;
       dir2.SetXYZ(axex);
-      param1 = param2 = std::abs(dist / std::tan(angl));
+      param1 = param2 = std::abs(dist / OccMath::tan(angl));
       param1bis = param2bis = std::abs(dist);
     }
     else
@@ -863,7 +864,7 @@ void IntAna_QuadQuadGeo::Perform(const gp_Pln&  P,
 
       distance = apex.Distance(center);
 
-      if (inter.ParamOnConic(1) + Co.RefRadius() / std::tan(angl) < 0.)
+      if (inter.ParamOnConic(1) + Co.RefRadius() / OccMath::tan(angl) < 0.)
       {
         axex.Reverse();
         axey.Reverse();
@@ -887,7 +888,7 @@ void IntAna_QuadQuadGeo::Perform(const gp_Pln&  P,
         pt1     = center;
         dir1    = Co.Position().Direction();
         dir2    = Co.Position().XDirection();
-        param1  = apex.Distance(center) * std::abs(std::tan(angl));
+        param1  = apex.Distance(center) * std::abs(OccMath::tan(angl));
       }
       else if (cost < sina)
       {
@@ -1233,8 +1234,8 @@ void IntAna_QuadQuadGeo::Perform(const gp_Cylinder& Cyl1, const gp_Cylinder& Cyl
 
       double A = DirCyl1.Angle(DirCyl2);
       double B;
-      B = std::abs(std::sin(0.5 * (M_PI - A)));
-      A = std::abs(std::sin(0.5 * A));
+      B = std::abs(OccMath::sin(0.5 * (M_PI - A)));
+      A = std::abs(OccMath::sin(0.5 * A));
 
       if (A == 0.0 || B == 0.0)
       {
@@ -1328,7 +1329,7 @@ void IntAna_QuadQuadGeo::Perform(const gp_Cylinder& Cyl, const gp_Cone& Con, con
   if (A1A2.Same())
   {
     gp_Pnt Pt   = Con.Apex();
-    double dist = Cyl.Radius() / (std::tan(Con.SemiAngle()));
+    double dist = Cyl.Radius() / (OccMath::tan(Con.SemiAngle()));
     gp_Dir dir  = Cyl.Position().Direction();
     pt1.SetCoord(Pt.X() + dist * dir.X(), Pt.Y() + dist * dir.Y(), Pt.Z() + dist * dir.Z());
     pt2.SetCoord(Pt.X() - dist * dir.X(), Pt.Y() - dist * dir.Y(), Pt.Z() - dist * dir.Z());
@@ -1440,8 +1441,8 @@ void IntAna_QuadQuadGeo::Perform(const gp_Cone& Con1, const gp_Cone& Con2, const
   double TOL_APEX_CONF = 1.e-10;
 
   //
-  tg1 = std::tan(Con1.SemiAngle());
-  tg2 = std::tan(Con2.SemiAngle());
+  tg1 = OccMath::tan(Con1.SemiAngle());
+  tg2 = OccMath::tan(Con2.SemiAngle());
 
   if ((tg1 * tg2) < 0.)
   {
@@ -1634,15 +1635,15 @@ void IntAna_QuadQuadGeo::Perform(const gp_Cone& Con1, const gp_Cone& Con2, const
     {
       aGamma = M_PI - aGamma;
     }
-    aCosGamma = std::cos(aGamma);
-    aSinGamma = std::sin(aGamma);
+    aCosGamma = OccMath::cos(aGamma);
+    aSinGamma = OccMath::sin(aGamma);
     //
     aBeta1   = Con1.SemiAngle();
-    aTgBeta1 = std::tan(aBeta1);
+    aTgBeta1 = OccMath::tan(aBeta1);
     aTgBeta1 = std::abs(aTgBeta1);
     //
     aBeta2   = Con2.SemiAngle();
-    aTgBeta2 = std::tan(aBeta2);
+    aTgBeta2 = OccMath::tan(aBeta2);
     aTgBeta2 = std::abs(aTgBeta2);
     //
     aR1 = aD1 * aTgBeta1;
@@ -1938,7 +1939,7 @@ void IntAna_QuadQuadGeo::Perform(const gp_Sphere& Sph, const gp_Cone& Con, const
     }
 
     double Rad = Sph.Radius();
-    double tga = std::tan(Con.SemiAngle());
+    double tga = OccMath::tan(Con.SemiAngle());
 
     //-- 2 circles
     //-- x: Roots of    (x**2 + y**2 = Rad**2)

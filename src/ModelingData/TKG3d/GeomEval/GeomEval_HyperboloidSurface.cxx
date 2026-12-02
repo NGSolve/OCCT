@@ -11,6 +11,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <GeomEval_HyperboloidSurface.hxx>
 
 #include <Geom_UndefinedDerivative.hxx>
@@ -178,10 +179,10 @@ occ::handle<Geom_Curve> GeomEval_HyperboloidSurface::VIso(const double /*V*/) co
 
 gp_Pnt GeomEval_HyperboloidSurface::EvalD0(const double U, const double V) const
 {
-  const double aCosU = std::cos(U);
-  const double aSinU = std::sin(U);
-  const double aCosH = std::cosh(V);
-  const double aSinH = std::sinh(V);
+  const double aCosU = OccMath::cos(U);
+  const double aSinU = OccMath::sin(U);
+  const double aCosH = OccMath::cosh(V);
+  const double aSinH = OccMath::sinh(V);
 
   const gp_XYZ& anO = pos.Location().XYZ();
   const gp_XYZ& aXD = pos.XDirection().XYZ();
@@ -206,10 +207,10 @@ gp_Pnt GeomEval_HyperboloidSurface::EvalD0(const double U, const double V) const
 
 Geom_Surface::ResD1 GeomEval_HyperboloidSurface::EvalD1(const double U, const double V) const
 {
-  const double aCosU = std::cos(U);
-  const double aSinU = std::sin(U);
-  const double aCosH = std::cosh(V);
-  const double aSinH = std::sinh(V);
+  const double aCosU = OccMath::cos(U);
+  const double aSinU = OccMath::sin(U);
+  const double aCosH = OccMath::cosh(V);
+  const double aSinH = OccMath::sinh(V);
 
   const gp_XYZ& anO = pos.Location().XYZ();
   const gp_XYZ& aXD = pos.XDirection().XYZ();
@@ -244,10 +245,10 @@ Geom_Surface::ResD1 GeomEval_HyperboloidSurface::EvalD1(const double U, const do
 
 Geom_Surface::ResD2 GeomEval_HyperboloidSurface::EvalD2(const double U, const double V) const
 {
-  const double aCosU = std::cos(U);
-  const double aSinU = std::sin(U);
-  const double aCosH = std::cosh(V);
-  const double aSinH = std::sinh(V);
+  const double aCosU = OccMath::cos(U);
+  const double aSinU = OccMath::sin(U);
+  const double aCosH = OccMath::cosh(V);
+  const double aSinH = OccMath::sinh(V);
 
   const gp_XYZ& anO = pos.Location().XYZ();
   const gp_XYZ& aXD = pos.XDirection().XYZ();
@@ -292,10 +293,10 @@ Geom_Surface::ResD2 GeomEval_HyperboloidSurface::EvalD2(const double U, const do
 
 Geom_Surface::ResD3 GeomEval_HyperboloidSurface::EvalD3(const double U, const double V) const
 {
-  const double aCosU = std::cos(U);
-  const double aSinU = std::sin(U);
-  const double aCosH = std::cosh(V);
-  const double aSinH = std::sinh(V);
+  const double aCosU = OccMath::cos(U);
+  const double aSinU = OccMath::sin(U);
+  const double aCosH = OccMath::cosh(V);
+  const double aSinH = OccMath::sinh(V);
 
   const gp_XYZ& anO = pos.Location().XYZ();
   const gp_XYZ& aXD = pos.XDirection().XYZ();
@@ -367,13 +368,13 @@ gp_Vec GeomEval_HyperboloidSurface::EvalDN(const double U,
   // d^n/du^n[cos(u)] = cos(u + n*PI/2)
   // d^n/du^n[sin(u)] = sin(u + n*PI/2)
   const double aUShift = U + Nu * M_PI_2;
-  const double aDnCosU = std::cos(aUShift);
-  const double aDnSinU = std::sin(aUShift);
+  const double aDnCosU = OccMath::cos(aUShift);
+  const double aDnSinU = OccMath::sin(aUShift);
 
   // d^n/dv^n[cosh(v)] = (n%2==0 ? cosh(v) : sinh(v))
   // d^n/dv^n[sinh(v)] = (n%2==0 ? sinh(v) : cosh(v))
-  const double aCosH   = std::cosh(V);
-  const double aSinH   = std::sinh(V);
+  const double aCosH   = OccMath::cosh(V);
+  const double aSinH   = OccMath::sinh(V);
   const double aDnCosH = (Nv % 2 == 0) ? aCosH : aSinH;
   const double aDnSinH = (Nv % 2 == 0) ? aSinH : aCosH;
 

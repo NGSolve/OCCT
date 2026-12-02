@@ -14,6 +14,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <Draw_Color.hxx>
 #include <Draw_Display.hxx>
 #include <ElCLib.hxx>
@@ -181,7 +182,7 @@ void Draw_Display::Draw(const gp_Circ& C,
     angle = (A2 - A1) / 6;
     n     = 6;
   }
-  double c = 2 * std::cos(angle);
+  double c = 2 * OccMath::cos(angle);
 
   gp_Circ Cloc(C);
   if (!ModifyWithZoom)
@@ -236,7 +237,7 @@ void Draw_Display::Draw(const gp_Circ2d& C,
     angle = (A2 - A1) / 6;
     n     = 6;
   }
-  double c = 2 * std::cos(angle);
+  double c = 2 * OccMath::cos(angle);
 
   gp_Circ2d Cloc(C);
   if (!ModifyWithZoom)

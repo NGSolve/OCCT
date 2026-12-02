@@ -11,6 +11,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <V3d_View.hxx>
 
 #include <Aspect_CircularGrid.hxx>
@@ -1471,7 +1472,7 @@ void V3d_View::SetZSize(const double theSize)
   // ShortReal precision factor used to add meaningful tolerance to
   // ZNear, ZFar values in order to avoid equality after type conversion
   // to ShortReal matrices type.
-  const double aPrecision = 1.0 / std::pow(10.0, ShortRealDigits() - 1);
+  const double aPrecision = 1.0 / OccMath::pow(10.0, ShortRealDigits() - 1);
 
   double aZFar  = Zmax + aDistance * 2.0;
   double aZNear = -Zmax + aDistance;
@@ -2400,7 +2401,7 @@ double V3d_View::Twist() const
   const gp_XYZ aP        = Yaxis.XYZ().Crossed(aCameraUp.XYZ());
 
   // compute Angle
-  double anAngle = std::asin(std::max(std::min(aP.Modulus(), 1.0), -1.0));
+  double anAngle = OccMath::asin(std::max(std::min(aP.Modulus(), 1.0), -1.0));
   if (Yaxis.Dot(aCameraUp.XYZ()) < 0.0)
   {
     anAngle = M_PI - anAngle;
@@ -2462,7 +2463,7 @@ void V3d_View::SetFocale(const double focale)
     return;
   }
 
-  double aFOVyRad = std::atan(focale / (aCamera->Distance() * 2.0));
+  double aFOVyRad = OccMath::atan(focale / (aCamera->Distance() * 2.0));
 
   aCamera->SetFOVy(aFOVyRad * (360 / M_PI));
 
@@ -2480,7 +2481,7 @@ double V3d_View::Focale() const
     return 0.0;
   }
 
-  return aCamera->Distance() * 2.0 * std::tan(aCamera->FOVy() * M_PI / 360.0);
+  return aCamera->Distance() * 2.0 * OccMath::tan(aCamera->FOVy() * M_PI / 360.0);
 }
 
 //=================================================================================================
@@ -2749,7 +2750,7 @@ void V3d_View::Rotation(const int X, const int Y)
   double dx = 0., dy = 0., dz = 0.;
   if (myZRotation)
   {
-    dz = atan2(double(X) - rx / 2., ry / 2. - double(Y)) - atan2(sx - rx / 2., ry / 2. - sy);
+    dz = OccMath::atan2(double(X) - rx / 2., ry / 2. - double(Y)) - OccMath::atan2(sx - rx / 2., ry / 2. - sy);
   }
   else
   {
@@ -3533,8 +3534,8 @@ void V3d_View::SetGrid(const gp_Ax3& aPlane, const occ::handle<Aspect_Grid>& aGr
   aPlane.YDirection().Coord(ydx, ydy, ydz);
   aPlane.Direction().Coord(dx, dy, dz);
 
-  double CosAlpha = std::cos(MyGrid->RotationAngle());
-  double SinAlpha = std::sin(MyGrid->RotationAngle());
+  double CosAlpha = OccMath::cos(MyGrid->RotationAngle());
+  double SinAlpha = OccMath::sin(MyGrid->RotationAngle());
 
   NCollection_Array2<double> Trsf1(1, 4, 1, 4);
   Trsf1(4, 4) = 1.0;
@@ -3627,15 +3628,15 @@ void V3d_View::GridErase()
 void toPolarCoords(const double theX, const double theY, double& theR, double& thePhi)
 {
   theR   = std::sqrt(theX * theX + theY * theY);
-  thePhi = std::atan2(theY, theX);
+  thePhi = OccMath::atan2(theY, theX);
 }
 
 //=================================================================================================
 
 void toCartesianCoords(const double theR, const double thePhi, double& theX, double& theY)
 {
-  theX = theR * std::cos(thePhi);
-  theY = theR * std::sin(thePhi);
+  theX = theR * OccMath::cos(thePhi);
+  theY = theR * OccMath::sin(thePhi);
 }
 
 //=================================================================================================

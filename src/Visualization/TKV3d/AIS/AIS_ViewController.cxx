@@ -11,6 +11,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include "AIS_ViewController.hxx"
 
 #include <AIS_AnimationCamera.hxx>
@@ -480,7 +481,7 @@ void AIS_ViewController::flushGestures(const occ::handle<AIS_InteractiveContext>
       else
       {
         double aNumerator = A1 * B2 - A2 * B1;
-        aRotAngle         = std::atan(aNumerator / aDenomenator);
+        aRotAngle         = OccMath::atan(aNumerator / aDenomenator);
       }
 
       if (std::abs(aRotAngle) > double(myTouchZRotationThreshold))
@@ -1670,7 +1671,7 @@ void AIS_ViewController::handleOrbitRotation(const occ::handle<V3d_View>& theVie
     if (std::abs(aPitchAngleDelta) > gp::Resolution())
     {
       // Calculate current pitch angle from camera direction (like original Euler)
-      const double aCurrentPitch = asin(-myCamStartOpDir.Z()); // Negative Z for proper orientation
+      const double aCurrentPitch = OccMath::asin(-myCamStartOpDir.Z()); // Negative Z for proper orientation
 
       // Clamp to +-89 degrees (leave 1 degree margin)
       const double aPitchAngleNew = std::clamp(aCurrentPitch + aPitchAngleDelta,
@@ -1849,7 +1850,7 @@ void AIS_ViewController::handleViewRotation(const occ::handle<V3d_View>& theView
   aPitchAngleDelta += thePitchExtra;
 
   // Clamp pitch to prevent gimbal lock
-  const double aCurrentPitch      = asin(-myCamStartOpDir.Z());
+  const double aCurrentPitch      = OccMath::asin(-myCamStartOpDir.Z());
   const double aPitchAngleClamped = std::clamp(aCurrentPitch + aPitchAngleDelta,
                                                -M_PI * 0.5 + M_PI / 180.0,
                                                M_PI * 0.5 - M_PI / 180.0);

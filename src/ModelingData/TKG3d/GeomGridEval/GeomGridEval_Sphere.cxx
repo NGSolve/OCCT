@@ -11,6 +11,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <GeomGridEval_Sphere.hxx>
 
 #include <gp_Sphere.hxx>
@@ -46,8 +47,8 @@ GeomGridEval_Sphere::Data GeomGridEval_Sphere::extractData() const
 
 GeomGridEval_Sphere::UContext GeomGridEval_Sphere::computeUContext(const Data& theData, double theU)
 {
-  const double cosU = std::cos(theU);
-  const double sinU = std::sin(theU);
+  const double cosU = OccMath::cos(theU);
+  const double sinU = OccMath::sin(theU);
 
   // DirU = cosU*XDir + sinU*YDir (horizontal direction at angle U)
   // dDirU = -sinU*XDir + cosU*YDir (derivative of DirU w.r.t. U)
@@ -65,8 +66,8 @@ GeomGridEval_Sphere::UContext GeomGridEval_Sphere::computeUContext(const Data& t
 
 gp_Pnt GeomGridEval_Sphere::computeD0(const Data& theData, const UContext& theUCtx, double theV)
 {
-  const double cosV = std::cos(theV);
-  const double sinV = std::sin(theV);
+  const double cosV = OccMath::cos(theV);
+  const double sinV = OccMath::sin(theV);
 
   // P = Center + R * (cosV * DirU + sinV * ZDir)
   const double RcosV = theData.Radius * cosV;
@@ -83,8 +84,8 @@ GeomGridEval::SurfD1 GeomGridEval_Sphere::computeD1(const Data&     theData,
                                                     const UContext& theUCtx,
                                                     double          theV)
 {
-  const double cosV = std::cos(theV);
-  const double sinV = std::sin(theV);
+  const double cosV = OccMath::cos(theV);
+  const double sinV = OccMath::sin(theV);
 
   const double RcosV = theData.Radius * cosV;
   const double RsinV = theData.Radius * sinV;
@@ -106,8 +107,8 @@ GeomGridEval::SurfD2 GeomGridEval_Sphere::computeD2(const Data&     theData,
                                                     const UContext& theUCtx,
                                                     double          theV)
 {
-  const double cosV = std::cos(theV);
-  const double sinV = std::sin(theV);
+  const double cosV = OccMath::cos(theV);
+  const double sinV = OccMath::sin(theV);
 
   const double RcosV = theData.Radius * cosV;
   const double RsinV = theData.Radius * sinV;
@@ -135,8 +136,8 @@ GeomGridEval::SurfD3 GeomGridEval_Sphere::computeD3(const Data&     theData,
                                                     const UContext& theUCtx,
                                                     double          theV)
 {
-  const double cosV = std::cos(theV);
-  const double sinV = std::sin(theV);
+  const double cosV = OccMath::cos(theV);
+  const double sinV = OccMath::sin(theV);
 
   const double RcosV = theData.Radius * cosV;
   const double RsinV = theData.Radius * sinV;
@@ -173,8 +174,8 @@ gp_Vec GeomGridEval_Sphere::computeDN(const Data&     theData,
                                       int             theNU,
                                       int             theNV)
 {
-  const double cosV = std::cos(theV);
-  const double sinV = std::sin(theV);
+  const double cosV = OccMath::cos(theV);
+  const double sinV = OccMath::sin(theV);
 
   // Cyclic phases for U and V (period 4)
   const int aPhaseU = theNU % 4;

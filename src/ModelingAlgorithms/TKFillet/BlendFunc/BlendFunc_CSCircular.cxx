@@ -18,6 +18,7 @@
 //                        + Utilisation de GeomFill::GetCircle dans Section.
 // Modified 23/06/1997 PMN : Pb de division par 0.
 
+#include <OccMath.hxx>
 #include <Adaptor3d_Curve.hxx>
 #include <Blend_Point.hxx>
 #include <BlendFunc.hxx>
@@ -227,7 +228,7 @@ bool BlendFunc_CSCircular::IsSolution(const math_Vector& Sol, const double Tol)
       Sina = -Sina; // nplan est change en -nplan
     }
 
-    Angle = std::acos(Cosa);
+    Angle = OccMath::acos(Cosa);
     if (Sina < 0.)
     {
       Angle = 2. * M_PI - Angle;
@@ -677,7 +678,7 @@ bool BlendFunc_CSCircular::GetSection(const double Param,
 
       Cosa  = ns.Dot(ns2);
       Sina  = nplan.Dot(ns.Crossed(ns2));
-      Angle = std::acos(Cosa);
+      Angle = OccMath::acos(Cosa);
       if (Sina < 0.)
       {
         Angle = 2. * M_PI - Angle;
@@ -690,8 +691,8 @@ bool BlendFunc_CSCircular::GetSection(const double Param,
     for (i = 2; i <= NbPoint - 1; i++)
     {
       lambda = (double)(i - 1) / (double)(NbPoint - 1);
-      Cosa   = std::cos(lambda * Angle);
-      Sina   = std::sin(lambda * Angle);
+      Cosa   = OccMath::cos(lambda * Angle);
+      Sina   = OccMath::sin(lambda * Angle);
       tabP(lowp + i - 1)
         .SetXYZ(pts.XYZ() + std::abs(ray) * ((Cosa - 1) * ns.XYZ() + Sina * ncrn.XYZ()));
 

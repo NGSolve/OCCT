@@ -14,6 +14,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <GeomLib_LogSample.hxx>
 #include <Standard_OutOfRange.hxx>
 
@@ -21,7 +22,7 @@ GeomLib_LogSample::GeomLib_LogSample(const double A, const double B, const int N
     : math_FunctionSample(A, B, N)
 {
   myF   = A - 1;
-  myexp = std::log(B - A) / N;
+  myexp = OccMath::log(B - A) / N;
 }
 
 double GeomLib_LogSample::GetParameter(const int Index) const
@@ -46,6 +47,6 @@ double GeomLib_LogSample::GetParameter(const int Index) const
     }
   }
 
-  double v = myF + std::exp(myexp * Index);
+  double v = myF + OccMath::exp(myexp * Index);
   return v;
 }

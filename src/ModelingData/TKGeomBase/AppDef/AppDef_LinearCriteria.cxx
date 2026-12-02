@@ -14,6 +14,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <AppDef_LinearCriteria.hxx>
 #include <AppDef_MultiLine.hxx>
 #include <AppDef_MyLineTool.hxx>
@@ -578,13 +579,13 @@ void AppDef_LinearCriteria::Hessian(const int    Element,
     for (i = 0; i <= degH; i++)
     {
       k1       = (i <= Order) ? i : i - Order - 1;
-      curcoeff = std::pow(coeff, k1) * poid * BV[i];
+      curcoeff = OccMath::pow(coeff, k1) * poid * BV[i];
 
       // Hermite*Hermite part of matrix
       for (j = i; j <= degH; j++)
       {
         k2 = (j <= Order) ? j : j - Order - 1;
-        AuxH(i, j) += curcoeff * std::pow(coeff, k2) * BV[j];
+        AuxH(i, j) += curcoeff * OccMath::pow(coeff, k2) * BV[j];
       }
       // Hermite*Jacobi part of matrix
       for (j = degH + 1; j <= MxDeg; j++)
@@ -727,7 +728,7 @@ void AppDef_LinearCriteria::Gradient(const int Element, const int Dimension, mat
   for (i = 0; i <= degH; i++)
   {
     k        = (i <= Order) ? i : i - Order - 1;
-    curcoeff = std::pow(coeff, k);
+    curcoeff = OccMath::pow(coeff, k);
     G(i0 + i) *= curcoeff;
   }
 }

@@ -11,6 +11,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <GeomEval_CircularHelixCurve.hxx>
 
 #include <gp_Trsf.hxx>
@@ -122,8 +123,8 @@ bool GeomEval_CircularHelixCurve::IsCN(const int /*N*/) const
 
 gp_Pnt GeomEval_CircularHelixCurve::EvalD0(const double U) const
 {
-  const double aCosU = std::cos(U);
-  const double aSinU = std::sin(U);
+  const double aCosU = OccMath::cos(U);
+  const double aSinU = OccMath::sin(U);
 
   const gp_XYZ& anO = myPosition.Location().XYZ();
   const gp_XYZ& aXD = myPosition.XDirection().XYZ();
@@ -139,8 +140,8 @@ gp_Pnt GeomEval_CircularHelixCurve::EvalD0(const double U) const
 
 Geom_Curve::ResD1 GeomEval_CircularHelixCurve::EvalD1(const double U) const
 {
-  const double aCosU = std::cos(U);
-  const double aSinU = std::sin(U);
+  const double aCosU = OccMath::cos(U);
+  const double aSinU = OccMath::sin(U);
 
   const gp_XYZ& anO = myPosition.Location().XYZ();
   const gp_XYZ& aXD = myPosition.XDirection().XYZ();
@@ -163,8 +164,8 @@ Geom_Curve::ResD1 GeomEval_CircularHelixCurve::EvalD1(const double U) const
 
 Geom_Curve::ResD2 GeomEval_CircularHelixCurve::EvalD2(const double U) const
 {
-  const double aCosU = std::cos(U);
-  const double aSinU = std::sin(U);
+  const double aCosU = OccMath::cos(U);
+  const double aSinU = OccMath::sin(U);
 
   const gp_XYZ& anO = myPosition.Location().XYZ();
   const gp_XYZ& aXD = myPosition.XDirection().XYZ();
@@ -189,8 +190,8 @@ Geom_Curve::ResD2 GeomEval_CircularHelixCurve::EvalD2(const double U) const
 
 Geom_Curve::ResD3 GeomEval_CircularHelixCurve::EvalD3(const double U) const
 {
-  const double aCosU = std::cos(U);
-  const double aSinU = std::sin(U);
+  const double aCosU = OccMath::cos(U);
+  const double aSinU = OccMath::sin(U);
 
   const gp_XYZ& anO = myPosition.Location().XYZ();
   const gp_XYZ& aXD = myPosition.XDirection().XYZ();
@@ -231,8 +232,8 @@ gp_Vec GeomEval_CircularHelixCurve::EvalDN(const double U, const int N) const
   // d^N/dt^N[sin(t)] = sin(t + N*Pi/2)
   // Z component is P/(2*Pi) for N=1, 0 otherwise.
   const double aPhase  = N * M_PI / 2.0;
-  const double aCoeffX = myRadius * std::cos(U + aPhase);
-  const double aCoeffY = myRadius * std::sin(U + aPhase);
+  const double aCoeffX = myRadius * OccMath::cos(U + aPhase);
+  const double aCoeffY = myRadius * OccMath::sin(U + aPhase);
 
   gp_XYZ aResult = aCoeffX * aXD + aCoeffY * aYD;
   if (N == 1)

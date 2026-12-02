@@ -14,6 +14,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <Geom_ConicalSurface.hxx>
 #include <Geom_CylindricalSurface.hxx>
 #include <Geom_Plane.hxx>
@@ -82,7 +83,7 @@ GeomToStep_MakeRectangularTrimmedSurface::GeomToStep_MakeRectangularTrimmedSurfa
     occ::handle<Geom_ConicalSurface> conicS = occ::down_cast<Geom_ConicalSurface>(theSurf);
     double                           semAng = conicS->SemiAngle();
     uFact                                   = AngleFact;
-    vFact                                   = std::cos(semAng) / LengthFact;
+    vFact                                   = OccMath::cos(semAng) / LengthFact;
   }
   else if (theSurf->IsKind(STANDARD_TYPE(Geom_Plane)))
   {

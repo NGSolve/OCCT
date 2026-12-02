@@ -15,6 +15,7 @@
 //============================================ IntAna2d_AnaIntersection_8.cxx
 //============================================================================
 
+#include <OccMath.hxx>
 #include <gp_Circ2d.hxx>
 #include <gp_Hypr2d.hxx>
 #include <IntAna2d_AnaIntersection.hxx>
@@ -108,7 +109,7 @@ void IntAna2d_AnaIntersection::Perform(const gp_Hypr2d& H, const IntAna2d_Conic&
 
         nb_sol_valides++;
         Coord_Ancien_Repere(tx, ty, Axe_rep);
-        S = std::log(S);
+        S = OccMath::log(S);
         if (!HIsDirect)
         {
           S = -S;

@@ -14,6 +14,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <Adaptor3d_HSurfaceTool.hxx>
 #include <Contap_SurfProps.hxx>
 #include <ElSLib.hxx>
@@ -61,7 +62,7 @@ void Contap_SurfProps::Normale(const occ::handle<Adaptor3d_Surface>& S,
     case GeomAbs_Cylinder: {
       gp_Cylinder cy(Adaptor3d_HSurfaceTool::Cylinder(S));
       P = ElSLib::Value(U, V, cy);
-      Norm.SetLinearForm(std::cos(U), cy.XAxis().Direction(), std::sin(U), cy.YAxis().Direction());
+      Norm.SetLinearForm(OccMath::cos(U), cy.XAxis().Direction(), OccMath::sin(U), cy.YAxis().Direction());
       if (!cy.Direct())
       {
         Norm.Reverse();
@@ -73,8 +74,8 @@ void Contap_SurfProps::Normale(const occ::handle<Adaptor3d_Surface>& S,
       gp_Cone co(Adaptor3d_HSurfaceTool::Cone(S));
       P            = ElSLib::Value(U, V, co);
       double Angle = co.SemiAngle();
-      double Sina  = sin(Angle);
-      double Cosa  = cos(Angle);
+      double Sina  = OccMath::sin(Angle);
+      double Cosa  = OccMath::cos(Angle);
       double Rad   = co.RefRadius();
 
       double Vcalc = V;
@@ -97,18 +98,18 @@ void Contap_SurfProps::Normale(const occ::handle<Adaptor3d_Surface>& S,
       {
         Norm.SetLinearForm(Sina,
                            co.Axis().Direction(),
-                           Cosa * cos(U),
+                           Cosa * OccMath::cos(U),
                            co.XAxis().Direction(),
-                           Cosa * sin(U),
+                           Cosa * OccMath::sin(U),
                            co.YAxis().Direction());
       }
       else
       {
         Norm.SetLinearForm(-Sina,
                            co.Axis().Direction(),
-                           Cosa * cos(U),
+                           Cosa * OccMath::cos(U),
                            co.XAxis().Direction(),
-                           Cosa * sin(U),
+                           Cosa * OccMath::sin(U),
                            co.YAxis().Direction());
       }
       if (!co.Direct())
@@ -169,7 +170,7 @@ void Contap_SurfProps::DerivAndNorm(const occ::handle<Adaptor3d_Surface>& S,
     case GeomAbs_Cylinder: {
       gp_Cylinder cy(Adaptor3d_HSurfaceTool::Cylinder(S));
       ElSLib::D1(U, V, cy, P, d1u, d1v);
-      Norm.SetLinearForm(std::cos(U), cy.XAxis().Direction(), std::sin(U), cy.YAxis().Direction());
+      Norm.SetLinearForm(OccMath::cos(U), cy.XAxis().Direction(), OccMath::sin(U), cy.YAxis().Direction());
       if (!cy.Direct())
       {
         Norm.Reverse();
@@ -181,8 +182,8 @@ void Contap_SurfProps::DerivAndNorm(const occ::handle<Adaptor3d_Surface>& S,
       gp_Cone co(Adaptor3d_HSurfaceTool::Cone(S));
       ElSLib::D1(U, V, co, P, d1u, d1v);
       double Angle = co.SemiAngle();
-      double Sina  = std::sin(Angle);
-      double Cosa  = std::cos(Angle);
+      double Sina  = OccMath::sin(Angle);
+      double Cosa  = OccMath::cos(Angle);
       double Rad   = co.RefRadius();
 
       double Vcalc = V;
@@ -203,18 +204,18 @@ void Contap_SurfProps::DerivAndNorm(const occ::handle<Adaptor3d_Surface>& S,
       {
         Norm.SetLinearForm(Sina,
                            co.Axis().Direction(),
-                           Cosa * std::cos(U),
+                           Cosa * OccMath::cos(U),
                            co.XAxis().Direction(),
-                           Cosa * std::sin(U),
+                           Cosa * OccMath::sin(U),
                            co.YAxis().Direction());
       }
       else
       {
         Norm.SetLinearForm(-Sina,
                            co.Axis().Direction(),
-                           Cosa * std::cos(U),
+                           Cosa * OccMath::cos(U),
                            co.XAxis().Direction(),
-                           Cosa * std::sin(U),
+                           Cosa * OccMath::sin(U),
                            co.YAxis().Direction());
       }
       if (!co.Direct())
@@ -275,8 +276,8 @@ void Contap_SurfProps::NormAndDn(const occ::handle<Adaptor3d_Surface>& S,
     case GeomAbs_Cylinder: {
       gp_Cylinder cy(Adaptor3d_HSurfaceTool::Cylinder(S));
       P = ElSLib::Value(U, V, cy);
-      Norm.SetLinearForm(std::cos(U), cy.XAxis().Direction(), std::sin(U), cy.YAxis().Direction());
-      Dnu.SetLinearForm(-std::sin(U), cy.XAxis().Direction(), std::cos(U), cy.YAxis().Direction());
+      Norm.SetLinearForm(OccMath::cos(U), cy.XAxis().Direction(), OccMath::sin(U), cy.YAxis().Direction());
+      Dnu.SetLinearForm(-OccMath::sin(U), cy.XAxis().Direction(), OccMath::cos(U), cy.YAxis().Direction());
       if (!cy.Direct())
       {
         Norm.Reverse();
@@ -291,8 +292,8 @@ void Contap_SurfProps::NormAndDn(const occ::handle<Adaptor3d_Surface>& S,
       gp_Cone co(Adaptor3d_HSurfaceTool::Cone(S));
       P            = ElSLib::Value(U, V, co);
       double Angle = co.SemiAngle();
-      double Sina  = std::sin(Angle);
-      double Cosa  = std::cos(Angle);
+      double Sina  = OccMath::sin(Angle);
+      double Cosa  = OccMath::cos(Angle);
       double Rad   = co.RefRadius();
       double Vcalc = V;
       if (std::abs(V * Sina + Rad) <= RealEpsilon())
@@ -312,23 +313,23 @@ void Contap_SurfProps::NormAndDn(const occ::handle<Adaptor3d_Surface>& S,
       {
         Norm.SetLinearForm(Sina,
                            co.Axis().Direction(),
-                           Cosa * std::cos(U),
+                           Cosa * OccMath::cos(U),
                            co.XAxis().Direction(),
-                           Cosa * std::sin(U),
+                           Cosa * OccMath::sin(U),
                            co.YAxis().Direction());
       }
       else
       {
         Norm.SetLinearForm(-Sina,
                            co.Axis().Direction(),
-                           Cosa * std::cos(U),
+                           Cosa * OccMath::cos(U),
                            co.XAxis().Direction(),
-                           Cosa * std::sin(U),
+                           Cosa * OccMath::sin(U),
                            co.YAxis().Direction());
       }
-      Dnu.SetLinearForm(-Cosa * std::sin(U),
+      Dnu.SetLinearForm(-Cosa * OccMath::sin(U),
                         co.XAxis().Direction(),
-                        Cosa * std::cos(U),
+                        Cosa * OccMath::cos(U),
                         co.YAxis().Direction());
       if (!co.Direct())
       {

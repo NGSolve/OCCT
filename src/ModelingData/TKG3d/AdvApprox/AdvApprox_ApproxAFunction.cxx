@@ -21,6 +21,7 @@
 //                               subspaces have small errors.
 // Modified     PMN 15/04/1997 : Fine management of continuity at cutting points
 
+#include <OccMath.hxx>
 #include <AdvApprox_ApproxAFunction.hxx>
 #include <AdvApprox_DichoCutting.hxx>
 #include <AdvApprox_EvaluatorFunction.hxx>
@@ -204,7 +205,7 @@ static void PrepareConvert(const int                         NumCurves,
       else
       {
         fract1   = f1_dividend / f1_divizor;
-        facteur1 = std::pow(fract1, iordre);
+        facteur1 = OccMath::pow(fract1, iordre);
       }
       if (std::abs(f2_divizor) < Toler)
       {
@@ -214,10 +215,10 @@ static void PrepareConvert(const int                         NumCurves,
       else
       {
         fract2   = f2_dividend / f2_divizor;
-        facteur2 = std::pow(fract2, iordre);
+        facteur2 = OccMath::pow(fract2, iordre);
       }
-      normal1 = std::pow(f1_divizor, iordre);
-      normal2 = std::pow(f2_divizor, iordre);
+      normal1 = OccMath::pow(f1_divizor, iordre);
+      normal2 = OccMath::pow(f2_divizor, iordre);
 
       idim = 1;
       Val1 = Res1 + iordre * Dimension - 1;

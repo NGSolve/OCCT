@@ -15,6 +15,7 @@
 #ifndef _Standard_Real_HeaderFile
 #define _Standard_Real_HeaderFile
 
+#include <OccMath.hxx>
 #include <algorithm>
 #include <cmath>
 #include <climits>
@@ -34,7 +35,7 @@ Standard_DEPRECATED("This function duplicates std::acos and will be removed in f
                     "Use std::acos instead.")
 inline double ACos(const double theValue)
 {
-  return std::acos(theValue);
+  return OccMath::acos(theValue);
 }
 
 //! Returns the approximate value of the arc cosine @p theValue.
@@ -48,7 +49,7 @@ Standard_DEPRECATED("This function duplicates std::asin and will be removed in f
                     "Use std::asin instead.")
 inline double ASin(const double theValue)
 {
-  return std::asin(theValue);
+  return OccMath::asin(theValue);
 }
 
 //! Computes the arc tangent of @p theX divided by @p theY using the signs of both
@@ -57,7 +58,7 @@ Standard_DEPRECATED("This function duplicates std::atan2 and will be removed in 
                     "Use std::atan2 instead.")
 inline double ATan2(const double theX, const double theY)
 {
-  return std::atan2(theX, theY);
+  return OccMath::atan2(theX, theY);
 }
 
 //! Returns the value of the hyperbolic arc tangent of @p theValue.
@@ -65,7 +66,7 @@ Standard_DEPRECATED("This function duplicates std::atanh and will be removed in 
                     "Use std::atanh instead.")
 inline double ATanh(const double theValue)
 {
-  return std::atanh(theValue);
+  return OccMath::atanh(theValue);
 }
 
 //! Returns the value of the hyperbolic arc cosine of @p theValue.
@@ -73,7 +74,7 @@ Standard_DEPRECATED("This function duplicates std::acosh and will be removed in 
                     "Use std::acosh instead.")
 inline double ACosh(const double theValue)
 {
-  return std::acosh(theValue);
+  return OccMath::acosh(theValue);
 }
 
 //! Returns the hyperbolic cosine of a double @p theValue.
@@ -81,7 +82,7 @@ Standard_DEPRECATED("This function duplicates std::cosh and will be removed in f
                     "Use std::cosh instead.")
 inline double Cosh(const double theValue)
 {
-  return std::cosh(theValue);
+  return OccMath::cosh(theValue);
 }
 
 //! Returns the hyperbolic sine of a double @p theValue.
@@ -89,7 +90,7 @@ Standard_DEPRECATED("This function duplicates std::sinh and will be removed in f
                     "Use std::sinh instead.")
 inline double Sinh(const double theValue)
 {
-  return std::sinh(theValue);
+  return OccMath::sinh(theValue);
 }
 
 //! Computes the natural (base-e) logarithm of number @p theValue.
@@ -97,7 +98,7 @@ Standard_DEPRECATED("This function duplicates std::log and will be removed in fu
                     "Use std::log instead.")
 inline double Log(const double theValue)
 {
-  return std::log(theValue);
+  return OccMath::log(theValue);
 }
 
 //! Returns the square root of a double @p theValue.
@@ -216,7 +217,7 @@ Standard_DEPRECATED("This function duplicates std::atan and will be removed in f
                     "Use std::atan instead.")
 inline double ATan(const double theValue)
 {
-  return std::atan(theValue);
+  return OccMath::atan(theValue);
 }
 
 //! Returns the next integer greater than or equal to a double @p theValue.
@@ -233,7 +234,7 @@ Standard_DEPRECATED("This function duplicates std::cos and will be removed in fu
                     "Use std::cos instead.")
 inline double Cos(const double theValue)
 {
-  return std::cos(theValue);
+  return OccMath::cos(theValue);
 }
 
 //! The function returns absolute value of difference between @p theValue and other nearest value of
@@ -251,7 +252,7 @@ Standard_DEPRECATED("This function duplicates std::exp and will be removed in fu
                     "Use std::exp instead.")
 inline double Exp(const double theValue)
 {
-  return std::exp(theValue);
+  return OccMath::exp(theValue);
 }
 
 //! Returns the nearest integer less than or equal to a double @p theValue.
@@ -278,7 +279,7 @@ Standard_DEPRECATED("This function duplicates std::log10 and will be removed in 
                     "Use std::log10 instead.")
 inline double Log10(const double theValue)
 {
-  return std::log10(theValue);
+  return OccMath::log10(theValue);
 }
 
 //! Returns the maximum value of two doubles.
@@ -304,7 +305,7 @@ Standard_DEPRECATED("This function duplicates std::pow and will be removed in fu
                     "Use std::pow instead.")
 inline double Pow(const double theValue, const double thePower)
 {
-  return std::pow(theValue, thePower);
+  return OccMath::pow(theValue, thePower);
 }
 
 //! Returns the fractional part of a double @p theValue.
@@ -352,7 +353,7 @@ Standard_DEPRECATED("This function duplicates std::sin and will be removed in fu
                     "Use std::sin instead.")
 inline double Sin(const double theValue)
 {
-  return std::sin(theValue);
+  return OccMath::sin(theValue);
 }
 
 //! Returns the hyperbolic arc sine of a double @p theValue.
@@ -361,7 +362,7 @@ Standard_DEPRECATED("This function duplicates std::asinh and will be removed in 
                     "Use std::asinh instead.")
 inline double ASinh(const double theValue)
 {
-  return std::asinh(theValue);
+  return OccMath::asinh(theValue);
 }
 
 //! Returns the square of a double @p theValue.
@@ -376,7 +377,7 @@ Standard_DEPRECATED("This function duplicates std::tan and will be removed in fu
                     "Use std::tan instead.")
 inline double Tan(const double theValue)
 {
-  return std::tan(theValue);
+  return OccMath::tan(theValue);
 }
 
 //! Returns the hyperbolic tangent of a double @p theValue.
@@ -385,7 +386,7 @@ Standard_DEPRECATED("This function duplicates std::tanh and will be removed in f
                     "Use std::tanh instead.")
 inline double Tanh(const double theValue)
 {
-  return std::tanh(theValue);
+  return OccMath::tanh(theValue);
 }
 
 #endif // _Standard_Real_HeaderFile

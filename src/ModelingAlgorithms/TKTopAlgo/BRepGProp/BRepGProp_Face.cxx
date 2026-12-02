@@ -12,6 +12,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <Bnd_Box2d.hxx>
 #include <BndLib_Add2dCurve.hxx>
 #include <BRepGProp_Face.hxx>
@@ -216,12 +217,12 @@ static double AS = -0.15, AL = -0.50, B = 1.0, C = 0.75, D = 0.25;
 
 static inline double SCoeff(const double Eps)
 {
-  return Eps < 0.1 ? AS * (B + std::log10(Eps)) + C : C;
+  return Eps < 0.1 ? AS * (B + OccMath::log10(Eps)) + C : C;
 }
 
 static inline double LCoeff(const double Eps)
 {
-  return Eps < 0.1 ? AL * (B + std::log10(Eps)) + D : D;
+  return Eps < 0.1 ? AL * (B + OccMath::log10(Eps)) + D : D;
 }
 
 //=================================================================================================

@@ -15,6 +15,7 @@
 //============================================ IntAna2d_AnaIntersection_6.cxx
 //============================================================================
 
+#include <OccMath.hxx>
 #include <gp_Circ2d.hxx>
 #include <gp_Elips2d.hxx>
 #include <IntAna2d_AnaIntersection.hxx>
@@ -72,8 +73,8 @@ void IntAna2d_AnaIntersection::Perform(const gp_Elips2d& Elips, const IntAna2d_C
     for (i = 1; i <= nbp; i++)
     {
       S  = Sol.Value(i);
-      tx = major_radius * std::cos(S);
-      ty = minor_radius * std::sin(S);
+      tx = major_radius * OccMath::cos(S);
+      ty = minor_radius * OccMath::sin(S);
       Coord_Ancien_Repere(tx, ty, Axe_rep);
       if (!EIsDirect)
       {

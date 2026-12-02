@@ -29,6 +29,7 @@
 //: r9 abv 09.04.99: id_turbine-C.stp #3865: check degenerated 2d point by recomputing to 3d instead
 //: of Resolution s5 abv 22.04.99  Adding debug printouts in catch {} blocks
 
+#include <OccMath.hxx>
 #include <Adaptor3d_Curve.hxx>
 #include <Adaptor3d_IsoCurve.hxx>
 #include <BndLib_Add3dCurve.hxx>
@@ -201,7 +202,7 @@ void ShapeAnalysis_Surface::ComputeSingularities()
   if (mySurf->IsKind(STANDARD_TYPE(Geom_ConicalSurface)))
   {
     occ::handle<Geom_ConicalSurface> conicS = occ::down_cast<Geom_ConicalSurface>(mySurf);
-    double                           vApex  = -conicS->RefRadius() / std::sin(conicS->SemiAngle());
+    double                           vApex  = -conicS->RefRadius() / OccMath::sin(conicS->SemiAngle());
     myPreci[0]                              = 0;
     myP3d[0]                                = conicS->Apex();
     myFirstP2d[0].SetCoord(su1, vApex);
@@ -217,7 +218,7 @@ void ShapeAnalysis_Surface::ComputeSingularities()
     double                            minorR  = toroidS->MinorRadius();
     double                            majorR  = toroidS->MajorRadius();
     // szv#4:S4163:12Mar99 warning - possible div by zero
-    double Ang = std::acos(std::min(1., majorR / minorR));
+    double Ang = OccMath::acos(std::min(1., majorR / minorR));
     myPreci[0] = myPreci[1] = std::max(0., majorR - minorR);
     myP3d[0]                = mySurf->Value(0., M_PI - Ang);
     myFirstP2d[0].SetCoord(su1, M_PI - Ang);

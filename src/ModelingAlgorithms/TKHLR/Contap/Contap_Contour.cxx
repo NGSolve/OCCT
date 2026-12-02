@@ -14,6 +14,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement.
 
+#include <OccMath.hxx>
 #include <Adaptor3d_Surface.hxx>
 #include <Adaptor3d_HSurfaceTool.hxx>
 #include <Adaptor3d_TopolTool.hxx>
@@ -2200,7 +2201,7 @@ void Contap_Contour::PerformAna(const occ::handle<Adaptor3d_TopolTool>& Domain)
         break;
         case Contap_DraftStd: {
           gp_Dir Dirpln(pl.Axis().Direction());
-          double Sina = std::sin(mySFunc.Angle());
+          double Sina = OccMath::sin(mySFunc.Angle());
           if (std::abs(mySFunc.Direction().Dot(Dirpln) + Sina) > // voir SurfFunction
               Precision::Angular())
           {

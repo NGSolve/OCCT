@@ -13,6 +13,7 @@
 // Alternatively, this file may be used under the terms of Open CASCADE
 // commercial license or contractual agreement
 
+#include <OccMath.hxx>
 #include <math_GlobOptMin.hxx>
 
 #include <math_BFGS.hxx>
@@ -97,7 +98,7 @@ math_GlobOptMin::math_GlobOptMin(math_MultipleVarFunction* theFunc,
   mySameTol = theSameTol;
 
   const int aMaxSquareSearchSol = 200;
-  int       aSolNb              = int(std::pow(3.0, double(myN)));
+  int       aSolNb              = int(OccMath::pow(3.0, double(myN)));
   myMinCellFilterSol            = std::max(2 * aSolNb, aMaxSquareSearchSol);
   initCellSize();
   ComputeInitSol();

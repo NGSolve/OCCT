@@ -19,6 +19,7 @@
   #define No_Standard_OutOfRange
 #endif
 
+#include <OccMath.hxx>
 #include <Precision.hxx>
 
 #include <BSplCLib.hxx>
@@ -80,7 +81,7 @@ bool FairCurve_MinimalVariation::Compute(FairCurve_AnalysisCode& ACode,
     if (NewConstraintOrder1 > 0)
     {
       Fraction =
-        std::abs(DAngle1) / (AngleMax * std::exp(-std::abs(OldAngle1) / AngleMax) + AngleMin);
+        std::abs(DAngle1) / (AngleMax * OccMath::exp(-std::abs(OldAngle1) / AngleMax) + AngleMin);
       if (Fraction > 1)
       {
         Ratio = 1 / Fraction;
@@ -89,7 +90,7 @@ bool FairCurve_MinimalVariation::Compute(FairCurve_AnalysisCode& ACode,
     if (NewConstraintOrder2 > 0)
     {
       Fraction =
-        std::abs(DAngle2) / (AngleMax * std::exp(-std::abs(OldAngle2) / AngleMax) + AngleMin);
+        std::abs(DAngle2) / (AngleMax * OccMath::exp(-std::abs(OldAngle2) / AngleMax) + AngleMin);
       if (Fraction > 1)
       {
         Ratio = (Ratio < 1 / Fraction ? Ratio : 1 / Fraction);
@@ -365,7 +366,7 @@ bool FairCurve_MinimalVariation::Compute(const gp_Vec2d&         DeltaP1,
   math_Vector           VInit(1, EMVC.NbVariables());
 
   // The value below gives an idea about the smallest value of the criterion of flexion.
-  double VConvex = 0.01 * pow(NewHeight / SlidingLength, 3);
+  double VConvex = 0.01 * OccMath::pow(NewHeight / SlidingLength, 3);
   if (VConvex < 1.e-12)
   {
     VConvex = 1.e-12;

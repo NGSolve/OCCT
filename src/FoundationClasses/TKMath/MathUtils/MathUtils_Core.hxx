@@ -14,6 +14,7 @@
 #ifndef _MathUtils_Core_HeaderFile
 #define _MathUtils_Core_HeaderFile
 
+#include <OccMath.hxx>
 #include <math_Vector.hxx>
 
 #include <cmath>
@@ -127,7 +128,7 @@ inline constexpr double Cube(double theValue)
 //! @return cube root of theValue
 inline double CubeRoot(double theValue)
 {
-  return (theValue >= 0.0) ? std::cbrt(theValue) : -std::cbrt(-theValue);
+  return (theValue >= 0.0) ? OccMath::cbrt(theValue) : -OccMath::cbrt(-theValue);
 }
 
 //! Check if value is finite (not NaN or Inf).
